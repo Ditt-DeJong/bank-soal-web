@@ -1,0 +1,149 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+    --console-base: #0D0E12;
+    --console-surface: #161820;
+    --console-elevated: #1F222D;
+    --console-ink: #F4F5F8;
+    --console-muted: #A1A8B8;
+    --console-subtle: #8E95A6;
+    --console-accent: #F59E0B;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--console-base);
+    color: var(--console-ink);
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-sans);
+  }
+
+  code, pre, .font-mono {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  a[href],
+  button:not(:disabled),
+  summary,
+  select:not(:disabled),
+  label[for],
+  input[type="checkbox"]:not(:disabled),
+  input[type="radio"]:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  [role="tab"]:not([aria-disabled="true"]),
+  [role="switch"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  select:disabled,
+  input:disabled,
+  [aria-disabled="true"] {
+    cursor: not-allowed;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--console-accent);
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.bg-console-chassis {
+  background-color: var(--console-base);
+  background-image: radial-gradient(
+    ellipse 75% 45% at 50% -5%,
+    var(--stage-tint, rgba(43, 210, 255, 0.08)),
+    transparent 70%
+  );
+}
+
+.console-surface {
+  background-color: var(--console-surface);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.console-card-spring {
+  transition: transform 400ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 280ms ease,
+    box-shadow 400ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 300ms ease;
+}
+
+.art-blend-mask {
+  -webkit-mask-image: radial-gradient(ellipse 90% 90% at 50% 58%, #000 58%, transparent 100%);
+  mask-image: radial-gradient(ellipse 90% 90% at 50% 58%, #000 58%, transparent 100%);
+}
+
+@keyframes xpFloatUp {
+  0% {
+    opacity: 0;
+    transform: translateY(8px) scale(0.92);
+  }
+  20% {
+    opacity: 1;
+    transform: translateY(-4px) scale(1.04);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-28px) scale(1);
+  }
+}
+
+.animate-xp-float {
+  animation: xpFloatUp 1.15s ease-out forwards;
+}
+
+@keyframes cardShake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-5px); }
+  40% { transform: translateX(5px); }
+  60% { transform: translateX(-3px); }
+  80% { transform: translateX(3px); }
+}
+
+.animate-card-shake {
+  animation: cardShake 0.34s ease-in-out;
+}
+
+@keyframes popIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-pop-in {
+  animation: popIn 0.22s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.katex-display {
+  margin: 0.75rem 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-bottom: 0.25rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .console-card-spring,
+  .animate-xp-float,
+  .animate-card-shake,
+  .animate-pop-in {
+    transition: none !important;
+    animation: none !important;
+  }
+}
