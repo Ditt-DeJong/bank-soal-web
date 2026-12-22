@@ -80,7 +80,7 @@ export function SessionResult({
         }`;
 
   return (
-    <div className="max-w-3xl mx-auto space-y-6 pb-16">
+    <div className="max-w-[920px] mx-auto space-y-6 pb-16">
       <div className="card-daylight rounded-3xl p-6 md:p-8 space-y-6">
         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
           <div className="flex items-start gap-4">

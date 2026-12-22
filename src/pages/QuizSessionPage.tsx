@@ -12,6 +12,7 @@ import {
   PaperPlaneRight,
   Question as QuestionIcon,
   Scissors,
+  WarningCircle,
   X,
 } from '@phosphor-icons/react';
 import type {
@@ -74,6 +75,7 @@ export function QuizSessionPage({
   const [variantIndexByQ, setVariantIndexByQ] = useState<Record<string, number>>({});
   const [formulaOpen, setFormulaOpen] = useState(false);
   const [helpMenuOpen, setHelpMenuOpen] = useState(false);
+  const [confirmFinishOpen, setConfirmFinishOpen] = useState(false);
 
   const submittedRef = useRef(false);
   const helpMenuRef = useRef<HTMLDivElement>(null);
@@ -101,6 +103,7 @@ export function QuizSessionPage({
     (finalDuration: number) => {
       if (submittedRef.current) return;
       submittedRef.current = true;
+      setConfirmFinishOpen(false);
       setIsFinished(true);
       const results = activeQuestions.map((q) => ({
         questionId: q.id,
@@ -144,11 +147,37 @@ export function QuizSessionPage({
     };
   }, [helpMenuOpen]);
 
+  useEffect(() => {
+    if (!confirmFinishOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        e.stopPropagation();
+        setConfirmFinishOpen(false);
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKey);
+    };
+  }, [confirmFinishOpen]);
+
   const activeQuestion = activeQuestions[currentIndex];
   const isCurrentChecked = activeQuestion ? Boolean(checkedIds[activeQuestion.id]) : false;
 
   useEffect(() => {
-    if (isFinished || preparing || formulaOpen || !activeQuestion || activeQuestion.type !== 'mcq') return;
+    if (
+      isFinished ||
+      preparing ||
+      formulaOpen ||
+      confirmFinishOpen ||
+      !activeQuestion ||
+      activeQuestion.type !== 'mcq'
+    ) {
+      return;
+    }
     if (mode === 'practice' && isCurrentChecked) return;
     const eliminated = new Set(eliminatedByQ[activeQuestion.id] ?? []);
     const handler = (e: KeyboardEvent) => {
@@ -166,11 +195,11 @@ export function QuizSessionPage({
     };
     window.addEventListener('keydown', handler);
     return () => window.removeEventListener('keydown', handler);
-  }, [activeQuestion, eliminatedByQ, formulaOpen, isCurrentChecked, isFinished, mode, preparing]);
+  }, [activeQuestion, confirmFinishOpen, eliminatedByQ, formulaOpen, isCurrentChecked, isFinished, mode, preparing]);
 
   if (preparing) {
     return (
-      <div className="max-w-3xl mx-auto px-4 sm:px-6 py-10" aria-live="polite" aria-busy="true">
+      <div className="max-w-[920px] mx-auto px-4 sm:px-6 py-10" aria-live="polite" aria-busy="true">
         <div className="card-daylight rounded-3xl p-8 space-y-5">
           <div className="flex items-center gap-3">
             <img
@@ -204,7 +233,7 @@ export function QuizSessionPage({
 
   if (activeQuestions.length === 0) {
     return (
-      <div className="max-w-3xl mx-auto px-4 sm:px-6 py-10">
+      <div className="max-w-[920px] mx-auto px-4 sm:px-6 py-10">
         <div className="card-daylight rounded-3xl p-8 text-center space-y-4">
           <p className="text-[#486581]">Soal belum tersedia untuk pilihan ini.</p>
           <button
@@ -254,6 +283,12 @@ export function QuizSessionPage({
   const hintUsed = Boolean(hintsByQ[currentQuestion.id]);
 
   const answeredCount = activeQuestions.filter((q) => isAnswerComplete(q, answers[q.id])).length;
+  const unansweredIndices = activeQuestions
+    .map((q, idx) => (!isAnswerComplete(q, answers[q.id]) ? idx : -1))
+    .filter((idx) => idx !== -1);
+  const flaggedIndices = activeQuestions
+    .map((q, idx) => (flaggedIds[q.id] ? idx : -1))
+    .filter((idx) => idx !== -1);
   const progressPct = Math.round(((currentIndex + 1) / Math.max(1, activeQuestions.length)) * 100);
 
   const remainingSeconds = Math.max(0, totalExamSeconds - elapsedSeconds);
@@ -337,7 +372,7 @@ export function QuizSessionPage({
   };
 
   return (
-    <div className="max-w-3xl mx-auto px-4 sm:px-6 pt-5 pb-16 space-y-4">
+    <div className="max-w-[920px] mx-auto px-4 sm:px-6 pt-5 pb-16 space-y-4">
       {/* Slim Quiet Top Session Bar */}
       <div className="rounded-2xl border border-[#D5E6F3] bg-white/95 backdrop-blur-md px-3.5 sm:px-4 py-2.5 shadow-sm sticky top-[72px] z-20 space-y-2">
         <div className="flex items-center justify-between gap-3">
@@ -469,7 +504,7 @@ export function QuizSessionPage({
       </div>
 
       {/* Single Calm Centered White Study Canvas */}
-      <div className="card-daylight rounded-[28px] p-5 sm:p-8">
+      <div className="card-daylight rounded-[28px] p-5 sm:p-8 md:p-9">
         <QuestionRenderer
           question={currentQuestion}
           typeMeta={currentMeta}
@@ -626,7 +661,10 @@ export function QuizSessionPage({
             ) : (
               <button
                 type="button"
-                onClick={() => finishSession(elapsedSeconds)}
+                onClick={() => {
+                  setHelpMenuOpen(false);
+                  setConfirmFinishOpen(true);
+                }}
                 className="btn-3d-sun min-h-[44px] inline-flex items-center gap-1.5 px-5 py-2 rounded-xl text-xs font-bold"
               >
                 <PaperPlaneRight className="w-4 h-4" weight="fill" aria-hidden="true" />
@@ -650,7 +688,10 @@ export function QuizSessionPage({
           <div className="flex justify-center pt-1">
             <button
               type="button"
-              onClick={() => finishSession(elapsedSeconds)}
+              onClick={() => {
+                setHelpMenuOpen(false);
+                setConfirmFinishOpen(true);
+              }}
               className="btn-3d-cobalt min-h-[44px] inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-bold"
             >
               <PaperPlaneRight className="w-4 h-4" weight="fill" aria-hidden="true" />
@@ -658,6 +699,157 @@ export function QuizSessionPage({
             </button>
           </div>
         )}
+
+      {confirmFinishOpen && !isFinished && (
+        <div
+          className="fixed inset-0 z-50 bg-[#102A43]/45 backdrop-blur-[2px] flex items-center justify-center p-4"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="confirm-finish-title"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) {
+              setConfirmFinishOpen(false);
+            }
+          }}
+        >
+          <div className="w-full max-w-md rounded-3xl bg-white border border-[#D5E6F3] shadow-2xl p-6 space-y-5 animate-pop-in relative">
+            <button
+              type="button"
+              onClick={() => setConfirmFinishOpen(false)}
+              aria-label="Tutup konfirmasi selesai"
+              className="absolute top-4 right-4 w-11 h-11 rounded-xl border border-[#D5E6F3] bg-[#F4FAFF] hover:bg-[#E6F4FF] text-[#102A43] inline-flex items-center justify-center transition-colors"
+            >
+              <X className="w-5 h-5" weight="bold" aria-hidden="true" />
+            </button>
+
+            {unansweredIndices.length > 0 ? (
+              <>
+                <div className="flex items-start gap-3.5 pr-11">
+                  <span className="w-11 h-11 rounded-2xl bg-[#FFFBEB] border border-[#FCD34D] flex items-center justify-center shrink-0">
+                    <WarningCircle className="w-6 h-6 text-[#B45309]" weight="fill" aria-hidden="true" />
+                  </span>
+                  <div className="space-y-1">
+                    <h2
+                      id="confirm-finish-title"
+                      className="font-display text-lg font-bold text-[#102A43] leading-snug"
+                    >
+                      Masih ada {unansweredIndices.length} soal belum dijawab
+                    </h2>
+                    <p className="text-xs sm:text-sm text-[#486581] leading-relaxed">
+                      Anda baru menjawab {answeredCount} dari {activeQuestions.length} soal. Ingin
+                      melengkapi soal yang masih kosong dulu, atau tetap mengosongkan dan menyelesaikan
+                      sesi ini?
+                    </p>
+                  </div>
+                </div>
+
+                <div className="space-y-2">
+                  <p className="text-xs font-semibold text-[#334E68]">
+                    Klik nomor untuk langsung menuju soal yang kosong:
+                  </p>
+                  <div className="flex flex-wrap gap-2">
+                    {unansweredIndices.map((idx) => (
+                      <button
+                        key={activeQuestions[idx].id}
+                        type="button"
+                        onClick={() => {
+                          setCurrentIndex(idx);
+                          setConfirmFinishOpen(false);
+                        }}
+                        className="min-h-[44px] px-3 rounded-xl border border-[#FCD34D] bg-[#FFFBEB] hover:bg-[#FEF3C7] text-[#92400E] font-mono text-xs font-bold transition-colors"
+                      >
+                        Soal {idx + 1}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="flex flex-col-reverse sm:flex-row gap-2.5 pt-1">
+                  <button
+                    type="button"
+                    onClick={() => finishSession(elapsedSeconds)}
+                    className="min-h-[44px] flex-1 px-4 py-2.5 rounded-xl border border-[#FDA4AF] bg-[#FFF1F2] hover:bg-[#FFE4E6] text-[#9F1239] text-xs font-bold transition-colors"
+                  >
+                    Tetap Kosongkan &amp; Selesaikan
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setCurrentIndex(unansweredIndices[0]);
+                      setConfirmFinishOpen(false);
+                    }}
+                    className="btn-3d-cobalt min-h-[44px] flex-1 px-4 py-2.5 rounded-xl text-xs font-bold"
+                  >
+                    Lengkapi Soal Kosong
+                  </button>
+                </div>
+              </>
+            ) : (
+              <>
+                <div className="flex items-start gap-3.5 pr-11">
+                  <span className="w-11 h-11 rounded-2xl bg-[#ECFDF5] border border-[#6EE7B7] flex items-center justify-center shrink-0">
+                    <CheckCircle className="w-6 h-6 text-[#047857]" weight="fill" aria-hidden="true" />
+                  </span>
+                  <div className="space-y-1">
+                    <h2
+                      id="confirm-finish-title"
+                      className="font-display text-lg font-bold text-[#102A43] leading-snug"
+                    >
+                      Selesaikan sesi sekarang?
+                    </h2>
+                    <p className="text-xs sm:text-sm text-[#486581] leading-relaxed">
+                      Seluruh {activeQuestions.length} soal sudah terisi.
+                      {flaggedIndices.length > 0
+                        ? ` Masih ada ${flaggedIndices.length} soal yang ditandai ragu.`
+                        : ' Pastikan jawaban Anda sudah sesuai sebelum melihat nilai dan pembahasan.'}
+                    </p>
+                  </div>
+                </div>
+
+                {flaggedIndices.length > 0 && (
+                  <div className="space-y-2">
+                    <p className="text-xs font-semibold text-[#334E68]">
+                      Soal yang masih ditandai ragu:
+                    </p>
+                    <div className="flex flex-wrap gap-2">
+                      {flaggedIndices.map((idx) => (
+                        <button
+                          key={activeQuestions[idx].id}
+                          type="button"
+                          onClick={() => {
+                            setCurrentIndex(idx);
+                            setConfirmFinishOpen(false);
+                          }}
+                          className="min-h-[44px] px-3 rounded-xl border border-[#FCD34D] bg-[#FFFBEB] hover:bg-[#FEF3C7] text-[#92400E] font-mono text-xs font-bold transition-colors"
+                        >
+                          Soal {idx + 1}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                <div className="flex flex-col-reverse sm:flex-row gap-2.5 pt-1">
+                  <button
+                    type="button"
+                    onClick={() => setConfirmFinishOpen(false)}
+                    className="min-h-[44px] flex-1 px-4 py-2.5 rounded-xl border border-[#8EB3D1] bg-white hover:bg-[#F4FAFF] text-[#102A43] text-xs font-bold transition-colors"
+                  >
+                    Periksa Lagi
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => finishSession(elapsedSeconds)}
+                    className="btn-3d-sun min-h-[44px] flex-1 px-4 py-2.5 rounded-xl text-xs font-bold"
+                  >
+                    Ya, Selesaikan
+                  </button>
+                </div>
+              </>
+            )}
+          </div>
+        </div>
+      )}
 
       {formulaOpen && mode === 'practice' && (
         <FormulaDrawerModal
