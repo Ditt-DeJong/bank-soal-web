@@ -6,10 +6,9 @@ import type {
   QuestionProgressRecord,
   SessionHistoryItem,
 } from '../types/quiz';
-import { ALL_COURSE_IDS, getLocalDateKey, syncDailyWindow, type GameProfileState } from './gamification';
+import { ALL_COURSE_IDS } from './courseThemes';
 
 const STORAGE_KEY = 'bank_soal_progress_v1';
-const PROFILE_STORAGE_KEY = 'bank_soal_game_profile_v1';
 
 const EMPTY_COURSE_PROGRESS = (): CourseProgressState => ({
   answeredIds: {},
@@ -25,26 +24,6 @@ export const createEmptyProgress = (): AllProgressState => ({
   matpem: EMPTY_COURSE_PROGRESS(),
   pancasila: EMPTY_COURSE_PROGRESS(),
   sim: EMPTY_COURSE_PROGRESS(),
-});
-
-export const createDefaultGameProfile = (): GameProfileState => ({
-  playerName: 'Mahasiswa',
-  avatar: 'scholar',
-  xp: 0,
-  coins: 0,
-  bestCombo: 0,
-  soundEnabled: true,
-  unlockedAchievements: [],
-  dailyStreak: 0,
-  lastStudyDate: null,
-  dailyDate: getLocalDateKey(),
-  dailyAnswered: 0,
-  dailyCorrect: 0,
-  dailySessions: 0,
-  dailyCoursesPlayed: [],
-  claimedQuestIds: [],
-  powerUpsUsed: 0,
-  questsClaimedTotal: 0,
 });
 
 export function loadProgress(): AllProgressState {
@@ -71,54 +50,7 @@ export function saveProgress(state: AllProgressState): void {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
   } catch {
-    // Abaikan error kuota penyimpanan
-  }
-}
-
-export function loadGameProfile(): GameProfileState {
-  const fallback = createDefaultGameProfile();
-  try {
-    const raw = localStorage.getItem(PROFILE_STORAGE_KEY);
-    if (!raw) return fallback;
-    const parsed = JSON.parse(raw) as Partial<GameProfileState>;
-    const hydrated: GameProfileState = {
-      playerName:
-        typeof parsed.playerName === 'string' && parsed.playerName.trim()
-          ? parsed.playerName
-          : fallback.playerName,
-      avatar: parsed.avatar ?? fallback.avatar,
-      xp: typeof parsed.xp === 'number' && parsed.xp >= 0 ? parsed.xp : 0,
-      coins: typeof parsed.coins === 'number' && parsed.coins >= 0 ? parsed.coins : 0,
-      bestCombo: typeof parsed.bestCombo === 'number' && parsed.bestCombo >= 0 ? parsed.bestCombo : 0,
-      soundEnabled: typeof parsed.soundEnabled === 'boolean' ? parsed.soundEnabled : true,
-      unlockedAchievements: Array.isArray(parsed.unlockedAchievements)
-        ? parsed.unlockedAchievements
-        : [],
-      dailyStreak: typeof parsed.dailyStreak === 'number' && parsed.dailyStreak >= 0 ? parsed.dailyStreak : 0,
-      lastStudyDate: typeof parsed.lastStudyDate === 'string' ? parsed.lastStudyDate : null,
-      dailyDate: typeof parsed.dailyDate === 'string' ? parsed.dailyDate : fallback.dailyDate,
-      dailyAnswered: typeof parsed.dailyAnswered === 'number' && parsed.dailyAnswered >= 0 ? parsed.dailyAnswered : 0,
-      dailyCorrect: typeof parsed.dailyCorrect === 'number' && parsed.dailyCorrect >= 0 ? parsed.dailyCorrect : 0,
-      dailySessions: typeof parsed.dailySessions === 'number' && parsed.dailySessions >= 0 ? parsed.dailySessions : 0,
-      dailyCoursesPlayed: Array.isArray(parsed.dailyCoursesPlayed) ? parsed.dailyCoursesPlayed : [],
-      claimedQuestIds: Array.isArray(parsed.claimedQuestIds) ? parsed.claimedQuestIds : [],
-      powerUpsUsed: typeof parsed.powerUpsUsed === 'number' && parsed.powerUpsUsed >= 0 ? parsed.powerUpsUsed : 0,
-      questsClaimedTotal:
-        typeof parsed.questsClaimedTotal === 'number' && parsed.questsClaimedTotal >= 0
-          ? parsed.questsClaimedTotal
-          : 0,
-    };
-    return syncDailyWindow(hydrated);
-  } catch {
-    return fallback;
-  }
-}
-
-export function saveGameProfile(profile: GameProfileState): void {
-  try {
-    localStorage.setItem(PROFILE_STORAGE_KEY, JSON.stringify(profile));
-  } catch {
-    // Abaikan error kuota penyimpanan
+    // Abaikan error kuota penyimpanan browser
   }
 }
 

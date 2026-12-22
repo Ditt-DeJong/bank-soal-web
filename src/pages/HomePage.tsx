@@ -1,16 +1,17 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import {
   ArrowRight,
-  CaretLeft,
-  CaretRight,
-  FileText,
+  ArrowsClockwise,
+  BookOpenText,
+  CheckCircle,
   Function as FunctionIcon,
   Play,
   Stack,
 } from '@phosphor-icons/react';
 import type { AllProgressState, CourseDefinition, CourseId, QuizMode } from '../types/quiz';
-import { COURSE_THEMES, DECK_ORDER } from '../utils/gamification';
+import { COURSE_THEMES, DECK_ORDER } from '../utils/courseThemes';
 import { getCourseStats } from '../utils/storage';
+import { CourseCard3D } from '../components/CourseCard3D';
 
 interface HomePageProps {
   courses: CourseDefinition[];
@@ -28,13 +29,13 @@ export function HomePage({
   onOpenCourse,
   onStartQuickMixed,
 }: HomePageProps) {
-  // Default fokus ke Matematika Pemrograman (indeks 3 di DECK_ORDER 8 mata kuliah).
-  const [centerIndex, setCenterIndex] = useState<number>(3);
+  const [quickCourseId, setQuickCourseId] = useState<CourseId>('matpem');
+  const [quickMode, setQuickMode] = useState<QuizMode>('practice');
 
   const orderedCourses = DECK_ORDER.map((id) => courses.find((c) => c.id === id)!).filter(Boolean);
-  const focusedCourse = orderedCourses[centerIndex] ?? orderedCourses[0];
-  const focusedTheme = COURSE_THEMES[focusedCourse.id];
-  const focusedStats = getCourseStats(progress[focusedCourse.id], focusedCourse.questions);
+  const selectedCourse = courses.find((c) => c.id === quickCourseId) ?? orderedCourses[0];
+  const selectedTheme = COURSE_THEMES[selectedCourse.id];
+  const selectedStats = getCourseStats(progress[selectedCourse.id], selectedCourse.questions);
 
   const totalQuestions = courses.reduce((s, c) => s + c.questions.length, 0);
   const totalExamples = courses.reduce((s, c) => s + c.solvedExamples.length, 0);
@@ -49,365 +50,351 @@ export function HomePage({
   );
   const overallAccuracy = totalAnswered > 0 ? Math.round((totalCorrect / totalAnswered) * 100) : 0;
 
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return;
-      if (e.key === 'ArrowLeft') {
-        setCenterIndex((i) => (i - 1 + orderedCourses.length) % orderedCourses.length);
-      } else if (e.key === 'ArrowRight') {
-        setCenterIndex((i) => (i + 1) % orderedCourses.length);
-      }
-    };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [orderedCourses.length]);
-
-  const getOffset = (idx: number) => {
-    const len = orderedCourses.length;
-    let diff = idx - centerIndex;
-    if (diff > len / 2) diff -= len;
-    if (diff < -len / 2) diff += len;
-    return diff;
+  const scrollToCourses = () => {
+    const el = document.getElementById('daftar-mata-kuliah');
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
   return (
-    <div className="pb-14">
-      {/* Bagian Atas: Headline Bersih + Dek Kartu Berkipas */}
-      <section className="pt-2 md:pt-4 pb-4 flex flex-col items-center">
-        <h1 className="text-center text-3xl sm:text-5xl md:text-[50px] font-extrabold tracking-[-0.035em] leading-[1.08] text-[#F4F5F8]">
-          Bank Soal
-          <br />
-          Perkuliahan Interaktif
-        </h1>
+    <div className="w-full">
+      {/* Band 1: Sunlit 3D Storybook Hero */}
+      <section className="relative bg-[#DDF2FF] overflow-hidden">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-5 pb-14 sm:pb-16">
+          <div className="relative rounded-[32px] overflow-hidden border border-[#C2E3FA] bg-[#D9F1FF] shadow-[0_24px_48px_-24px_rgba(16,42,67,0.22)] min-h-[420px] sm:min-h-[480px] md:min-h-[520px] flex flex-col items-center justify-start">
+            <img
+              src="/art/hero-world.jpg"
+              alt="Pulau belajar 3D dengan buku, kalkulator, kompas, dan bola dunia"
+              width={1200}
+              height={675}
+              fetchPriority="high"
+              className="absolute inset-0 w-full h-full object-cover object-bottom pointer-events-none select-none"
+            />
 
-        <p className="mt-3 max-w-2xl text-center text-xs sm:text-sm leading-relaxed text-[#A1A8B8]">
-          {courses.length} mata kuliah, {totalTopics} bab materi, {totalQuestions} soal (campuran
-          maupun per bab), dan {totalExamples} contoh terjawab ({totalAnswered} soal sudah tuntas).
-        </p>
+            {/* Soft sky scrim so navy headline reads sharply above 9:1 */}
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 bg-gradient-to-b from-[#E7F6FF]/92 via-[#E7F6FF]/72 via-[48%] to-transparent pointer-events-none"
+            />
 
-        {/* Dek Kartu Berkipas (Desktop >= lg, menampilkan 5 kartu terdekat dari 8) */}
-        <div className="hidden lg:block relative w-full max-w-[920px] h-[350px] mt-4 select-none overflow-x-clip">
-          <button
-            type="button"
-            aria-label="Geser kartu mata kuliah ke kiri"
-            onClick={() =>
-              setCenterIndex((i) => (i - 1 + orderedCourses.length) % orderedCourses.length)
-            }
-            className="absolute left-2 top-1/2 -translate-y-1/2 z-40 w-11 h-11 rounded-xl bg-[#161820]/95 border border-white/15 text-[#F4F5F8] hover:border-white/35 flex items-center justify-center transition-colors"
-          >
-            <CaretLeft className="w-5 h-5" weight="bold" aria-hidden="true" />
-          </button>
+            <div className="relative z-10 w-full max-w-2xl px-5 sm:px-8 pt-10 sm:pt-12 pb-28 sm:pb-36 text-center flex flex-col items-center">
+              <span className="inline-flex items-center px-3.5 py-1 rounded-full bg-white/90 border border-[#BFDFF5] text-xs font-semibold text-[#145399] shadow-sm">
+                Gratis dipakai tanpa perlu login
+              </span>
 
-          <button
-            type="button"
-            aria-label="Geser kartu mata kuliah ke kanan"
-            onClick={() => setCenterIndex((i) => (i + 1) % orderedCourses.length)}
-            className="absolute right-2 top-1/2 -translate-y-1/2 z-40 w-11 h-11 rounded-xl bg-[#161820]/95 border border-white/15 text-[#F4F5F8] hover:border-white/35 flex items-center justify-center transition-colors"
-          >
-            <CaretRight className="w-5 h-5" weight="bold" aria-hidden="true" />
-          </button>
+              <h1 className="mt-4 font-display text-3xl sm:text-5xl md:text-[54px] font-bold tracking-[-0.02em] leading-[1.08] text-[#102A43]">
+                Belajar Seru, Taklukkan Soal Kuliah
+              </h1>
 
-          <div className="relative w-full h-full flex items-end justify-center overflow-visible">
-            {orderedCourses.map((course, idx) => {
-              const offset = getOffset(idx);
-              const absOffset = Math.abs(offset);
-              const isVisible = absOffset <= 2;
+              <p className="mt-3.5 max-w-xl text-sm sm:text-base leading-relaxed text-[#334E68] font-medium">
+                {courses.length} mata kuliah, {totalTopics} bab materi, {totalQuestions} soal
+                interaktif, dan 106 rumus siap pakai langsung di browser Anda.
+              </p>
+
+              <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+                <button
+                  type="button"
+                  onClick={scrollToCourses}
+                  className="btn-3d-sun min-h-[48px] inline-flex items-center gap-2 rounded-full px-7 py-3 text-sm font-bold"
+                >
+                  <Play className="w-4 h-4" weight="fill" aria-hidden="true" />
+                  <span>Mulai Latihan Sekarang</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => onOpenCourse('matpem', 'formulas')}
+                  className="min-h-[48px] inline-flex items-center gap-2 rounded-full bg-white/95 hover:bg-white border border-[#8EB3D1] px-5 py-3 text-sm font-semibold text-[#102A43] shadow-sm transition-colors"
+                >
+                  <FunctionIcon className="w-4 h-4 text-[#145399]" weight="duotone" aria-hidden="true" />
+                  <span>Lihat Rumus</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          {/* Floating Capability Strip overlapping hero bottom */}
+          <div className="relative z-20 -mt-9 mx-auto max-w-4xl">
+            <div className="rounded-2xl sm:rounded-full bg-white border border-[#D5E6F3] shadow-[0_14px_30px_-14px_rgba(16,42,67,0.18)] px-4 sm:px-6 py-3.5 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+              <div className="flex items-center gap-2.5 justify-center sm:justify-start">
+                <span className="w-8 h-8 rounded-full bg-[#ECFDF5] border border-[#A7F3D0] flex items-center justify-center shrink-0">
+                  <CheckCircle className="w-4 h-4 text-[#047857]" weight="fill" aria-hidden="true" />
+                </span>
+                <span className="text-xs font-bold text-[#102A43] leading-tight">
+                  {totalQuestions} Soal dan Pembahasan
+                </span>
+              </div>
+
+              <div className="flex items-center gap-2.5 justify-center sm:justify-start">
+                <span className="w-8 h-8 rounded-full bg-[#EEF4FF] border border-[#BFDBFE] flex items-center justify-center shrink-0">
+                  <BookOpenText className="w-4 h-4 text-[#145399]" weight="duotone" aria-hidden="true" />
+                </span>
+                <span className="text-xs font-bold text-[#102A43] leading-tight">
+                  Latihan Fokus per Bab
+                </span>
+              </div>
+
+              <div className="flex items-center gap-2.5 justify-center sm:justify-start">
+                <span className="w-8 h-8 rounded-full bg-[#FFFBEB] border border-[#FCD34D] flex items-center justify-center shrink-0">
+                  <FunctionIcon className="w-4 h-4 text-[#B45309]" weight="duotone" aria-hidden="true" />
+                </span>
+                <span className="text-xs font-bold text-[#102A43] leading-tight">
+                  106 Rumus Gratis
+                </span>
+              </div>
+
+              <div className="flex items-center gap-2.5 justify-center sm:justify-start">
+                <span className="w-8 h-8 rounded-full bg-[#FDF0F7] border border-[#FBCFE8] flex items-center justify-center shrink-0">
+                  <ArrowsClockwise className="w-4 h-4 text-[#BE185D]" weight="bold" aria-hidden="true" />
+                </span>
+                <span className="text-xs font-bold text-[#102A43] leading-tight">
+                  Ganti Angka 5 Varian
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Wavy divider transitioning to #F4FAFF */}
+        <svg
+          viewBox="0 0 1440 54"
+          className="block w-full h-8 sm:h-12 text-[#F4FAFF]"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+        >
+          <path
+            fill="currentColor"
+            d="M0,28 C240,58 480,0 720,26 C960,52 1200,6 1440,28 L1440,54 L0,54 Z"
+          />
+        </svg>
+      </section>
+
+      {/* Band 2: Interactive 3D Grid of All 8 Courses */}
+      <section id="daftar-mata-kuliah" className="bg-[#F4FAFF] py-12 sm:py-16 scroll-mt-16">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 space-y-8">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div className="space-y-1.5">
+              <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#145399]">
+                Pilih Mata Kuliah
+              </h2>
+              <p className="text-sm text-[#486581] max-w-xl">
+                Arahkan kursor pada kartu untuk efek 3D ringan, lalu pilih latihan campuran,
+                fokus per bab, atau buka ringkasan rumus.
+              </p>
+            </div>
+
+            <div className="shrink-0 flex flex-wrap items-center gap-2 font-mono text-xs tabular-nums">
+              <span className="rounded-full bg-white border border-[#D5E6F3] px-3.5 py-2 text-[#102A43] font-semibold">
+                {totalAnswered}/{totalQuestions} soal tuntas
+              </span>
+              {totalAnswered > 0 && (
+                <span className="rounded-full bg-[#ECFDF5] border border-[#A7F3D0] px-3.5 py-2 text-[#065F46] font-semibold">
+                  Akurasi {overallAccuracy}%
+                </span>
+              )}
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {orderedCourses.map((course) => {
               const theme = COURSE_THEMES[course.id];
               const stats = getCourseStats(progress[course.id], course.questions);
-              const isCenter = offset === 0;
-
-              const tx = offset * 148;
-              const ty = absOffset === 0 ? 0 : absOffset === 1 ? 24 : 56;
-              const rot = offset * 6.5;
-              const scale = absOffset === 0 ? 1 : absOffset === 1 ? 0.91 : 0.82;
-              const zIndex = 30 - absOffset * 10;
-
               return (
-                <button
+                <CourseCard3D
                   key={course.id}
-                  type="button"
-                  tabIndex={isVisible ? 0 : -1}
-                  aria-hidden={!isVisible}
-                  onClick={() => {
-                    if (!isVisible) return;
-                    if (isCenter) {
-                      onOpenCourse(course.id, 'practice');
-                    } else {
-                      setCenterIndex(idx);
-                    }
-                  }}
-                  style={{
-                    transform: `translateX(${tx}px) translateY(${ty}px) rotate(${rot}deg) scale(${scale})`,
-                    zIndex: isVisible ? zIndex : 0,
-                    opacity: isVisible ? 1 : 0,
-                    pointerEvents: isVisible ? 'auto' : 'none',
-                    background: `linear-gradient(165deg, ${theme.gradientFrom} 0%, ${theme.gradientTo} 100%)`,
-                  }}
-                  className={`console-card-spring absolute bottom-2 w-[238px] h-[318px] rounded-[24px] overflow-hidden text-left border border-white/20 flex flex-col justify-start ${
-                    isCenter
-                      ? 'shadow-[0_24px_48px_-14px_rgba(0,0,0,0.85)] ring-1 ring-white/30'
-                      : 'shadow-[0_16px_32px_-14px_rgba(0,0,0,0.75)] brightness-95 hover:brightness-105'
-                  }`}
-                >
-                  <div className="absolute inset-x-0 top-0 z-20 p-4 pb-6 flex items-start justify-between gap-2 bg-gradient-to-b from-[#0D0E12]/80 via-[#0D0E12]/52 to-transparent">
-                    <div className="min-w-0">
-                      <h2 className="text-[17px] font-extrabold tracking-tight text-white leading-tight">
-                        {theme.cardTitle}
-                      </h2>
-                      <p className="text-[11px] font-medium text-[#E5E7EB] mt-0.5">
-                        {theme.cardSubtitle}
-                      </p>
-                    </div>
-
-                    <span className="shrink-0 rounded-lg bg-[#0D0E12]/70 px-2 py-1 text-[11px] font-mono font-bold text-white border border-white/15">
-                      {stats.answeredCount}/{stats.total}
-                    </span>
-                  </div>
-
-                  <div className="absolute inset-x-0 bottom-0 h-[218px] pointer-events-none flex items-end justify-center">
-                    <img
-                      src={theme.artPath}
-                      alt={course.name}
-                      width={238}
-                      height={218}
-                      fetchPriority={isCenter ? 'high' : 'auto'}
-                      className="w-full h-full object-cover object-bottom art-blend-mask"
-                    />
-                  </div>
-                </button>
+                  course={course}
+                  theme={theme}
+                  answeredCount={stats.answeredCount}
+                  totalQuestions={stats.total}
+                  accuracy={stats.accuracy}
+                  onOpenPractice={() => onOpenCourse(course.id, 'practice')}
+                  onOpenFormulas={() => onOpenCourse(course.id, 'formulas')}
+                />
               );
             })}
           </div>
         </div>
-
-        {/* Pilihan Cepat 8 Mata Kuliah (Desktop >= lg) */}
-        <div
-          className="hidden lg:flex flex-wrap items-center justify-center gap-2 mt-4 max-w-4xl"
-          role="group"
-          aria-label="Pilih cepat mata kuliah"
-        >
-          {orderedCourses.map((course, idx) => {
-            const active = idx === centerIndex;
-            const theme = COURSE_THEMES[course.id];
-            return (
-              <button
-                key={course.id}
-                type="button"
-                aria-pressed={active}
-                onClick={() => setCenterIndex(idx)}
-                className={`min-h-[44px] px-3.5 py-2 rounded-xl text-xs font-semibold border inline-flex items-center gap-2 transition-colors ${
-                  active
-                    ? 'bg-[#F4F5F8] text-[#0D0E12] border-[#F4F5F8]'
-                    : 'bg-[#161820] border-white/10 text-[#D1D5DB] hover:text-[#F4F5F8] hover:border-white/25'
-                }`}
-              >
-                <span
-                  className="w-2.5 h-2.5 rounded-full shrink-0"
-                  style={{ backgroundColor: theme.accentHex }}
-                  aria-hidden="true"
-                />
-                <span>{theme.cardTitle}</span>
-              </button>
-            );
-          })}
-        </div>
-
-        {/* Carousel Horizontal Responsif (Mobile & Tablet < lg) */}
-        <div className="lg:hidden w-full mt-6 flex gap-4 overflow-x-auto snap-x snap-mandatory px-1 pb-3">
-          {orderedCourses.map((course, idx) => {
-            const theme = COURSE_THEMES[course.id];
-            const stats = getCourseStats(progress[course.id], course.questions);
-            const active = idx === centerIndex;
-            return (
-              <button
-                key={course.id}
-                type="button"
-                onClick={() => setCenterIndex(idx)}
-                style={{
-                  background: `linear-gradient(165deg, ${theme.gradientFrom} 0%, ${theme.gradientTo} 100%)`,
-                }}
-                className={`snap-center shrink-0 w-[224px] h-[296px] rounded-[24px] relative overflow-hidden text-left border transition-transform flex flex-col justify-start ${
-                  active ? 'border-white/55 scale-[1.01]' : 'border-white/15 opacity-90'
-                }`}
-              >
-                <div className="absolute inset-x-0 top-0 z-10 p-4 pb-6 flex items-start justify-between gap-2 bg-gradient-to-b from-[#0D0E12]/80 via-[#0D0E12]/50 to-transparent">
-                  <div className="min-w-0">
-                    <h2 className="text-base font-extrabold text-white leading-tight">
-                      {theme.cardTitle}
-                    </h2>
-                    <p className="text-[11px] text-[#E5E7EB]">{theme.cardSubtitle}</p>
-                  </div>
-                  <span className="shrink-0 rounded-lg bg-[#0D0E12]/70 px-2 py-0.5 text-[11px] font-mono font-bold text-white border border-white/15">
-                    {stats.answeredCount}/{stats.total}
-                  </span>
-                </div>
-                <div className="absolute inset-x-0 bottom-0 h-[214px] pointer-events-none">
-                  <img
-                    src={theme.artPath}
-                    alt={course.name}
-                    width={224}
-                    height={214}
-                    className="w-full h-full object-cover object-bottom art-blend-mask"
-                  />
-                </div>
-              </button>
-            );
-          })}
-        </div>
-
-        {/* Action Dock untuk Kartu Fokus */}
-        <div className="mt-5 w-full max-w-4xl rounded-2xl console-surface p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
-          <div className="flex items-center gap-3.5 min-w-0">
-            <img
-              src={focusedTheme.artPath}
-              alt={focusedCourse.shortName}
-              width={52}
-              height={52}
-              className="w-13 h-13 rounded-xl object-cover shrink-0 border border-white/15"
-            />
-            <div className="min-w-0">
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="text-sm sm:text-base font-bold text-[#F4F5F8] truncate">
-                  {focusedCourse.name}
-                </span>
-                <span
-                  className="px-2 py-0.5 rounded-md text-[11px] font-mono font-bold border border-white/10"
-                  style={{ backgroundColor: focusedTheme.tintBg, color: focusedTheme.tintText }}
-                >
-                  {focusedCourse.topics.length} Bab
-                </span>
-              </div>
-              <p className="text-xs text-[#A1A8B8] truncate mt-0.5">
-                {focusedStats.answeredCount}/{focusedStats.total} soal tuntas
-                {focusedStats.answeredCount > 0 ? ` • Akurasi ${focusedStats.accuracy}%` : ''} •{' '}
-                {focusedTheme.tagline}
-              </p>
-            </div>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-2 shrink-0">
-            <button
-              type="button"
-              onClick={() => onStartQuickMixed(focusedCourse.id, 'practice')}
-              className="min-h-[44px] inline-flex items-center gap-2 rounded-xl bg-[#F59E0B] text-[#0D0E12] hover:bg-[#FBBF24] px-5 py-2.5 text-xs font-extrabold transition-colors"
-            >
-              <Play className="w-4 h-4" weight="fill" aria-hidden="true" />
-              Mulai 10 Soal
-            </button>
-            <button
-              type="button"
-              onClick={() => onOpenCourse(focusedCourse.id, 'formulas')}
-              className="min-h-[44px] inline-flex items-center gap-1.5 rounded-xl bg-[#1F222D] hover:bg-[#2A2E3C] border border-white/15 px-3.5 py-2.5 text-xs font-semibold text-[#F4F5F8] transition-colors"
-            >
-              <FunctionIcon className="w-4 h-4 text-[#7DD3FC]" weight="duotone" aria-hidden="true" />
-              Rumus
-            </button>
-            <button
-              type="button"
-              onClick={() => onOpenCourse(focusedCourse.id, 'examples')}
-              className="min-h-[44px] inline-flex items-center gap-1.5 rounded-xl bg-[#1F222D] hover:bg-[#2A2E3C] border border-white/15 px-3.5 py-2.5 text-xs font-semibold text-[#F4F5F8] transition-colors"
-            >
-              <FileText className="w-4 h-4 text-[#A1A8B8]" weight="duotone" aria-hidden="true" />
-              Contoh
-            </button>
-            <button
-              type="button"
-              onClick={() => onOpenCourse(focusedCourse.id, 'practice')}
-              className="min-h-[44px] inline-flex items-center gap-1.5 rounded-xl bg-[#1F222D] hover:bg-[#2A2E3C] border border-white/15 px-3.5 py-2.5 text-xs font-semibold text-[#F4F5F8] transition-colors"
-            >
-              Pilih Bab
-              <ArrowRight className="w-4 h-4" weight="bold" aria-hidden="true" />
-            </button>
-          </div>
-        </div>
       </section>
 
-      {/* Ringkasan Progres Belajar 8 Mata Kuliah */}
-      <section className="mt-10 console-surface rounded-3xl p-5 sm:p-6 space-y-5">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-white/[0.08]">
-          <div>
-            <h2 className="text-lg font-extrabold text-[#F4F5F8] flex items-center gap-2">
-              <Stack className="w-5 h-5 text-[#F59E0B]" weight="duotone" aria-hidden="true" />
-              Daftar dan Progres {courses.length} Mata Kuliah
-            </h2>
-            <p className="text-xs text-[#A1A8B8] mt-1">
-              Pilih mata kuliah untuk latihan campuran, latihan spesifik per bab, contoh soal, atau ringkasan rumus.
-            </p>
-          </div>
-          <div className="shrink-0 flex items-center gap-2 font-mono text-xs">
-            <span className="rounded-xl border border-white/10 bg-[#121319] px-3 py-2 text-[#F4F5F8] tabular-nums">
-              {totalAnswered}/{totalQuestions} tuntas
-            </span>
-            <span className="rounded-xl border border-white/10 bg-[#121319] px-3 py-2 text-[#A1A8B8] tabular-nums">
-              Akurasi {totalAnswered > 0 ? `${overallAccuracy}%` : '-'}
-            </span>
-          </div>
-        </div>
+      {/* Wavy divider transitioning to soft mint #EAF9F5 */}
+      <svg
+        viewBox="0 0 1440 54"
+        className="block w-full h-8 sm:h-12 bg-[#F4FAFF] text-[#EAF9F5]"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+      >
+        <path
+          fill="currentColor"
+          d="M0,22 C280,54 560,0 840,28 C1120,54 1280,12 1440,24 L1440,54 L0,54 Z"
+        />
+      </svg>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
-          {orderedCourses.map((course) => {
-            const theme = COURSE_THEMES[course.id];
-            const stats = getCourseStats(progress[course.id], course.questions);
-            const pct = Math.round((stats.answeredCount / Math.max(1, stats.total)) * 100);
+      {/* Band 3: Asymmetric Interactive Quick-Launch Studio */}
+      <section className="bg-[#EAF9F5] py-12 sm:py-16">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            {/* Left: Interactive Configurator */}
+            <div className="lg:col-span-7 space-y-5">
+              <div className="space-y-1.5">
+                <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#102A43]">
+                  Mulai Sesi Cepat Sesuai Fokus
+                </h2>
+                <p className="text-sm text-[#334E68] leading-relaxed max-w-xl">
+                  Pilih satu mata kuliah dan mode pengerjaan di bawah ini untuk langsung mengerjakan
+                  10 soal dalam tampilan belajar yang tenang tanpa distraksi.
+                </p>
+              </div>
 
-            return (
-              <div
-                key={course.id}
-                className="rounded-2xl border border-white/[0.08] bg-[#121319] p-4 flex items-center gap-3.5 hover:border-white/20 transition-colors"
-              >
-                <img
-                  src={theme.artPath}
-                  alt={course.shortName}
-                  width={52}
-                  height={52}
-                  className="w-13 h-13 rounded-xl object-cover shrink-0 border border-white/10"
-                />
-
-                <div className="min-w-0 flex-1 space-y-1.5">
-                  <div className="flex items-center justify-between gap-2">
-                    <a
-                      href={`#/course/${course.id}`}
-                      onClick={(e) => {
-                        e.preventDefault();
-                        onOpenCourse(course.id, 'practice');
-                      }}
-                      className="text-sm font-bold text-[#F4F5F8] hover:text-[#FCD34D] truncate"
-                    >
-                      {course.name}
-                    </a>
-                    <span
-                      className="shrink-0 px-2 py-0.5 rounded-md text-[10px] font-mono font-bold"
-                      style={{ backgroundColor: theme.tintBg, color: theme.tintText }}
-                    >
-                      {course.topics.length} Bab
-                    </span>
-                  </div>
-
-                  <div className="flex items-center gap-2.5">
-                    <div className="flex-1 h-1.5 rounded-full bg-white/[0.08] overflow-hidden">
-                      <div
-                        className="h-full rounded-full transition-all"
-                        style={{ width: `${pct}%`, backgroundColor: theme.accentHex }}
-                      />
-                    </div>
-                    <span className="font-mono text-[11px] text-[#A1A8B8] tabular-nums shrink-0">
-                      {stats.answeredCount}/{stats.total}
-                      {stats.answeredCount > 0 ? ` • ${stats.accuracy}%` : ''}
-                    </span>
-                  </div>
+              <div className="space-y-2.5">
+                <p className="text-xs font-semibold text-[#334E68]">1. Pilih mata kuliah</p>
+                <div className="flex flex-wrap gap-2" role="group" aria-label="Pilih mata kuliah sesi cepat">
+                  {orderedCourses.map((course) => {
+                    const theme = COURSE_THEMES[course.id];
+                    const active = course.id === quickCourseId;
+                    return (
+                      <button
+                        key={course.id}
+                        type="button"
+                        aria-pressed={active}
+                        onClick={() => setQuickCourseId(course.id)}
+                        className={`min-h-[44px] px-3.5 py-2 rounded-full text-xs font-semibold border inline-flex items-center gap-2 transition-colors ${
+                          active
+                            ? 'bg-[#145399] text-white border-[#145399]'
+                            : 'bg-white border-[#B9DFD5] text-[#102A43] hover:border-[#145399]'
+                        }`}
+                      >
+                        <span
+                          className="w-2.5 h-2.5 rounded-full shrink-0"
+                          style={{ backgroundColor: active ? '#F9C846' : theme.accentHex }}
+                          aria-hidden="true"
+                        />
+                        <span>{theme.cardTitle}</span>
+                      </button>
+                    );
+                  })}
                 </div>
+              </div>
+
+              <div className="space-y-2.5">
+                <p className="text-xs font-semibold text-[#334E68]">2. Pilih mode belajar</p>
+                <div className="inline-flex rounded-2xl bg-white border border-[#B9DFD5] p-1 gap-1">
+                  <button
+                    type="button"
+                    onClick={() => setQuickMode('practice')}
+                    className={`min-h-[44px] px-4 py-2 rounded-xl text-xs font-bold transition-colors ${
+                      quickMode === 'practice'
+                        ? 'bg-[#145399] text-white'
+                        : 'text-[#334E68] hover:text-[#102A43]'
+                    }`}
+                  >
+                    Mode Latihan (Dengan Bantuan)
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setQuickMode('exam')}
+                    className={`min-h-[44px] px-4 py-2 rounded-xl text-xs font-bold transition-colors ${
+                      quickMode === 'exam'
+                        ? 'bg-[#BE123C] text-white'
+                        : 'text-[#334E68] hover:text-[#102A43]'
+                    }`}
+                  >
+                    Mode Ujian (Timer)
+                  </button>
+                </div>
+              </div>
+
+              <div className="pt-2 flex flex-wrap items-center gap-3">
+                <button
+                  type="button"
+                  onClick={() => onStartQuickMixed(selectedCourse.id, quickMode)}
+                  className="btn-3d-sun min-h-[48px] inline-flex items-center gap-2 rounded-full px-7 py-3 text-sm font-bold"
+                >
+                  <Play className="w-4 h-4" weight="fill" aria-hidden="true" />
+                  <span>Mulai 10 Soal {selectedTheme.cardTitle}</span>
+                </button>
 
                 <button
                   type="button"
-                  aria-label={`Buka ${course.name}`}
-                  onClick={() => onOpenCourse(course.id, 'practice')}
-                  className="w-11 h-11 rounded-xl bg-[#1F222D] hover:bg-[#2A2E3C] border border-white/10 text-[#F4F5F8] inline-flex items-center justify-center shrink-0 transition-colors"
+                  onClick={() => onOpenCourse(selectedCourse.id, 'examples')}
+                  className="min-h-[48px] inline-flex items-center gap-1.5 rounded-full bg-white hover:bg-[#F4FAFF] border border-[#8EB3D1] px-5 py-3 text-xs font-bold text-[#102A43] transition-colors"
                 >
-                  <ArrowRight className="w-4 h-4" weight="bold" aria-hidden="true" />
+                  <span>Contoh Soal ({selectedCourse.solvedExamples.length})</span>
+                  <ArrowRight className="w-3.5 h-3.5" weight="bold" aria-hidden="true" />
                 </button>
               </div>
-            );
-          })}
+            </div>
+
+            {/* Right: Selected Course 3D Preview Card */}
+            <div className="lg:col-span-5">
+              <div
+                style={{ borderColor: selectedTheme.pastelBorder }}
+                className="rounded-[28px] bg-white border p-5 shadow-[0_18px_36px_-18px_rgba(16,42,67,0.16)] space-y-4"
+              >
+                <div className="flex items-center gap-4">
+                  <div
+                    style={{ backgroundColor: selectedTheme.pastelBg, borderColor: selectedTheme.pastelBorder }}
+                    className="w-24 h-24 rounded-2xl border overflow-hidden shrink-0"
+                  >
+                    <img
+                      src={selectedTheme.artPath}
+                      alt={selectedCourse.name}
+                      width={96}
+                      height={96}
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    <span
+                      style={{ backgroundColor: selectedTheme.tintBg, color: selectedTheme.tintText }}
+                      className="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold mb-1"
+                    >
+                      {selectedCourse.topics.length} bab • {selectedCourse.questions.length} soal
+                    </span>
+                    <h3 className="font-display text-xl font-bold text-[#102A43] leading-tight">
+                      {selectedCourse.name}
+                    </h3>
+                    <p className="text-xs text-[#486581] mt-1 font-mono tabular-nums">
+                      {selectedStats.answeredCount}/{selectedStats.total} tuntas
+                      {selectedStats.answeredCount > 0 ? ` • Akurasi ${selectedStats.accuracy}%` : ''}
+                    </p>
+                  </div>
+                </div>
+
+                <div className="border-t border-[#E6F0F8] pt-3.5 space-y-2">
+                  <div className="flex items-center gap-1.5 text-xs font-semibold text-[#334E68]">
+                    <Stack className="w-4 h-4 text-[#145399]" weight="duotone" aria-hidden="true" />
+                    <span>Cakupan bab materi</span>
+                  </div>
+                  <ul className="space-y-1.5">
+                    {selectedCourse.topics.slice(0, 4).map((topic) => (
+                      <li
+                        key={topic}
+                        className="text-xs text-[#334E68] bg-[#F4FAFF] border border-[#E0EDF7] rounded-xl px-3 py-2 truncate"
+                      >
+                        {topic}
+                      </li>
+                    ))}
+                    {selectedCourse.topics.length > 4 && (
+                      <li className="text-xs font-medium text-[#486581] pl-1">
+                        dan {selectedCourse.topics.length - 4} bab lainnya
+                      </li>
+                    )}
+                  </ul>
+                </div>
+
+                <div className="flex items-center justify-between pt-2 text-xs text-[#486581]">
+                  <span>Total contoh terjawab: {totalExamples}</span>
+                  <button
+                    type="button"
+                    onClick={() => onOpenCourse(selectedCourse.id, 'practice')}
+                    className="font-bold text-[#145399] hover:underline inline-flex items-center gap-1"
+                  >
+                    <span>Pilih Bab</span>
+                    <ArrowRight className="w-3.5 h-3.5" weight="bold" aria-hidden="true" />
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
     </div>

@@ -1,6 +1,5 @@
 import { CheckCircle, XCircle } from '@phosphor-icons/react';
 import type { TrueFalseQuestion as TrueFalseType } from '../../types/quiz';
-import { playSelect } from '../../utils/sound';
 import { MathText } from '../MathText';
 
 interface Props {
@@ -21,7 +20,7 @@ export function TrueFalseQuestion({ question, value, onChange, mode, accentHex: 
 
   return (
     <div className="space-y-4">
-      <div className="rounded-2xl border border-white/[0.08] bg-[#121319] p-4 text-sm leading-relaxed text-[#F4F5F8] font-medium">
+      <div className="rounded-2xl border border-[#D5E6F3] bg-[#F4FAFF] p-4 text-sm sm:text-[15px] leading-relaxed text-[#102A43] font-medium">
         <MathText text={question.statement} />
       </div>
       <div className="grid grid-cols-2 gap-3">
@@ -30,13 +29,13 @@ export function TrueFalseQuestion({ question, value, onChange, mode, accentHex: 
           const isCorrect = question.correctAnswer === c.val;
 
           let cls =
-            'border-white/[0.08] bg-[#121319] hover:border-white/25 hover:bg-[#1E2029] text-white';
+            'border-[#BFD4E6] bg-white hover:border-[#145399] hover:bg-[#F4FAFF] text-[#102A43]';
           if (locked) {
-            if (isCorrect) cls = 'border-emerald-400/70 bg-emerald-500/15 text-emerald-200';
-            else if (isSelected && !isCorrect) cls = 'border-rose-400/70 bg-rose-500/15 text-rose-200';
-            else cls = 'border-white/[0.06] bg-[#101116] text-[#8E95A6]';
+            if (isCorrect) cls = 'border-[#059669] bg-[#ECFDF5] text-[#065F46]';
+            else if (isSelected && !isCorrect) cls = 'border-[#E11D48] bg-[#FFF1F2] text-[#9F1239]';
+            else cls = 'border-[#E2ECF4] bg-[#F8FBFF] text-[#64748B]';
           } else if (isSelected) {
-            cls = 'text-[#0D0E12] font-bold';
+            cls = 'border-[#145399] bg-[#145399] text-white';
           }
 
           return (
@@ -44,20 +43,12 @@ export function TrueFalseQuestion({ question, value, onChange, mode, accentHex: 
               key={String(c.val)}
               type="button"
               disabled={locked}
-              onClick={() => {
-                playSelect();
-                onChange(c.val);
-              }}
-              style={
-                !locked && isSelected
-                  ? { backgroundColor: '#F59E0B', borderColor: '#F59E0B' }
-                  : undefined
-              }
-              className={`min-h-[48px] rounded-xl border px-4 py-3.5 font-bold text-sm flex items-center justify-center gap-2 transition-colors ${cls}`}
+              onClick={() => onChange(c.val)}
+              className={`min-h-[50px] rounded-2xl border px-4 py-3.5 font-bold text-sm flex items-center justify-center gap-2 transition-colors ${cls}`}
             >
               <span>{c.label}</span>
-              {locked && isCorrect && <CheckCircle className="w-4 h-4 text-emerald-400" weight="fill" aria-hidden="true" />}
-              {locked && isSelected && !isCorrect && <XCircle className="w-4 h-4 text-rose-400" weight="fill" aria-hidden="true" />}
+              {locked && isCorrect && <CheckCircle className="w-4 h-4 text-[#059669]" weight="fill" aria-hidden="true" />}
+              {locked && isSelected && !isCorrect && <XCircle className="w-4 h-4 text-[#E11D48]" weight="fill" aria-hidden="true" />}
             </button>
           );
         })}

@@ -33,9 +33,9 @@ function DigraphSvg({
   const edgeSet = new Set(edges.map(([a, b]) => `${a}->${b}`));
 
   return (
-    <div className="rounded-2xl border-2 border-[#334155] bg-[#F8FAFC] text-zinc-900 p-4 shadow-inner">
+    <div className="rounded-2xl border border-[#CBDCEB] bg-[#F8FBFF] text-[#102A43] p-4 shadow-sm">
       {title && (
-        <p className="text-xs font-mono font-bold uppercase tracking-wider text-slate-600 mb-2">
+        <p className="text-xs font-mono font-semibold text-[#334E68] mb-2">
           {title}
         </p>
       )}
@@ -173,9 +173,9 @@ function VennSvg({
   accentHex?: string;
 }) {
   return (
-    <div className="rounded-2xl border-2 border-[#334155] bg-[#F8FAFC] text-zinc-900 p-4 shadow-inner">
+    <div className="rounded-2xl border border-[#CBDCEB] bg-[#F8FBFF] text-[#102A43] p-4 shadow-sm">
       {title && (
-        <p className="text-xs font-mono font-bold uppercase tracking-wider text-slate-600 mb-2">
+        <p className="text-xs font-mono font-semibold text-[#334E68] mb-2">
           {title}
         </p>
       )}
@@ -269,9 +269,9 @@ function LogicGateSvg({
   const outPos = pos.get(outputId);
 
   return (
-    <div className="rounded-2xl border-2 border-[#334155] bg-[#F8FAFC] text-zinc-900 p-4 overflow-x-auto shadow-inner">
+    <div className="rounded-2xl border border-[#CBDCEB] bg-[#F8FBFF] text-[#102A43] p-4 overflow-x-auto shadow-sm">
       {title && (
-        <p className="text-xs font-mono font-bold uppercase tracking-wider text-slate-600 mb-2">
+        <p className="text-xs font-mono font-semibold text-[#334E68] mb-2">
           {title}
         </p>
       )}
@@ -379,9 +379,9 @@ function EconChartSvg({
   accentHex?: string;
 }) {
   return (
-    <div className="rounded-2xl border-2 border-[#334155] bg-[#F8FAFC] text-zinc-900 p-4 shadow-inner">
+    <div className="rounded-2xl border border-[#CBDCEB] bg-[#F8FBFF] text-[#102A43] p-4 shadow-sm">
       {title && (
-        <p className="text-xs font-mono font-bold uppercase tracking-wider text-slate-600 mb-2">
+        <p className="text-xs font-mono font-semibold text-[#334E68] mb-2">
           {title}
         </p>
       )}
@@ -449,33 +449,33 @@ export function VisualBlock({ visual, accentHex }: VisualBlockProps) {
   switch (visual.kind) {
     case 'table':
       return (
-        <div className="rounded-2xl border border-white/[0.08] bg-[#121319] overflow-hidden">
+        <div className="rounded-2xl border border-[#D5E6F3] bg-white overflow-hidden shadow-sm">
           {visual.title && (
-            <div className="px-4 py-2.5 bg-[#1B1D26] border-b border-white/[0.08] text-xs font-mono font-bold uppercase tracking-wider text-white">
+            <div className="px-4 py-2.5 bg-[#E6F4FF] border-b border-[#D5E6F3] text-xs font-mono font-semibold text-[#102A43]">
               {visual.title}
             </div>
           )}
           <div className="overflow-x-auto">
             <table className="w-full text-sm border-collapse">
               <thead>
-                <tr className="bg-white/[0.03] border-b border-white/[0.08]">
+                <tr className="bg-[#F4FAFF] border-b border-[#D5E6F3]">
                   {visual.headers.map((h, i) => (
                     <th
                       key={i}
-                      className="px-3.5 py-2.5 text-left text-xs font-bold text-[#D1D5DB] whitespace-nowrap"
+                      className="px-3.5 py-2.5 text-left text-xs font-bold text-[#334E68] whitespace-nowrap"
                     >
                       <MathText text={h} />
                     </th>
                   ))}
                 </tr>
               </thead>
-              <tbody className="divide-y divide-white/[0.06]">
+              <tbody className="divide-y divide-[#E6F0F8]">
                 {visual.rows.map((row, rIdx) => (
-                  <tr key={rIdx} className="hover:bg-white/[0.02]">
+                  <tr key={rIdx} className="hover:bg-[#F8FBFF]">
                     {row.map((cell, cIdx) => (
                       <td
                         key={cIdx}
-                        className="px-3.5 py-2 text-[#F4F5F8] tabular-nums whitespace-nowrap"
+                        className="px-3.5 py-2 text-[#102A43] tabular-nums whitespace-nowrap"
                       >
                         <MathText text={cell} />
                       </td>
@@ -491,19 +491,19 @@ export function VisualBlock({ visual, accentHex }: VisualBlockProps) {
     case 'quote':
       return (
         <div
-          className="rounded-2xl border border-white/[0.08] bg-[#121319] p-4 border-l-4"
-          style={{ borderLeftColor: accentHex ?? '#FFFFFF' }}
+          className="rounded-2xl border border-[#D5E6F3] bg-[#F8FBFF] p-4 border-l-4"
+          style={{ borderLeftColor: accentHex ?? '#145399' }}
         >
           {visual.label && (
-            <p className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#9EA3B0] mb-1.5">
+            <p className="text-[11px] font-mono font-semibold text-[#486581] mb-1.5">
               {visual.label}
             </p>
           )}
-          <div className="text-sm leading-relaxed text-[#F4F5F8]">
+          <div className="text-sm leading-relaxed text-[#102A43]">
             <MathText text={visual.text} />
           </div>
           {visual.source && (
-            <p className="mt-2 text-xs font-medium text-[#A1A8B8]">Sumber: {visual.source}</p>
+            <p className="mt-2 text-xs font-medium text-[#486581]">Sumber: {visual.source}</p>
           )}
         </div>
       );

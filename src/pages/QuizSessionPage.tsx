@@ -8,7 +8,10 @@ import {
   Clock,
   Flag,
   Function as FunctionIcon,
+  Lightbulb,
   PaperPlaneRight,
+  Question as QuestionIcon,
+  Scissors,
   X,
 } from '@phosphor-icons/react';
 import type {
@@ -19,7 +22,7 @@ import type {
   UserAnswer,
 } from '../types/quiz';
 import { gradeQuestion, isAnswerComplete } from '../utils/grading';
-import { buildConceptHint, COURSE_THEMES } from '../utils/gamification';
+import { buildConceptHint, COURSE_THEMES } from '../utils/courseThemes';
 import {
   getQuestionVariant,
   hasNumberVariants,
@@ -27,7 +30,6 @@ import {
 } from '../utils/variants';
 import { QuestionRenderer } from '../components/questions/QuestionRenderer';
 import { SessionResult } from '../components/SessionResult';
-import { QuizCompanionDock } from '../components/QuizCompanionDock';
 import { FormulaDrawerModal } from '../components/FormulaDrawerModal';
 
 interface QuizSessionPageProps {
@@ -71,8 +73,10 @@ export function QuizSessionPage({
   const [hintsByQ, setHintsByQ] = useState<Record<string, string>>({});
   const [variantIndexByQ, setVariantIndexByQ] = useState<Record<string, number>>({});
   const [formulaOpen, setFormulaOpen] = useState(false);
+  const [helpMenuOpen, setHelpMenuOpen] = useState(false);
 
   const submittedRef = useRef(false);
+  const helpMenuRef = useRef<HTMLDivElement>(null);
   const totalExamSeconds = examMinutes * 60;
   const theme = COURSE_THEMES[course.id];
 
@@ -81,7 +85,6 @@ export function QuizSessionPage({
     [questions, variantIndexByQ],
   );
 
-  // State loading singkat untuk memberi jeda persiapan soal.
   useEffect(() => {
     const reduced =
       typeof window !== 'undefined' &&
@@ -90,7 +93,7 @@ export function QuizSessionPage({
       setPreparing(false);
       return;
     }
-    const t = window.setTimeout(() => setPreparing(false), 200);
+    const t = window.setTimeout(() => setPreparing(false), 160);
     return () => window.clearTimeout(t);
   }, [questions]);
 
@@ -123,6 +126,24 @@ export function QuizSessionPage({
     return () => window.clearInterval(timer);
   }, [finishSession, isFinished, mode, preparing, totalExamSeconds]);
 
+  useEffect(() => {
+    if (!helpMenuOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setHelpMenuOpen(false);
+    };
+    const onClickOutside = (e: MouseEvent) => {
+      if (helpMenuRef.current && !helpMenuRef.current.contains(e.target as Node)) {
+        setHelpMenuOpen(false);
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    window.addEventListener('mousedown', onClickOutside);
+    return () => {
+      window.removeEventListener('keydown', onKey);
+      window.removeEventListener('mousedown', onClickOutside);
+    };
+  }, [helpMenuOpen]);
+
   const activeQuestion = activeQuestions[currentIndex];
   const isCurrentChecked = activeQuestion ? Boolean(checkedIds[activeQuestion.id]) : false;
 
@@ -149,32 +170,32 @@ export function QuizSessionPage({
 
   if (preparing) {
     return (
-      <div className="max-w-4xl mx-auto py-8" aria-live="polite" aria-busy="true">
-        <div className="console-surface rounded-3xl p-8 space-y-5">
+      <div className="max-w-3xl mx-auto px-4 sm:px-6 py-10" aria-live="polite" aria-busy="true">
+        <div className="card-daylight rounded-3xl p-8 space-y-5">
           <div className="flex items-center gap-3">
             <img
               src={theme.artPath}
               alt={course.shortName}
               width={48}
               height={48}
-              className="w-12 h-12 rounded-xl object-cover border border-white/15"
+              className="w-12 h-12 rounded-xl object-cover border border-[#D5E6F3]"
             />
             <div>
-              <div className="text-sm font-bold text-[#F4F5F8]">
+              <div className="text-sm font-bold text-[#102A43]">
                 Menyiapkan soal {course.shortName}...
               </div>
-              <div className="text-xs text-[#A1A8B8]">
+              <div className="text-xs text-[#486581]">
                 {topicFilter
                   ? `Memilih soal untuk bab ${topicFilter}.`
-                  : 'Memilih paket soal terbaik sesuai riwayat latihan Anda.'}
+                  : 'Memilih paket soal sesuai riwayat latihan Anda.'}
               </div>
             </div>
           </div>
           <div className="space-y-3">
-            <div className="h-4 w-1/3 rounded-lg bg-white/[0.08]" />
-            <div className="h-16 w-full rounded-xl bg-white/[0.06]" />
-            <div className="h-12 w-full rounded-xl bg-white/[0.06]" />
-            <div className="h-12 w-full rounded-xl bg-white/[0.06]" />
+            <div className="h-4 w-1/3 rounded-lg bg-[#E6F0F8]" />
+            <div className="h-16 w-full rounded-xl bg-[#EEF5FB]" />
+            <div className="h-12 w-full rounded-xl bg-[#EEF5FB]" />
+            <div className="h-12 w-full rounded-xl bg-[#EEF5FB]" />
           </div>
         </div>
       </div>
@@ -183,32 +204,36 @@ export function QuizSessionPage({
 
   if (activeQuestions.length === 0) {
     return (
-      <div className="console-surface rounded-2xl p-8 text-center space-y-4">
-        <p className="text-[#A1A8B8]">Soal belum tersedia untuk pilihan ini.</p>
-        <button
-          type="button"
-          onClick={onExit}
-          className="min-h-[44px] px-5 py-2.5 rounded-xl bg-[#F4F5F8] text-[#0D0E12] text-sm font-bold"
-        >
-          Kembali ke Mata Kuliah
-        </button>
+      <div className="max-w-3xl mx-auto px-4 sm:px-6 py-10">
+        <div className="card-daylight rounded-3xl p-8 text-center space-y-4">
+          <p className="text-[#486581]">Soal belum tersedia untuk pilihan ini.</p>
+          <button
+            type="button"
+            onClick={onExit}
+            className="min-h-[44px] px-5 py-2.5 rounded-xl bg-[#145399] text-white text-sm font-bold"
+          >
+            Kembali ke Mata Kuliah
+          </button>
+        </div>
       </div>
     );
   }
 
   if (isFinished) {
     return (
-      <SessionResult
-        course={course}
-        questions={activeQuestions}
-        answers={answers}
-        durationSeconds={elapsedSeconds}
-        filterType={filterType}
-        topicFilter={topicFilter}
-        unseenRemaining={unseenRemaining}
-        onTryAnother10={onTryAnother10}
-        onBackToCourse={onExit}
-      />
+      <div className="px-4 sm:px-6 pt-6">
+        <SessionResult
+          course={course}
+          questions={activeQuestions}
+          answers={answers}
+          durationSeconds={elapsedSeconds}
+          filterType={filterType}
+          topicFilter={topicFilter}
+          unseenRemaining={unseenRemaining}
+          onTryAnother10={onTryAnother10}
+          onBackToCourse={onExit}
+        />
+      </div>
     );
   }
 
@@ -220,8 +245,16 @@ export function QuizSessionPage({
   const currentGrade = isChecked ? gradeQuestion(currentQuestion, currentAnswer) : undefined;
   const currentVariantIdx = variantIndexByQ[currentQuestion.id] ?? 0;
   const canChangeNumbers = mode === 'practice' && hasNumberVariants(currentQuestion.id);
+  const canUseFiftyFifty =
+    mode === 'practice' &&
+    !isChecked &&
+    currentQuestion.type === 'mcq' &&
+    !eliminatedByQ[currentQuestion.id] &&
+    currentQuestion.options.length >= 3;
+  const hintUsed = Boolean(hintsByQ[currentQuestion.id]);
 
   const answeredCount = activeQuestions.filter((q) => isAnswerComplete(q, answers[q.id])).length;
+  const progressPct = Math.round(((currentIndex + 1) / Math.max(1, activeQuestions.length)) * 100);
 
   const remainingSeconds = Math.max(0, totalExamSeconds - elapsedSeconds);
   const displaySeconds = mode === 'exam' ? remainingSeconds : elapsedSeconds;
@@ -235,6 +268,7 @@ export function QuizSessionPage({
   };
 
   const handleCheckPractice = () => {
+    setHelpMenuOpen(false);
     setCheckedIds((prev) => ({ ...prev, [currentQuestion.id]: true }));
   };
 
@@ -255,12 +289,14 @@ export function QuizSessionPage({
         return copy;
       });
     }
+    setHelpMenuOpen(false);
   };
 
   const handleUseHint = () => {
     if (mode !== 'practice' || isChecked || hintsByQ[currentQuestion.id]) return;
     const hint = buildConceptHint(currentQuestion);
     setHintsByQ((prev) => ({ ...prev, [currentQuestion.id]: hint }));
+    setHelpMenuOpen(false);
   };
 
   const handleChangeNumbers = () => {
@@ -301,307 +337,327 @@ export function QuizSessionPage({
   };
 
   return (
-    <div className="max-w-6xl mx-auto space-y-5 pb-14">
-      {/* Top Bar Sesi */}
-      <div className="rounded-2xl border border-white/10 bg-[#161820] px-4 sm:px-5 py-3 flex flex-wrap items-center justify-between gap-3 sticky top-18 z-20 shadow-lg">
-        <div className="flex items-center gap-3 min-w-0">
-          {confirmExit ? (
-            <div className="min-h-[44px] inline-flex items-center gap-2 text-xs bg-rose-500/15 border border-rose-400/50 px-3 py-1 rounded-xl">
-              <span className="font-semibold text-rose-200">Keluar sesi?</span>
+    <div className="max-w-3xl mx-auto px-4 sm:px-6 pt-5 pb-16 space-y-4">
+      {/* Slim Quiet Top Session Bar */}
+      <div className="rounded-2xl border border-[#D5E6F3] bg-white/95 backdrop-blur-md px-3.5 sm:px-4 py-2.5 shadow-sm sticky top-[72px] z-20 space-y-2">
+        <div className="flex items-center justify-between gap-3">
+          <div className="flex items-center gap-2.5 min-w-0">
+            {confirmExit ? (
+              <div className="min-h-[40px] inline-flex items-center gap-2 text-xs bg-[#FFF1F2] border border-[#FDA4AF] px-3 py-1 rounded-xl">
+                <span className="font-semibold text-[#9F1239]">Keluar?</span>
+                <button
+                  type="button"
+                  onClick={onExit}
+                  className="font-bold text-[#BE123C] underline px-1"
+                >
+                  Ya
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setConfirmExit(false)}
+                  className="text-[#334E68] hover:text-[#102A43] px-1"
+                >
+                  Batal
+                </button>
+              </div>
+            ) : (
               <button
                 type="button"
-                onClick={onExit}
-                className="font-bold text-rose-200 underline px-1"
+                onClick={() => setConfirmExit(true)}
+                className="min-h-[40px] inline-flex items-center gap-1.5 text-xs font-semibold text-[#486581] hover:text-[#102A43] pr-1 shrink-0"
               >
-                Keluar
+                <ArrowLeft className="w-4 h-4" weight="bold" aria-hidden="true" />
+                <span>Keluar</span>
               </button>
-              <button
-                type="button"
-                onClick={() => setConfirmExit(false)}
-                className="text-white hover:underline px-1"
-              >
-                Lanjut
-              </button>
+            )}
+            <span className="text-[#CBDCEB]" aria-hidden="true">|</span>
+            <div className="text-xs sm:text-sm font-bold text-[#102A43] truncate">
+              <span style={{ color: theme.tintText }}>{theme.cardTitle}</span>
+              <span className="hidden sm:inline font-normal text-[#486581]">
+                {' '}• {filterType === 'mixed' ? 'Campuran' : currentMeta?.shortLabel}
+                {topicFilter ? ` • ${topicFilter}` : ''}
+              </span>
             </div>
-          ) : (
+          </div>
+
+          <div className="flex items-center gap-2 shrink-0">
+            <span className="text-xs font-mono font-semibold text-[#334E68] tabular-nums hidden sm:inline">
+              {currentIndex + 1}/{activeQuestions.length}
+            </span>
+            <div
+              className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full font-mono text-xs font-bold tabular-nums border ${
+                mode === 'exam' && remainingSeconds <= 120
+                  ? 'bg-[#FFF1F2] border-[#FDA4AF] text-[#BE123C]'
+                  : 'bg-[#F4FAFF] border-[#D5E6F3] text-[#102A43]'
+              }`}
+            >
+              <Clock className="w-3.5 h-3.5 text-[#486581]" weight="duotone" aria-hidden="true" />
+              {clockStr}
+            </div>
+          </div>
+        </div>
+
+        <div className="w-full h-1.5 rounded-full bg-[#E6F0F8] overflow-hidden">
+          <div
+            className="h-full rounded-full transition-all duration-300"
+            style={{ width: `${progressPct}%`, backgroundColor: '#145399' }}
+          />
+        </div>
+      </div>
+
+      {/* Compact Centered Question Number Strip */}
+      <div className="flex flex-wrap items-center justify-center gap-1.5 py-1" aria-label="Navigasi nomor soal">
+        {activeQuestions.map((q, idx) => {
+          const active = idx === currentIndex;
+          const answered = isAnswerComplete(q, answers[q.id]);
+          const checked = Boolean(checkedIds[q.id]);
+          const flagged = Boolean(flaggedIds[q.id]);
+          const ok = checked ? gradeQuestion(q, answers[q.id]).isCorrect : false;
+
+          let cls =
+            'border-[#BFD4E6] bg-white text-[#486581] hover:text-[#102A43] hover:border-[#145399]';
+
+          if (active) {
+            cls = 'bg-[#145399] text-white border-[#145399] shadow-sm';
+          } else if (checked) {
+            cls = ok
+              ? 'border-[#10B981] bg-[#ECFDF5] text-[#065F46]'
+              : 'border-[#F43F5E] bg-[#FFF1F2] text-[#9F1239]';
+          } else if (flagged) {
+            cls = 'border-[#F59E0B] bg-[#FFFBEB] text-[#92400E]';
+          } else if (answered) {
+            cls = 'border-[#145399]/60 bg-[#E6F4FF] text-[#145399]';
+          }
+
+          return (
+            <button
+              key={q.id}
+              type="button"
+              aria-label={`Soal ${idx + 1}${checked ? (ok ? ', benar' : ', kurang tepat') : answered ? ', terisi' : ''}`}
+              onClick={() => {
+                setHelpMenuOpen(false);
+                setCurrentIndex(idx);
+              }}
+              className={`w-11 h-11 rounded-full border font-mono text-xs font-bold transition-colors relative flex items-center justify-center ${cls}`}
+            >
+              <span>{idx + 1}</span>
+              {checked && !active && (
+                <span
+                  aria-hidden="true"
+                  className={`absolute -top-0.5 -right-0.5 w-4 h-4 rounded-full border border-white flex items-center justify-center ${
+                    ok ? 'bg-[#059669]' : 'bg-[#E11D48]'
+                  }`}
+                >
+                  {ok ? (
+                    <Check className="w-2.5 h-2.5 text-white" weight="bold" />
+                  ) : (
+                    <X className="w-2.5 h-2.5 text-white" weight="bold" />
+                  )}
+                </span>
+              )}
+              {flagged && !active && !checked && (
+                <span
+                  aria-hidden="true"
+                  className="absolute -top-0.5 -right-0.5 w-4 h-4 rounded-full bg-[#F59E0B] text-[#102A43] flex items-center justify-center border border-white"
+                >
+                  <Flag className="w-2.5 h-2.5" weight="fill" />
+                </span>
+              )}
+            </button>
+          );
+        })}
+      </div>
+
+      {/* Single Calm Centered White Study Canvas */}
+      <div className="card-daylight rounded-[28px] p-5 sm:p-8">
+        <QuestionRenderer
+          question={currentQuestion}
+          typeMeta={currentMeta}
+          value={currentAnswer}
+          onChange={handleAnswerChange}
+          mode={mode === 'practice' && isChecked ? 'review' : 'interactive'}
+          accentHex={theme.accentHex}
+          tintBg={theme.tintBg}
+          tintText={theme.tintText}
+          showExplanation={mode === 'practice' && isChecked}
+          isCorrect={currentGrade?.isCorrect}
+          numberLabel={`Soal ${currentIndex + 1} dari ${activeQuestions.length}`}
+          variantBadge={
+            currentVariantIdx > 0
+              ? `Angka baru ${currentVariantIdx}/${MAX_NUMBER_VARIANTS}`
+              : undefined
+          }
+          eliminatedMcqIndices={eliminatedByQ[currentQuestion.id]}
+          revealedHint={hintsByQ[currentQuestion.id]}
+        />
+
+        {/* Quiet Uncluttered Bottom Action Bar */}
+        <div className="mt-7 pt-5 border-t border-[#E6F0F8] flex flex-wrap items-center justify-between gap-3">
+          <div className="flex flex-wrap items-center gap-2">
             <button
               type="button"
-              onClick={() => setConfirmExit(true)}
-              className="min-h-[44px] inline-flex items-center gap-1.5 text-xs font-semibold text-[#A1A8B8] hover:text-[#F4F5F8]"
+              disabled={currentIndex === 0}
+              onClick={() => {
+                setHelpMenuOpen(false);
+                setCurrentIndex((i) => Math.max(0, i - 1));
+              }}
+              className="min-h-[44px] inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold border border-[#BFD4E6] bg-white hover:bg-[#F4FAFF] text-[#334E68] hover:text-[#102A43] disabled:opacity-40 transition-colors"
             >
               <ArrowLeft className="w-4 h-4" weight="bold" aria-hidden="true" />
-              Keluar
+              <span>Sebelumnya</span>
             </button>
-          )}
-          <span className="text-white/15" aria-hidden="true">|</span>
-          <img
-            src={theme.artPath}
-            alt={course.shortName}
-            width={32}
-            height={32}
-            className="hidden sm:block w-8 h-8 rounded-lg object-cover border border-white/15 shrink-0"
-          />
-          <div className="text-xs md:text-sm font-bold text-[#F4F5F8] truncate">
-            <span style={{ color: theme.tintText }}>{theme.cardTitle}</span>{' '}
-            <span className="font-normal text-[#A1A8B8]">
-              • {filterType === 'mixed' ? 'Campuran' : currentMeta?.shortLabel}
-              {topicFilter ? ` • ${topicFilter}` : ''}
-            </span>
-          </div>
-        </div>
 
-        <div className="flex items-center gap-2">
-          <div
-            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg font-mono text-xs font-bold tabular-nums border ${
-              mode === 'exam' && remainingSeconds <= 120
-                ? 'bg-rose-500/20 border-rose-400 text-rose-200'
-                : 'bg-[#121319] border-white/10 text-[#F4F5F8]'
-            }`}
-          >
-            <Clock className="w-3.5 h-3.5 text-[#A1A8B8]" weight="duotone" aria-hidden="true" />
-            {clockStr}
-          </div>
-        </div>
-      </div>
-
-      {/* Layout Arena 2 Kolom: Kiri Kartu Soal, Kanan Pendamping & Bantuan Gratis */}
-      <div className="grid grid-cols-1 lg:grid-cols-[1fr_296px] gap-6 items-start">
-        <div className="space-y-5 min-w-0">
-          {/* Bar Pendamping Ringkas di Mobile/Tablet */}
-          <div className="lg:hidden">
-            <QuizCompanionDock
-              mode={mode}
-              questionType={currentQuestion.type}
-              isChecked={isChecked}
-              isCorrect={currentGrade?.isCorrect}
-              currentIndex={currentIndex}
-              total={activeQuestions.length}
-              eliminatedUsedOnCurrent={Boolean(eliminatedByQ[currentQuestion.id])}
-              hintUsedOnCurrent={Boolean(hintsByQ[currentQuestion.id])}
-              canChangeNumbers={canChangeNumbers}
-              numberVariantCount={currentVariantIdx}
-              maxNumberVariants={MAX_NUMBER_VARIANTS}
-              onUseFiftyFifty={handleUseFiftyFifty}
-              onUseHint={handleUseHint}
-              onOpenFormulaHelper={() => setFormulaOpen(true)}
-              onChangeNumbers={handleChangeNumbers}
-            />
-          </div>
-
-          {/* Navigasi Nomor Soal (Minimal 44x44px) */}
-          <div className="console-surface rounded-2xl p-3.5 flex flex-wrap items-center justify-between gap-3">
-            <div className="flex flex-wrap items-center gap-1.5">
-              {activeQuestions.map((q, idx) => {
-                const active = idx === currentIndex;
-                const answered = isAnswerComplete(q, answers[q.id]);
-                const checked = Boolean(checkedIds[q.id]);
-                const flagged = Boolean(flaggedIds[q.id]);
-                const ok = checked ? gradeQuestion(q, answers[q.id]).isCorrect : false;
-
-                let cls =
-                  'border-white/10 bg-[#121319] text-[#A1A8B8] hover:text-[#F4F5F8] hover:border-white/30';
-                let style: React.CSSProperties | undefined;
-
-                if (active) {
-                  cls = 'bg-[#F4F5F8] text-[#0D0E12] border-[#F4F5F8]';
-                } else if (checked) {
-                  cls = ok
-                    ? 'border-emerald-400/55 bg-emerald-500/15 text-emerald-200'
-                    : 'border-rose-400/55 bg-rose-500/15 text-rose-200';
-                } else if (flagged) {
-                  cls = 'border-amber-400/60 bg-amber-400/15 text-[#FCD34D]';
-                } else if (answered) {
-                  cls = 'border-white/30 bg-[#1F222D] text-[#F4F5F8]';
-                  style = { borderColor: theme.accentHex };
-                }
-
-                return (
-                  <button
-                    key={q.id}
-                    type="button"
-                    aria-label={`Soal ${idx + 1}${checked ? (ok ? ', benar' : ', kurang tepat') : answered ? ', terisi' : ''}`}
-                    onClick={() => setCurrentIndex(idx)}
-                    style={style}
-                    className={`w-11 h-11 rounded-xl border font-mono text-xs font-bold transition-colors relative flex items-center justify-center ${cls}`}
-                  >
-                    <span>{idx + 1}</span>
-                    {checked && !active && (
-                      <span
-                        aria-hidden="true"
-                        className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-[#0D0E12] border border-white/20 flex items-center justify-center"
-                      >
-                        {ok ? (
-                          <Check className="w-2.5 h-2.5 text-emerald-400" weight="bold" />
-                        ) : (
-                          <X className="w-2.5 h-2.5 text-rose-400" weight="bold" />
-                        )}
-                      </span>
-                    )}
-                    {flagged && !active && !checked && (
-                      <span
-                        aria-hidden="true"
-                        className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-[#F59E0B] text-[#0D0E12] flex items-center justify-center"
-                      >
-                        <Flag className="w-2.5 h-2.5" weight="fill" />
-                      </span>
-                    )}
-                  </button>
-                );
-              })}
-            </div>
-
-            <span className="text-xs text-[#A1A8B8] font-mono tabular-nums">
-              Soal <strong className="text-[#F4F5F8]">{currentIndex + 1}/{activeQuestions.length}</strong> • Terisi:{' '}
-              <strong className="text-[#F4F5F8]">{answeredCount}/{activeQuestions.length}</strong>
-            </span>
-          </div>
-
-          {/* Kartu Soal Aktif */}
-          <div className="console-surface rounded-3xl p-5 sm:p-6 md:p-8 relative">
-            <QuestionRenderer
-              question={currentQuestion}
-              typeMeta={currentMeta}
-              value={currentAnswer}
-              onChange={handleAnswerChange}
-              mode={mode === 'practice' && isChecked ? 'review' : 'interactive'}
-              accentHex={theme.accentHex}
-              tintBg={theme.tintBg}
-              tintText={theme.tintText}
-              showExplanation={mode === 'practice' && isChecked}
-              isCorrect={currentGrade?.isCorrect}
-              numberLabel={`Soal ${currentIndex + 1}`}
-              variantBadge={
-                currentVariantIdx > 0
-                  ? `Angka Baru ${currentVariantIdx}/${MAX_NUMBER_VARIANTS}`
-                  : undefined
-              }
-              eliminatedMcqIndices={eliminatedByQ[currentQuestion.id]}
-              revealedHint={hintsByQ[currentQuestion.id]}
-            />
-
-            {/* Bar Tombol Aksi */}
-            <div className="mt-7 pt-5 border-t border-white/[0.08] flex flex-wrap items-center justify-between gap-3">
-              <div className="flex flex-wrap items-center gap-2">
+            {mode === 'practice' && (
+              <div className="relative" ref={helpMenuRef}>
                 <button
                   type="button"
-                  disabled={currentIndex === 0}
-                  onClick={() => setCurrentIndex((i) => Math.max(0, i - 1))}
-                  className="min-h-[44px] inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-semibold border border-white/15 bg-[#1F222D] hover:bg-[#2A2E3C] text-[#F4F5F8] disabled:opacity-40"
+                  aria-expanded={helpMenuOpen}
+                  aria-haspopup="menu"
+                  onClick={() => setHelpMenuOpen((v) => !v)}
+                  className="min-h-[44px] inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold border border-[#8EB3D1] bg-[#F4FAFF] hover:bg-[#E6F4FF] text-[#145399] transition-colors"
                 >
-                  <ArrowLeft className="w-4 h-4" weight="bold" aria-hidden="true" />
-                  Sebelumnya
+                  <QuestionIcon className="w-4 h-4" weight="duotone" aria-hidden="true" />
+                  <span>Bantuan</span>
                 </button>
 
-                {mode === 'practice' && (
-                  <button
-                    type="button"
-                    onClick={() => setFormulaOpen(true)}
-                    className="min-h-[44px] inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-semibold border border-sky-400/35 bg-[#121319] hover:border-sky-400/70 hover:bg-[#1F222D] text-[#F4F5F8] transition-colors"
+                {helpMenuOpen && (
+                  <div
+                    role="menu"
+                    className="absolute left-0 bottom-12 z-30 w-60 rounded-2xl bg-white border border-[#D5E6F3] shadow-xl p-1.5 space-y-1 animate-pop-in"
                   >
-                    <FunctionIcon className="w-4 h-4 text-[#7DD3FC]" weight="duotone" aria-hidden="true" />
-                    Rumus Bab Ini
-                  </button>
-                )}
+                    <button
+                      type="button"
+                      role="menuitem"
+                      onClick={() => {
+                        setHelpMenuOpen(false);
+                        setFormulaOpen(true);
+                      }}
+                      className="w-full min-h-[44px] px-3 py-2 rounded-xl text-left text-xs font-semibold text-[#102A43] hover:bg-[#F4FAFF] flex items-center gap-2.5"
+                    >
+                      <FunctionIcon className="w-4 h-4 text-[#145399] shrink-0" weight="duotone" aria-hidden="true" />
+                      <span>Rumus dan Kaidah</span>
+                    </button>
 
-                {canChangeNumbers && (
-                  <button
-                    type="button"
-                    disabled={currentVariantIdx >= MAX_NUMBER_VARIANTS}
-                    onClick={handleChangeNumbers}
-                    className="min-h-[44px] inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-semibold border border-sky-400/35 bg-[#121319] hover:border-sky-400/70 hover:bg-[#1F222D] disabled:opacity-50 text-[#F4F5F8] transition-colors tabular-nums"
-                  >
-                    <ArrowsClockwise className="w-4 h-4 text-[#7DD3FC]" weight="duotone" aria-hidden="true" />
-                    Ganti Angka ({currentVariantIdx}/{MAX_NUMBER_VARIANTS})
-                  </button>
-                )}
+                    <button
+                      type="button"
+                      role="menuitem"
+                      disabled={isChecked || hintUsed}
+                      onClick={handleUseHint}
+                      className="w-full min-h-[44px] px-3 py-2 rounded-xl text-left text-xs font-semibold text-[#102A43] hover:bg-[#FFFBEB] disabled:opacity-45 flex items-center gap-2.5"
+                    >
+                      <Lightbulb className="w-4 h-4 text-[#B45309] shrink-0" weight="duotone" aria-hidden="true" />
+                      <span>{hintUsed ? 'Petunjuk sudah dibuka' : 'Petunjuk Konsep'}</span>
+                    </button>
 
-                {mode === 'exam' && (
-                  <button
-                    type="button"
-                    onClick={toggleFlag}
-                    className={`min-h-[44px] inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-semibold border ${
-                      flaggedIds[currentQuestion.id]
-                        ? 'border-amber-400/60 bg-amber-400/15 text-[#FCD34D]'
-                        : 'border-white/15 bg-[#1F222D] text-[#A1A8B8] hover:text-[#F4F5F8]'
-                    }`}
-                  >
-                    <Flag className="w-4 h-4" weight="duotone" aria-hidden="true" />
-                    {flaggedIds[currentQuestion.id] ? 'Ditandai Ragu' : 'Tandai Ragu'}
-                  </button>
+                    {currentQuestion.type === 'mcq' && (
+                      <button
+                        type="button"
+                        role="menuitem"
+                        disabled={!canUseFiftyFifty}
+                        onClick={handleUseFiftyFifty}
+                        className="w-full min-h-[44px] px-3 py-2 rounded-xl text-left text-xs font-semibold text-[#102A43] hover:bg-[#F4FAFF] disabled:opacity-45 flex items-center gap-2.5"
+                      >
+                        <Scissors className="w-4 h-4 text-[#0F766E] shrink-0" weight="duotone" aria-hidden="true" />
+                        <span>
+                          {eliminatedByQ[currentQuestion.id]
+                            ? '50:50 sudah dipakai'
+                            : 'Eliminasi 50:50'}
+                        </span>
+                      </button>
+                    )}
+                  </div>
                 )}
-              </div>
-
-              <div className="flex flex-wrap items-center gap-2.5">
-                {mode === 'practice' && !isChecked && (
-                  <button
-                    type="button"
-                    disabled={!isComplete}
-                    onClick={handleCheckPractice}
-                    className="min-h-[44px] inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl text-xs font-bold text-[#0D0E12] bg-[#F4F5F8] hover:bg-zinc-200 disabled:opacity-40 transition-colors"
-                  >
-                    <CheckCircle className="w-4 h-4" weight="fill" aria-hidden="true" />
-                    Periksa Jawaban
-                  </button>
-                )}
-
-                {currentIndex < activeQuestions.length - 1 ? (
-                  <button
-                    type="button"
-                    onClick={() => setCurrentIndex((i) => Math.min(activeQuestions.length - 1, i + 1))}
-                    className="min-h-[44px] inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl text-xs font-extrabold bg-[#F59E0B] text-[#0D0E12] hover:bg-[#FBBF24] transition-colors"
-                  >
-                    Selanjutnya
-                    <ArrowRight className="w-4 h-4" weight="bold" aria-hidden="true" />
-                  </button>
-                ) : (
-                  <button
-                    type="button"
-                    onClick={() => finishSession(elapsedSeconds)}
-                    className="min-h-[44px] inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl text-xs font-extrabold bg-[#F59E0B] text-[#0D0E12] hover:bg-[#FBBF24] transition-colors"
-                  >
-                    <PaperPlaneRight className="w-4 h-4" weight="fill" aria-hidden="true" />
-                    Selesaikan dan Nilai
-                  </button>
-                )}
-              </div>
-            </div>
-          </div>
-
-          {mode === 'exam' &&
-            answeredCount === activeQuestions.length &&
-            currentIndex < activeQuestions.length - 1 && (
-              <div className="flex justify-end">
-                <button
-                  type="button"
-                  onClick={() => finishSession(elapsedSeconds)}
-                  className="min-h-[44px] inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-extrabold bg-[#F4F5F8] text-[#0D0E12] hover:bg-zinc-200"
-                >
-                  <PaperPlaneRight className="w-4 h-4" weight="fill" aria-hidden="true" />
-                  Semua Soal Terisi, Kumpulkan Sekarang
-                </button>
               </div>
             )}
-        </div>
 
-        {/* Kolom Kanan Desktop: Pendamping Belajar + Bantuan Gratis */}
-        <QuizCompanionDock
-          mode={mode}
-          questionType={currentQuestion.type}
-          isChecked={isChecked}
-          isCorrect={currentGrade?.isCorrect}
-          currentIndex={currentIndex}
-          total={activeQuestions.length}
-          eliminatedUsedOnCurrent={Boolean(eliminatedByQ[currentQuestion.id])}
-          hintUsedOnCurrent={Boolean(hintsByQ[currentQuestion.id])}
-          canChangeNumbers={canChangeNumbers}
-          numberVariantCount={currentVariantIdx}
-          maxNumberVariants={MAX_NUMBER_VARIANTS}
-          onUseFiftyFifty={handleUseFiftyFifty}
-          onUseHint={handleUseHint}
-          onOpenFormulaHelper={() => setFormulaOpen(true)}
-          onChangeNumbers={handleChangeNumbers}
-        />
+            {canChangeNumbers && (
+              <button
+                type="button"
+                disabled={currentVariantIdx >= MAX_NUMBER_VARIANTS}
+                onClick={handleChangeNumbers}
+                className="min-h-[44px] inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold border border-[#8EB3D1] bg-white hover:bg-[#F4FAFF] disabled:opacity-50 text-[#102A43] transition-colors tabular-nums"
+              >
+                <ArrowsClockwise className="w-4 h-4 text-[#145399]" weight="bold" aria-hidden="true" />
+                <span>Ganti Angka ({currentVariantIdx}/{MAX_NUMBER_VARIANTS})</span>
+              </button>
+            )}
+
+            {mode === 'exam' && (
+              <button
+                type="button"
+                onClick={toggleFlag}
+                className={`min-h-[44px] inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold border ${
+                  flaggedIds[currentQuestion.id]
+                    ? 'border-[#F59E0B] bg-[#FFFBEB] text-[#92400E]'
+                    : 'border-[#BFD4E6] bg-white text-[#486581] hover:text-[#102A43]'
+                }`}
+              >
+                <Flag className="w-4 h-4" weight="duotone" aria-hidden="true" />
+                <span>{flaggedIds[currentQuestion.id] ? 'Ditandai Ragu' : 'Tandai Ragu'}</span>
+              </button>
+            )}
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2.5">
+            {mode === 'practice' && !isChecked && (
+              <button
+                type="button"
+                disabled={!isComplete}
+                onClick={handleCheckPractice}
+                className="btn-3d-cobalt min-h-[44px] inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold disabled:opacity-40"
+              >
+                <CheckCircle className="w-4 h-4" weight="fill" aria-hidden="true" />
+                <span>Periksa</span>
+              </button>
+            )}
+
+            {currentIndex < activeQuestions.length - 1 ? (
+              <button
+                type="button"
+                onClick={() => {
+                  setHelpMenuOpen(false);
+                  setCurrentIndex((i) => Math.min(activeQuestions.length - 1, i + 1));
+                }}
+                className="btn-3d-sun min-h-[44px] inline-flex items-center gap-1.5 px-5 py-2 rounded-xl text-xs font-bold"
+              >
+                <span>Selanjutnya</span>
+                <ArrowRight className="w-4 h-4" weight="bold" aria-hidden="true" />
+              </button>
+            ) : (
+              <button
+                type="button"
+                onClick={() => finishSession(elapsedSeconds)}
+                className="btn-3d-sun min-h-[44px] inline-flex items-center gap-1.5 px-5 py-2 rounded-xl text-xs font-bold"
+              >
+                <PaperPlaneRight className="w-4 h-4" weight="fill" aria-hidden="true" />
+                <span>Selesaikan</span>
+              </button>
+            )}
+          </div>
+        </div>
       </div>
+
+      <p className="text-center text-xs text-[#486581] tabular-nums">
+        Terisi {answeredCount} dari {activeQuestions.length} soal
+        {currentQuestion.type === 'mcq' && mode === 'practice' && !isChecked
+          ? ' • Pintasan tombol 1-4 untuk memilih opsi'
+          : ''}
+      </p>
+
+      {mode === 'exam' &&
+        answeredCount === activeQuestions.length &&
+        currentIndex < activeQuestions.length - 1 && (
+          <div className="flex justify-center pt-1">
+            <button
+              type="button"
+              onClick={() => finishSession(elapsedSeconds)}
+              className="btn-3d-cobalt min-h-[44px] inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-bold"
+            >
+              <PaperPlaneRight className="w-4 h-4" weight="fill" aria-hidden="true" />
+              <span>Semua Soal Terisi, Kumpulkan Sekarang</span>
+            </button>
+          </div>
+        )}
 
       {formulaOpen && mode === 'practice' && (
         <FormulaDrawerModal

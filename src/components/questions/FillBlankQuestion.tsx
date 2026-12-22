@@ -29,22 +29,22 @@ export function FillBlankQuestion({ question, value = [], onChange, mode }: Prop
             {blank.label && (
               <label
                 htmlFor={`blank-${question.id}-${idx}`}
-                className="block text-xs font-semibold text-[#A1A8B8]"
+                className="block text-xs font-semibold text-[#334E68]"
               >
                 <MathText text={blank.label} />
               </label>
             )}
             <div
-              className={`flex items-center rounded-xl border bg-[#121319] overflow-hidden transition-colors ${
+              className={`flex items-center rounded-xl border bg-white overflow-hidden transition-colors ${
                 locked
                   ? ok
-                    ? 'border-emerald-400/70 bg-emerald-500/10'
-                    : 'border-rose-400/70 bg-rose-500/10'
-                  : 'border-white/15 focus-within:border-[#F59E0B] focus-within:ring-2 focus-within:ring-[#F59E0B]/40'
+                    ? 'border-[#059669] bg-[#ECFDF5]'
+                    : 'border-[#E11D48] bg-[#FFF1F2]'
+                  : 'border-[#8EB3D1] focus-within:border-[#145399] focus-within:ring-2 focus-within:ring-[#145399]/25'
               }`}
             >
               {blank.prefix && (
-                <span className="px-3.5 py-2.5 bg-[#1B1D26] border-r border-white/[0.08] text-xs font-mono font-bold text-[#E5E7EB]">
+                <span className="px-3.5 py-2.5 bg-[#E6F4FF] border-r border-[#C9DFEF] text-xs font-mono font-bold text-[#102A43]">
                   {blank.prefix}
                 </span>
               )}
@@ -57,27 +57,27 @@ export function FillBlankQuestion({ question, value = [], onChange, mode }: Prop
                 placeholder={blank.placeholder ?? 'Ketik jawaban Anda...'}
                 aria-label={blank.label ? undefined : `Isian ${idx + 1}`}
                 style={{ outline: 'none' }}
-                className="flex-1 min-h-[44px] px-3.5 py-2.5 text-sm font-mono bg-transparent text-[#F4F5F8] placeholder:text-[#8E95A6]"
+                className="flex-1 min-h-[46px] px-3.5 py-2.5 text-sm font-mono bg-transparent text-[#102A43] placeholder:text-[#627D98]"
               />
               {blank.suffix && (
-                <span className="px-3.5 py-2.5 bg-[#1B1D26] border-l border-white/[0.08] text-xs font-mono font-bold text-[#E5E7EB]">
+                <span className="px-3.5 py-2.5 bg-[#E6F4FF] border-l border-[#C9DFEF] text-xs font-mono font-bold text-[#102A43]">
                   {blank.suffix}
                 </span>
               )}
               {locked && (
                 <span className="pr-3">
                   {ok ? (
-                    <CheckCircle className="w-4 h-4 text-emerald-400" weight="fill" aria-hidden="true" />
+                    <CheckCircle className="w-4 h-4 text-[#059669]" weight="fill" aria-hidden="true" />
                   ) : (
-                    <XCircle className="w-4 h-4 text-rose-400" weight="fill" aria-hidden="true" />
+                    <XCircle className="w-4 h-4 text-[#E11D48]" weight="fill" aria-hidden="true" />
                   )}
                 </span>
               )}
             </div>
             {locked && !ok && (
-              <p className="text-xs text-emerald-300 font-medium">
+              <p className="text-xs text-[#065F46] font-medium">
                 Kunci jawaban:{' '}
-                <span className="font-mono font-bold text-emerald-200">
+                <span className="font-mono font-bold text-[#047857]">
                   {blank.prefix ? `${blank.prefix} ` : ''}
                   {blank.acceptedAnswers[0]}
                   {blank.suffix ? ` ${blank.suffix}` : ''}

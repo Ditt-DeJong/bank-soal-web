@@ -66,13 +66,13 @@ function renderInlineMarkdown(text: string): React.ReactNode[] {
     const tok = match[0];
     if (tok.startsWith('**') && tok.endsWith('**')) {
       parts.push(
-        <strong key={match.index} className="font-bold text-white">
+        <strong key={match.index} className="font-semibold text-[#102A43]">
           {tok.slice(2, -2)}
         </strong>,
       );
     } else if (tok.startsWith('*') && tok.endsWith('*')) {
       parts.push(
-        <em key={match.index} className="italic text-slate-200">
+        <em key={match.index} className="italic text-[#334E68]">
           {tok.slice(1, -1)}
         </em>,
       );
@@ -80,7 +80,7 @@ function renderInlineMarkdown(text: string): React.ReactNode[] {
       parts.push(
         <code
           key={match.index}
-          className="px-1.5 py-0.5 rounded bg-[#1B1D26] border border-white/10 text-[0.88em] font-mono text-white"
+          className="px-1.5 py-0.5 rounded-md bg-[#EBF4FA] border border-[#C9DFEF] text-[0.88em] font-mono text-[#102A43]"
         >
           {tok.slice(1, -1)}
         </code>,
@@ -131,7 +131,7 @@ export function MathText({ text, className = '' }: MathTextProps) {
             key={idx}
             className={
               isLongFormula
-                ? 'inline-block max-w-full overflow-x-auto align-bottom'
+                ? 'block max-w-full overflow-x-auto py-1 my-0.5'
                 : 'inline whitespace-nowrap align-baseline'
             }
             dangerouslySetInnerHTML={{ __html: html }}

@@ -1,6 +1,5 @@
 import { Check, CheckCircle, XCircle } from '@phosphor-icons/react';
 import type { MultiSelectQuestion as MultiSelectType } from '../../types/quiz';
-import { playSelect } from '../../utils/sound';
 import { MathText } from '../MathText';
 
 interface Props {
@@ -11,14 +10,13 @@ interface Props {
   accentHex: string;
 }
 
-export function MultiSelectQuestion({ question, value = [], onChange, mode, accentHex }: Props) {
+export function MultiSelectQuestion({ question, value = [], onChange, mode, accentHex: _accentHex }: Props) {
   const locked = mode !== 'interactive';
   const selectedSet = new Set(value);
   const correctSet = new Set(question.correctIndices);
 
   const toggle = (idx: number) => {
     if (locked) return;
-    playSelect();
     const next = new Set(selectedSet);
     if (next.has(idx)) next.delete(idx);
     else next.add(idx);
@@ -28,10 +26,10 @@ export function MultiSelectQuestion({ question, value = [], onChange, mode, acce
   return (
     <div className="space-y-2.5">
       <div className="flex items-center justify-between text-xs">
-        <span className="text-[#9EA3B0] font-medium">
+        <span className="text-[#486581] font-medium">
           Pilih semua jawaban yang tepat ({question.correctIndices.length} pilihan benar).
         </span>
-        <span className="font-mono font-bold text-white">
+        <span className="font-mono font-semibold text-[#102A43] tabular-nums">
           Dipilih: {value.length}/{question.correctIndices.length}
         </span>
       </div>
@@ -39,20 +37,25 @@ export function MultiSelectQuestion({ question, value = [], onChange, mode, acce
         const isSelected = selectedSet.has(idx);
         const isCorrect = correctSet.has(idx);
 
-        let containerClass =
-          'border-white/[0.08] bg-[#121319] hover:border-white/25 hover:bg-[#1E2029]';
+        let containerClass = 'border-[#BFD4E6] bg-white hover:border-[#145399] hover:bg-[#F4FAFF]';
+        let boxClass = 'border-[#8EB3D1] bg-[#F4FAFF] text-white';
+
         if (locked) {
           if (isCorrect && isSelected) {
-            containerClass = 'border-emerald-400/70 bg-emerald-500/15';
+            containerClass = 'border-[#059669] bg-[#ECFDF5]';
+            boxClass = 'bg-[#059669] border-[#059669] text-white';
           } else if (isCorrect && !isSelected) {
-            containerClass = 'border-emerald-400/50 border-dashed bg-emerald-500/10';
+            containerClass = 'border-[#059669] border-dashed bg-[#ECFDF5]';
+            boxClass = 'bg-[#059669] border-[#059669] text-white';
           } else if (!isCorrect && isSelected) {
-            containerClass = 'border-rose-400/70 bg-rose-500/15';
+            containerClass = 'border-[#E11D48] bg-[#FFF1F2]';
+            boxClass = 'bg-[#E11D48] border-[#E11D48] text-white';
           } else {
-            containerClass = 'border-white/[0.05] bg-[#101116] opacity-60';
+            containerClass = 'border-[#E2ECF4] bg-[#F8FBFF] opacity-70';
           }
         } else if (isSelected) {
-          containerClass = 'bg-[#1E2029]';
+          containerClass = 'border-[#145399] bg-[#EBF5FF] ring-1 ring-[#145399]/25';
+          boxClass = 'bg-[#145399] border-[#145399] text-white';
         }
 
         return (
@@ -61,33 +64,21 @@ export function MultiSelectQuestion({ question, value = [], onChange, mode, acce
             type="button"
             disabled={locked}
             onClick={() => toggle(idx)}
-            style={!locked && isSelected ? { borderColor: accentHex } : undefined}
-            className={`w-full text-left flex items-start gap-3.5 rounded-2xl border p-4 transition-colors ${containerClass} ${
+            className={`w-full min-h-[50px] text-left flex items-start gap-3.5 rounded-2xl border p-4 transition-colors ${containerClass} ${
               locked ? 'cursor-default' : 'cursor-pointer'
             }`}
           >
-            <span
-              style={!locked && isSelected ? { backgroundColor: '#F59E0B', borderColor: '#F59E0B' } : undefined}
-              className={`shrink-0 w-5 h-5 rounded-md border flex items-center justify-center mt-0.5 ${
-                locked && isCorrect
-                  ? 'bg-emerald-400 border-emerald-400 text-[#0D0E12]'
-                  : locked && isSelected && !isCorrect
-                  ? 'bg-rose-500 border-rose-500 text-white'
-                  : isSelected
-                  ? 'text-[#0D0E12]'
-                  : 'border-white/25 bg-[#181920]'
-              }`}
-            >
+            <span className={`shrink-0 w-5 h-5 rounded-md border flex items-center justify-center mt-0.5 ${boxClass}`}>
               {(isSelected || (locked && isCorrect)) && <Check className="w-3.5 h-3.5" weight="bold" aria-hidden="true" />}
             </span>
-            <span className="flex-1 text-sm leading-relaxed text-[#F4F5F8]">
+            <span className="flex-1 text-sm sm:text-[15px] leading-relaxed text-[#102A43]">
               <MathText text={opt} />
             </span>
             {locked && isCorrect && (
-              <CheckCircle className="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" weight="fill" aria-hidden="true" />
+              <CheckCircle className="w-5 h-5 text-[#059669] shrink-0 mt-0.5" weight="fill" aria-hidden="true" />
             )}
             {locked && isSelected && !isCorrect && (
-              <XCircle className="w-5 h-5 text-rose-400 shrink-0 mt-0.5" weight="fill" aria-hidden="true" />
+              <XCircle className="w-5 h-5 text-[#E11D48] shrink-0 mt-0.5" weight="fill" aria-hidden="true" />
             )}
           </button>
         );

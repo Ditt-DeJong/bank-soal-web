@@ -1,8 +1,6 @@
-import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react';
+import { useEffect, useState } from 'react';
 import { MotionConfig } from 'framer-motion';
-import type { User } from '@supabase/supabase-js';
 import { COURSES, getCourseById } from './data/courses';
-import { supabase } from './lib/supabase';
 import type {
   AllProgressState,
   CourseId,
@@ -10,31 +8,15 @@ import type {
   QuestionTypeId,
   QuizMode,
 } from './types/quiz';
-import {
-  deleteCloudCourseProgress,
-  fetchCloudData,
-  mergeGuestAndCloud,
-  syncFullStateToCloud,
-  syncProfileToCloud,
-  syncSessionOutcomeToCloud,
-} from './utils/cloudSync';
+import { COURSE_THEMES, DECK_ORDER } from './utils/courseThemes';
 import { buildMixedSession, buildTypedSession, getFilteredPoolStats } from './utils/sessionBuilder';
-import { COURSE_THEMES, type GameProfileState } from './utils/gamification';
 import {
-  createDefaultGameProfile,
-  createEmptyProgress,
-  getCourseStats,
-  loadGameProfile,
   loadProgress,
   recordQuestionResults,
   recordSessionHistory,
   resetCourseProgress,
-  saveGameProfile,
-  saveProgress,
 } from './utils/storage';
-import { GameHud, type CloudSyncStatus } from './components/GameHud';
-import { ProfileAchievementsModal } from './components/ProfileAchievementsModal';
-import { AuthModal } from './components/AuthModal';
+import { GameHud } from './components/GameHud';
 import { HomePage } from './pages/HomePage';
 import { CourseDetailPage } from './pages/CourseDetailPage';
 import { QuizSessionPage } from './pages/QuizSessionPage';
@@ -56,93 +38,7 @@ type ViewState =
 
 export function App() {
   const [progress, setProgress] = useState<AllProgressState>(() => loadProgress());
-  const [profile, setProfile] = useState<GameProfileState>(() => loadGameProfile());
   const [route, setRoute] = useState<ViewState>({ view: 'home' });
-  const [profileModalOpen, setProfileModalOpen] = useState(false);
-  const [authModalOpen, setAuthModalOpen] = useState(false);
-
-  const [authUser, setAuthUser] = useState<User | null>(null);
-  const [syncStatus, setSyncStatus] = useState<CloudSyncStatus>('guest');
-  const [syncError, setSyncError] = useState<string | null>(null);
-
-  const progressRef = useRef(progress);
-  progressRef.current = progress;
-  const profileRef = useRef(profile);
-  profileRef.current = profile;
-  const hydratedUserIdRef = useRef<string | null>(null);
-
-  const hydrateCloudSession = useCallback(async (user: User) => {
-    setSyncStatus('syncing');
-    setSyncError(null);
-    try {
-      const cloud = await fetchCloudData(user.id);
-      const metadataName =
-        typeof user.user_metadata?.player_name === 'string'
-          ? user.user_metadata.player_name
-          : undefined;
-
-      const merged = mergeGuestAndCloud(
-        profileRef.current,
-        progressRef.current,
-        cloud.profile,
-        cloud.progress,
-        metadataName,
-      );
-
-      setProfile(merged.profile);
-      saveGameProfile(merged.profile);
-      setProgress(merged.progress);
-      saveProgress(merged.progress);
-
-      if (merged.needsCloudUpload) {
-        await syncFullStateToCloud(user.id, merged.profile, merged.progress);
-      }
-      setSyncStatus('synced');
-    } catch (err) {
-      setSyncStatus('error');
-      setSyncError(err instanceof Error ? err.message : 'Gagal menyinkronkan data cloud.');
-    }
-  }, []);
-
-  useEffect(() => {
-    if (!supabase) return;
-    let active = true;
-
-    void supabase.auth.getSession().then(({ data }) => {
-      if (!active) return;
-      const user = data.session?.user ?? null;
-      setAuthUser(user);
-      if (user) {
-        hydratedUserIdRef.current = user.id;
-        void hydrateCloudSession(user);
-      } else {
-        setSyncStatus('guest');
-      }
-    });
-
-    const {
-      data: { subscription },
-    } = supabase.auth.onAuthStateChange((event, session) => {
-      const user = session?.user ?? null;
-      setAuthUser(user);
-
-      if (user && (event === 'SIGNED_IN' || event === 'INITIAL_SESSION' || event === 'USER_UPDATED')) {
-        if (hydratedUserIdRef.current !== user.id) {
-          hydratedUserIdRef.current = user.id;
-          void hydrateCloudSession(user);
-        }
-      } else if (!user && event === 'SIGNED_OUT') {
-        hydratedUserIdRef.current = null;
-        setSyncStatus('guest');
-        setSyncError(null);
-      }
-    });
-
-    return () => {
-      active = false;
-      subscription.unsubscribe();
-    };
-  }, [hydrateCloudSession]);
 
   useEffect(() => {
     const applyHash = () => {
@@ -172,6 +68,7 @@ export function App() {
   const navigateHome = () => {
     window.location.hash = '#/';
     setRoute({ view: 'home' });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const navigateCourse = (
@@ -180,6 +77,7 @@ export function App() {
   ) => {
     window.location.hash = tab === 'practice' ? `#/course/${courseId}` : `#/course/${courseId}/${tab}`;
     setRoute({ view: 'course', courseId, tab });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const startSession = (
@@ -211,56 +109,6 @@ export function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const pushProfileToCloud = (nextProfile: GameProfileState) => {
-    if (!authUser) return;
-    setSyncStatus('syncing');
-    setSyncError(null);
-    void syncProfileToCloud(authUser.id, nextProfile)
-      .then(() => setSyncStatus('synced'))
-      .catch((err) => {
-        setSyncStatus('error');
-        setSyncError(err instanceof Error ? err.message : 'Gagal menyinkronkan profil.');
-      });
-  };
-
-  const updateProfile = (patch: Partial<GameProfileState>) => {
-    setProfile((prev) => {
-      const next = { ...prev, ...patch };
-      saveGameProfile(next);
-      pushProfileToCloud(next);
-      return next;
-    });
-  };
-
-  const handleManualSync = () => {
-    if (!authUser) return;
-    setSyncStatus('syncing');
-    setSyncError(null);
-    void syncFullStateToCloud(authUser.id, profileRef.current, progressRef.current)
-      .then(() => setSyncStatus('synced'))
-      .catch((err) => {
-        setSyncStatus('error');
-        setSyncError(err instanceof Error ? err.message : 'Gagal menyinkronkan ke cloud.');
-      });
-  };
-
-  const handleSignOut = async () => {
-    if (supabase) {
-      await supabase.auth.signOut();
-    }
-    hydratedUserIdRef.current = null;
-    const cleanProfile = createDefaultGameProfile();
-    const cleanProgress = createEmptyProgress();
-    setAuthUser(null);
-    setProfile(cleanProfile);
-    setProgress(cleanProgress);
-    saveGameProfile(cleanProfile);
-    saveProgress(cleanProgress);
-    setSyncStatus('guest');
-    setSyncError(null);
-    setProfileModalOpen(false);
-  };
-
   const activeCourseId =
     route.view === 'course' || route.view === 'session' ? route.courseId : undefined;
   const activeView =
@@ -274,54 +122,31 @@ export function App() {
       ? 'formulas'
       : 'course';
 
-  const stageStyle: CSSProperties = {
-    '--stage-tint': activeCourseId
-      ? COURSE_THEMES[activeCourseId].stageGlow
-      : 'rgba(43, 210, 255, 0.08)',
-  } as CSSProperties;
-
   const totalBankQuestions = COURSES.reduce((s, c) => s + c.questions.length, 0);
   const totalBankExamples = COURSES.reduce((s, c) => s + c.solvedExamples.length, 0);
-  const totalAnsweredAll = COURSES.reduce(
-    (s, c) => s + getCourseStats(progress[c.id], c.questions).answeredCount,
-    0,
-  );
-  const totalCorrectAll = COURSES.reduce(
-    (s, c) => s + getCourseStats(progress[c.id], c.questions).correctCount,
-    0,
-  );
-  const overallAccuracyAll =
-    totalAnsweredAll > 0 ? Math.round((totalCorrectAll / totalAnsweredAll) * 100) : 0;
+  const orderedCourses = DECK_ORDER.map((id) => COURSES.find((c) => c.id === id)!).filter(Boolean);
 
   return (
     <MotionConfig reducedMotion="user">
-      <div
-        style={stageStyle}
-        className="min-h-[100dvh] flex flex-col bg-console-chassis text-[#F4F5F8]"
-      >
+      <div className="min-h-[100dvh] flex flex-col storybook-canvas text-[#102A43]">
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 rounded-xl bg-[#F59E0B] text-[#0D0E12] px-4 py-2 text-xs font-bold shadow-lg"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 rounded-xl bg-[#F9C846] text-[#102A43] px-4 py-2 text-xs font-bold shadow-lg"
         >
           Langsung ke konten utama
         </a>
 
         <GameHud
           courses={COURSES}
-          profile={profile}
           activeView={activeView}
           activeCourseId={activeCourseId}
-          userEmail={authUser?.email ?? null}
-          syncStatus={syncStatus}
           onGoHome={navigateHome}
           onOpenExamples={(cid) => navigateCourse(cid, 'examples')}
           onOpenFormulas={(cid) => navigateCourse(cid, 'formulas')}
           onNavigateCourse={(cid) => navigateCourse(cid, 'practice')}
-          onOpenProfile={() => setProfileModalOpen(true)}
-          onOpenAuth={() => setAuthModalOpen(true)}
         />
 
-        <main id="main-content" className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 pt-5">
+        <main id="main-content" className="flex-1 w-full">
           {route.view === 'home' && (
             <HomePage
               courses={COURSES}
@@ -346,18 +171,6 @@ export function App() {
                 }
                 onResetProgress={() => {
                   setProgress((prev) => resetCourseProgress(prev, course.id));
-                  if (authUser) {
-                    setSyncStatus('syncing');
-                    setSyncError(null);
-                    void deleteCloudCourseProgress(authUser.id, course.id)
-                      .then(() => setSyncStatus('synced'))
-                      .catch((err) => {
-                        setSyncStatus('error');
-                        setSyncError(
-                          err instanceof Error ? err.message : 'Gagal menghapus progres cloud.',
-                        );
-                      });
-                  }
                 }}
               />
             );
@@ -399,26 +212,6 @@ export function App() {
                   const p1 = recordQuestionResults(progress, course.id, results);
                   const nextProgress = recordSessionHistory(p1, sessionEntry);
                   setProgress(nextProgress);
-
-                  if (authUser) {
-                    setSyncStatus('syncing');
-                    setSyncError(null);
-                    void syncSessionOutcomeToCloud(
-                      authUser.id,
-                      course.id,
-                      results.map((r) => r.questionId),
-                      nextProgress,
-                      sessionEntry,
-                      profileRef.current,
-                    )
-                      .then(() => setSyncStatus('synced'))
-                      .catch((err) => {
-                        setSyncStatus('error');
-                        setSyncError(
-                          err instanceof Error ? err.message : 'Gagal menyimpan sesi ke cloud.',
-                        );
-                      });
-                  }
                 }}
                 onTryAnother10={() =>
                   startSession(
@@ -435,55 +228,90 @@ export function App() {
           })()}
 
           {route.view === 'not-found' && (
-            <div className="console-surface rounded-3xl p-8 text-center space-y-4 my-6">
-              <h1 className="text-xl font-extrabold text-[#F4F5F8]">Halaman tidak ditemukan</h1>
-              <p className="text-sm text-[#A1A8B8]">
-                Alamat yang dibuka tidak cocok dengan salah satu dari {COURSES.length} mata kuliah yang tersedia.
-              </p>
-              <button
-                type="button"
-                onClick={navigateHome}
-                className="min-h-[44px] px-5 py-2.5 rounded-xl bg-[#F59E0B] text-[#0D0E12] text-xs font-extrabold"
-              >
-                Kembali ke Beranda
-              </button>
+            <div className="max-w-xl mx-auto px-4 sm:px-6 py-12">
+              <div className="card-daylight rounded-3xl p-8 text-center space-y-4">
+                <h1 className="font-display text-2xl font-bold text-[#102A43]">Halaman tidak ditemukan</h1>
+                <p className="text-sm text-[#486581]">
+                  Alamat yang dibuka tidak cocok dengan salah satu dari {COURSES.length} mata kuliah yang tersedia.
+                </p>
+                <button
+                  type="button"
+                  onClick={navigateHome}
+                  className="btn-3d-sun min-h-[44px] px-6 py-2.5 rounded-full text-xs font-bold"
+                >
+                  Kembali ke Beranda
+                </button>
+              </div>
             </div>
           )}
         </main>
 
-        <footer className="border-t border-white/[0.06] py-5 px-4 sm:px-6 text-xs text-[#8E95A6]">
-          <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
-            <span>
-              Bank Soal Perkuliahan • {COURSES.length} Mata Kuliah, {totalBankQuestions} Soal, {totalBankExamples} Contoh Terjawab
-            </span>
-            <span className="font-mono text-[11px]">
-              Pintasan: Panah Kiri/Kanan (pilih kartu) • Angka 1-4 (opsi PG) • Esc (tutup dialog)
-            </span>
-          </div>
-        </footer>
+        {/* Deep Ocean-Teal Storybook Footer (hidden on active quiz for calm focus) */}
+        {route.view !== 'session' && (
+          <footer className="relative bg-[#0F766E] text-white mt-auto">
+            <svg
+              viewBox="0 0 1440 42"
+              className={`block w-full h-7 sm:h-10 text-[#0F766E] ${
+                route.view === 'home' ? 'bg-[#EAF9F5]' : 'bg-[#F4FAFF]'
+              }`}
+              preserveAspectRatio="none"
+              aria-hidden="true"
+            >
+              <path
+                fill="currentColor"
+                d="M0,18 C320,46 640,0 960,24 C1200,42 1360,12 1440,20 L1440,42 L0,42 Z"
+              />
+            </svg>
 
-        {profileModalOpen && (
-          <ProfileAchievementsModal
-            profile={profile}
-            totalAnswered={totalAnsweredAll}
-            totalQuestions={totalBankQuestions}
-            overallAccuracy={overallAccuracyAll}
-            userEmail={authUser?.email ?? null}
-            syncStatus={syncStatus}
-            syncError={syncError}
-            onUpdateProfile={updateProfile}
-            onOpenAuth={() => setAuthModalOpen(true)}
-            onSyncNow={handleManualSync}
-            onSignOut={() => void handleSignOut()}
-            onClose={() => setProfileModalOpen(false)}
-          />
-        )}
+            <div className="max-w-6xl mx-auto px-4 sm:px-6 py-10 grid grid-cols-1 md:grid-cols-12 gap-8">
+              <div className="md:col-span-5 space-y-3">
+                <div className="inline-flex items-center gap-2">
+                  <span className="font-display text-xl font-bold text-white">Bank Soal</span>
+                </div>
+                <p className="text-sm text-[#E6FFFA] leading-relaxed max-w-sm">
+                  {COURSES.length} mata kuliah, {totalBankQuestions} soal latihan, {totalBankExamples}{' '}
+                  contoh terjawab, dan 106 rumus materi. Semua progres tersimpan otomatis di browser Anda.
+                </p>
+              </div>
 
-        {authModalOpen && (
-          <AuthModal
-            defaultDisplayName={profile.playerName}
-            onClose={() => setAuthModalOpen(false)}
-          />
+              <div className="md:col-span-4 space-y-2.5">
+                <h2 className="font-display text-sm font-semibold text-white">Mata Kuliah</h2>
+                <div className="grid grid-cols-2 gap-x-4 gap-y-1.5 text-xs">
+                  {orderedCourses.map((c) => (
+                    <a
+                      key={c.id}
+                      href={`#/course/${c.id}`}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        navigateCourse(c.id, 'practice');
+                      }}
+                      className="text-[#E6FFFA] hover:text-white hover:underline py-1"
+                    >
+                      {COURSE_THEMES[c.id].cardTitle}
+                    </a>
+                  ))}
+                </div>
+              </div>
+
+              <div className="md:col-span-3 space-y-2.5">
+                <h2 className="font-display text-sm font-semibold text-white">Pintasan Keyboard</h2>
+                <div className="space-y-1.5 text-xs text-[#E6FFFA]">
+                  <div className="flex items-center gap-2">
+                    <kbd className="px-2 py-0.5 rounded bg-white/15 border border-white/30 font-mono text-[11px] text-white">
+                      1-4
+                    </kbd>
+                    <span>Pilih opsi pilihan ganda</span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <kbd className="px-2 py-0.5 rounded bg-white/15 border border-white/30 font-mono text-[11px] text-white">
+                      Esc
+                    </kbd>
+                    <span>Tutup dialog dan menu</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </footer>
         )}
       </div>
     </MotionConfig>

@@ -1,6 +1,5 @@
 import { CheckCircle, XCircle } from '@phosphor-icons/react';
 import type { McqQuestion as McqQuestionType } from '../../types/quiz';
-import { playSelect } from '../../utils/sound';
 import { MathText } from '../MathText';
 
 interface Props {
@@ -19,7 +18,7 @@ export function McqQuestion({
   value,
   onChange,
   mode,
-  accentHex,
+  accentHex: _accentHex,
   eliminatedIndices = [],
 }: Props) {
   const locked = mode !== 'interactive';
@@ -33,23 +32,26 @@ export function McqQuestion({
         const isSelected = value === idx;
         const isCorrect = idx === question.correctIndex;
 
-        let borderClass =
-          'border-white/10 bg-[#121319] hover:border-white/25 hover:bg-[#1F222D] active:scale-[0.99]';
-        let badgeStyle: React.CSSProperties = {};
+        let containerCls =
+          'border-[#BFD4E6] bg-white hover:border-[#145399] hover:bg-[#F4FAFF]';
+        let badgeCls = 'border-[#94B4CE] text-[#334E68] bg-[#F4FAFF]';
 
         if (isEliminated) {
-          borderClass = 'border-white/[0.05] bg-[#101116] opacity-45';
+          containerCls = 'border-[#E2E8F0] bg-[#F8FAFC] opacity-60';
+          badgeCls = 'border-[#CBD5E1] text-[#64748B] bg-[#F1F5F9]';
         } else if (locked) {
           if (isCorrect) {
-            borderClass = 'border-emerald-400/70 bg-emerald-500/15';
+            containerCls = 'border-[#059669] bg-[#ECFDF5]';
+            badgeCls = 'bg-[#059669] text-white border-[#059669]';
           } else if (isSelected && !isCorrect) {
-            borderClass = 'border-rose-400/70 bg-rose-500/15';
+            containerCls = 'border-[#E11D48] bg-[#FFF1F2]';
+            badgeCls = 'bg-[#E11D48] text-white border-[#E11D48]';
           } else {
-            borderClass = 'border-white/[0.06] bg-[#101116] opacity-65';
+            containerCls = 'border-[#E2ECF4] bg-[#F8FBFF] opacity-75';
           }
         } else if (isSelected) {
-          borderClass = 'bg-[#1F222D]';
-          badgeStyle = { backgroundColor: '#F59E0B', color: '#0D0E12', borderColor: '#F59E0B' };
+          containerCls = 'border-[#145399] bg-[#EBF5FF] ring-1 ring-[#145399]/25';
+          badgeCls = 'bg-[#145399] text-white border-[#145399]';
         }
 
         return (
@@ -57,42 +59,37 @@ export function McqQuestion({
             key={idx}
             type="button"
             disabled={isDisabled}
-            onClick={() => {
-              playSelect();
-              onChange(idx);
-            }}
-            style={!locked && !isEliminated && isSelected ? { borderColor: accentHex } : undefined}
-            className={`w-full min-h-[48px] text-left flex items-start gap-3.5 rounded-xl border p-4 transition-all ${borderClass}`}
+            onClick={() => onChange(idx)}
+            className={`w-full min-h-[50px] text-left flex items-start gap-3.5 rounded-2xl border p-4 transition-colors ${containerCls}`}
           >
             <span
-              style={badgeStyle}
-              className={`shrink-0 w-7 h-7 rounded-lg border text-xs font-mono font-bold flex items-center justify-center mt-0.5 ${
-                locked && isCorrect
-                  ? 'bg-emerald-400 text-[#0D0E12] border-emerald-400'
-                  : locked && isSelected && !isCorrect
-                  ? 'bg-rose-500 text-white border-rose-500'
-                  : 'border-white/15 text-[#A1A8B8] bg-[#181920]'
-              }`}
+              className={`shrink-0 w-7 h-7 rounded-lg border text-xs font-mono font-bold flex items-center justify-center mt-0.5 ${badgeCls}`}
             >
               {LETTERS[idx] ?? idx + 1}
             </span>
             <span
-              className={`flex-1 text-sm leading-relaxed ${
-                isEliminated ? 'line-through text-[#8E95A6]' : 'text-[#F4F5F8]'
+              className={`flex-1 text-sm sm:text-[15px] leading-relaxed ${
+                isEliminated
+                  ? 'line-through text-[#64748B]'
+                  : locked && isCorrect
+                  ? 'text-[#065F46] font-medium'
+                  : locked && isSelected && !isCorrect
+                  ? 'text-[#9F1239]'
+                  : 'text-[#102A43]'
               }`}
             >
               <MathText text={opt} />
             </span>
             {isEliminated && (
-              <span className="shrink-0 text-[11px] font-mono text-[#8E95A6] self-center">
+              <span className="shrink-0 text-[11px] font-mono text-[#486581] self-center">
                 Dieliminasi
               </span>
             )}
             {locked && isCorrect && (
-              <CheckCircle className="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" weight="fill" aria-hidden="true" />
+              <CheckCircle className="w-5 h-5 text-[#059669] shrink-0 mt-0.5" weight="fill" aria-hidden="true" />
             )}
             {locked && isSelected && !isCorrect && (
-              <XCircle className="w-5 h-5 text-rose-400 shrink-0 mt-0.5" weight="fill" aria-hidden="true" />
+              <XCircle className="w-5 h-5 text-[#E11D48] shrink-0 mt-0.5" weight="fill" aria-hidden="true" />
             )}
           </button>
         );

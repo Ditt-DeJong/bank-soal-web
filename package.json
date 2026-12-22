@@ -11,10 +11,8 @@
   },
   "dependencies": {
     "@phosphor-icons/react": "^2.1.10",
-    "@supabase/supabase-js": "^2.120.1",
     "framer-motion": "^15.0.3",
     "katex": "^0.16.21",
-    "lucide-react": "^0.475.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
   },
