@@ -1,7 +1,8 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowLeft,
   ArrowRight,
+  ArrowsClockwise,
   Check,
   CheckCircle,
   Clock,
@@ -19,6 +20,11 @@ import type {
 } from '../types/quiz';
 import { gradeQuestion, isAnswerComplete } from '../utils/grading';
 import { buildConceptHint, COURSE_THEMES } from '../utils/gamification';
+import {
+  getQuestionVariant,
+  hasNumberVariants,
+  MAX_NUMBER_VARIANTS,
+} from '../utils/variants';
 import { QuestionRenderer } from '../components/questions/QuestionRenderer';
 import { SessionResult } from '../components/SessionResult';
 import { QuizCompanionDock } from '../components/QuizCompanionDock';
@@ -63,11 +69,17 @@ export function QuizSessionPage({
 
   const [eliminatedByQ, setEliminatedByQ] = useState<Record<string, number[]>>({});
   const [hintsByQ, setHintsByQ] = useState<Record<string, string>>({});
+  const [variantIndexByQ, setVariantIndexByQ] = useState<Record<string, number>>({});
   const [formulaOpen, setFormulaOpen] = useState(false);
 
   const submittedRef = useRef(false);
   const totalExamSeconds = examMinutes * 60;
   const theme = COURSE_THEMES[course.id];
+
+  const activeQuestions = useMemo(
+    () => questions.map((q) => getQuestionVariant(q, variantIndexByQ[q.id] ?? 0)),
+    [questions, variantIndexByQ],
+  );
 
   // State loading singkat untuk memberi jeda persiapan soal.
   useEffect(() => {
@@ -87,13 +99,13 @@ export function QuizSessionPage({
       if (submittedRef.current) return;
       submittedRef.current = true;
       setIsFinished(true);
-      const results = questions.map((q) => ({
+      const results = activeQuestions.map((q) => ({
         questionId: q.id,
         correct: gradeQuestion(q, answers[q.id]).isCorrect,
       }));
       onCompleteSession(results, finalDuration);
     },
-    [answers, onCompleteSession, questions],
+    [activeQuestions, answers, onCompleteSession],
   );
 
   useEffect(() => {
@@ -111,7 +123,7 @@ export function QuizSessionPage({
     return () => window.clearInterval(timer);
   }, [finishSession, isFinished, mode, preparing, totalExamSeconds]);
 
-  const activeQuestion = questions[currentIndex];
+  const activeQuestion = activeQuestions[currentIndex];
   const isCurrentChecked = activeQuestion ? Boolean(checkedIds[activeQuestion.id]) : false;
 
   useEffect(() => {
@@ -169,7 +181,7 @@ export function QuizSessionPage({
     );
   }
 
-  if (questions.length === 0) {
+  if (activeQuestions.length === 0) {
     return (
       <div className="console-surface rounded-2xl p-8 text-center space-y-4">
         <p className="text-[#A1A8B8]">Soal belum tersedia untuk pilihan ini.</p>
@@ -188,7 +200,7 @@ export function QuizSessionPage({
     return (
       <SessionResult
         course={course}
-        questions={questions}
+        questions={activeQuestions}
         answers={answers}
         durationSeconds={elapsedSeconds}
         filterType={filterType}
@@ -200,14 +212,16 @@ export function QuizSessionPage({
     );
   }
 
-  const currentQuestion = questions[currentIndex];
+  const currentQuestion = activeQuestions[currentIndex];
   const currentMeta = course.questionTypeMeta.find((m) => m.type === currentQuestion.type);
   const currentAnswer = answers[currentQuestion.id];
   const isChecked = Boolean(checkedIds[currentQuestion.id]);
   const isComplete = isAnswerComplete(currentQuestion, currentAnswer);
   const currentGrade = isChecked ? gradeQuestion(currentQuestion, currentAnswer) : undefined;
+  const currentVariantIdx = variantIndexByQ[currentQuestion.id] ?? 0;
+  const canChangeNumbers = mode === 'practice' && hasNumberVariants(currentQuestion.id);
 
-  const answeredCount = questions.filter((q) => isAnswerComplete(q, answers[q.id])).length;
+  const answeredCount = activeQuestions.filter((q) => isAnswerComplete(q, answers[q.id])).length;
 
   const remainingSeconds = Math.max(0, totalExamSeconds - elapsedSeconds);
   const displaySeconds = mode === 'exam' ? remainingSeconds : elapsedSeconds;
@@ -247,6 +261,36 @@ export function QuizSessionPage({
     if (mode !== 'practice' || isChecked || hintsByQ[currentQuestion.id]) return;
     const hint = buildConceptHint(currentQuestion);
     setHintsByQ((prev) => ({ ...prev, [currentQuestion.id]: hint }));
+  };
+
+  const handleChangeNumbers = () => {
+    if (mode !== 'practice' || !hasNumberVariants(currentQuestion.id)) return;
+    if (currentVariantIdx >= MAX_NUMBER_VARIANTS) return;
+    const qid = currentQuestion.id;
+    setVariantIndexByQ((prev) => ({
+      ...prev,
+      [qid]: (prev[qid] ?? 0) + 1,
+    }));
+    setAnswers((prev) => {
+      const copy = { ...prev };
+      delete copy[qid];
+      return copy;
+    });
+    setCheckedIds((prev) => {
+      const copy = { ...prev };
+      delete copy[qid];
+      return copy;
+    });
+    setEliminatedByQ((prev) => {
+      const copy = { ...prev };
+      delete copy[qid];
+      return copy;
+    });
+    setHintsByQ((prev) => {
+      const copy = { ...prev };
+      delete copy[qid];
+      return copy;
+    });
   };
 
   const toggleFlag = () => {
@@ -331,19 +375,23 @@ export function QuizSessionPage({
               isChecked={isChecked}
               isCorrect={currentGrade?.isCorrect}
               currentIndex={currentIndex}
-              total={questions.length}
+              total={activeQuestions.length}
               eliminatedUsedOnCurrent={Boolean(eliminatedByQ[currentQuestion.id])}
               hintUsedOnCurrent={Boolean(hintsByQ[currentQuestion.id])}
+              canChangeNumbers={canChangeNumbers}
+              numberVariantCount={currentVariantIdx}
+              maxNumberVariants={MAX_NUMBER_VARIANTS}
               onUseFiftyFifty={handleUseFiftyFifty}
               onUseHint={handleUseHint}
               onOpenFormulaHelper={() => setFormulaOpen(true)}
+              onChangeNumbers={handleChangeNumbers}
             />
           </div>
 
           {/* Navigasi Nomor Soal (Minimal 44x44px) */}
           <div className="console-surface rounded-2xl p-3.5 flex flex-wrap items-center justify-between gap-3">
             <div className="flex flex-wrap items-center gap-1.5">
-              {questions.map((q, idx) => {
+              {activeQuestions.map((q, idx) => {
                 const active = idx === currentIndex;
                 const answered = isAnswerComplete(q, answers[q.id]);
                 const checked = Boolean(checkedIds[q.id]);
@@ -403,8 +451,8 @@ export function QuizSessionPage({
             </div>
 
             <span className="text-xs text-[#A1A8B8] font-mono tabular-nums">
-              Soal <strong className="text-[#F4F5F8]">{currentIndex + 1}/{questions.length}</strong> • Terisi:{' '}
-              <strong className="text-[#F4F5F8]">{answeredCount}/{questions.length}</strong>
+              Soal <strong className="text-[#F4F5F8]">{currentIndex + 1}/{activeQuestions.length}</strong> • Terisi:{' '}
+              <strong className="text-[#F4F5F8]">{answeredCount}/{activeQuestions.length}</strong>
             </span>
           </div>
 
@@ -422,6 +470,11 @@ export function QuizSessionPage({
               showExplanation={mode === 'practice' && isChecked}
               isCorrect={currentGrade?.isCorrect}
               numberLabel={`Soal ${currentIndex + 1}`}
+              variantBadge={
+                currentVariantIdx > 0
+                  ? `Angka Baru ${currentVariantIdx}/${MAX_NUMBER_VARIANTS}`
+                  : undefined
+              }
               eliminatedMcqIndices={eliminatedByQ[currentQuestion.id]}
               revealedHint={hintsByQ[currentQuestion.id]}
             />
@@ -447,6 +500,18 @@ export function QuizSessionPage({
                   >
                     <FunctionIcon className="w-4 h-4 text-[#7DD3FC]" weight="duotone" aria-hidden="true" />
                     Rumus Bab Ini
+                  </button>
+                )}
+
+                {canChangeNumbers && (
+                  <button
+                    type="button"
+                    disabled={currentVariantIdx >= MAX_NUMBER_VARIANTS}
+                    onClick={handleChangeNumbers}
+                    className="min-h-[44px] inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-semibold border border-sky-400/35 bg-[#121319] hover:border-sky-400/70 hover:bg-[#1F222D] disabled:opacity-50 text-[#F4F5F8] transition-colors tabular-nums"
+                  >
+                    <ArrowsClockwise className="w-4 h-4 text-[#7DD3FC]" weight="duotone" aria-hidden="true" />
+                    Ganti Angka ({currentVariantIdx}/{MAX_NUMBER_VARIANTS})
                   </button>
                 )}
 
@@ -479,10 +544,10 @@ export function QuizSessionPage({
                   </button>
                 )}
 
-                {currentIndex < questions.length - 1 ? (
+                {currentIndex < activeQuestions.length - 1 ? (
                   <button
                     type="button"
-                    onClick={() => setCurrentIndex((i) => Math.min(questions.length - 1, i + 1))}
+                    onClick={() => setCurrentIndex((i) => Math.min(activeQuestions.length - 1, i + 1))}
                     className="min-h-[44px] inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl text-xs font-extrabold bg-[#F59E0B] text-[#0D0E12] hover:bg-[#FBBF24] transition-colors"
                   >
                     Selanjutnya
@@ -503,8 +568,8 @@ export function QuizSessionPage({
           </div>
 
           {mode === 'exam' &&
-            answeredCount === questions.length &&
-            currentIndex < questions.length - 1 && (
+            answeredCount === activeQuestions.length &&
+            currentIndex < activeQuestions.length - 1 && (
               <div className="flex justify-end">
                 <button
                   type="button"
@@ -525,12 +590,16 @@ export function QuizSessionPage({
           isChecked={isChecked}
           isCorrect={currentGrade?.isCorrect}
           currentIndex={currentIndex}
-          total={questions.length}
+          total={activeQuestions.length}
           eliminatedUsedOnCurrent={Boolean(eliminatedByQ[currentQuestion.id])}
           hintUsedOnCurrent={Boolean(hintsByQ[currentQuestion.id])}
+          canChangeNumbers={canChangeNumbers}
+          numberVariantCount={currentVariantIdx}
+          maxNumberVariants={MAX_NUMBER_VARIANTS}
           onUseFiftyFifty={handleUseFiftyFifty}
           onUseHint={handleUseHint}
           onOpenFormulaHelper={() => setFormulaOpen(true)}
+          onChangeNumbers={handleChangeNumbers}
         />
       </div>
 

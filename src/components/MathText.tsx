@@ -23,8 +23,10 @@ function parseMathSegments(input: string): Segment[] {
 
   while ((match = regex.exec(input)) !== null) {
     // Lewati hanya jika tampak seperti dua nominal uang dolar dalam satu kalimat (mis. "$100 ... $200")
+    // Jangan lewati ekspresi matematika seperti "$16 = 2^4$" atau "$2 + 3 = 5$".
     if (
       match[2] !== undefined &&
+      !/[=^_\\+\-*/<>]/.test(match[2]) &&
       /^\d+(?:[.,]\d{3})*(?:[.,]\d{1,2})?\s+[\s\S]*\d$/.test(match[2])
     ) {
       continue;

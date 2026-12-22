@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import {
+  ArrowsClockwise,
   CaretDown,
   CaretUp,
   Function as FunctionIcon,
@@ -19,9 +20,13 @@ interface QuizCompanionDockProps {
   total: number;
   eliminatedUsedOnCurrent: boolean;
   hintUsedOnCurrent: boolean;
+  canChangeNumbers: boolean;
+  numberVariantCount: number;
+  maxNumberVariants: number;
   onUseFiftyFifty: () => void;
   onUseHint: () => void;
   onOpenFormulaHelper: () => void;
+  onChangeNumbers: () => void;
 }
 
 export function QuizCompanionDock({
@@ -33,9 +38,13 @@ export function QuizCompanionDock({
   total,
   eliminatedUsedOnCurrent,
   hintUsedOnCurrent,
+  canChangeNumbers,
+  numberVariantCount,
+  maxNumberVariants,
   onUseFiftyFifty,
   onUseHint,
   onOpenFormulaHelper,
+  onChangeNumbers,
 }: QuizCompanionDockProps) {
   const [mobileToolsOpen, setMobileToolsOpen] = useState(false);
   const reduced = useReducedMotion();
@@ -88,6 +97,25 @@ export function QuizCompanionDock({
               Gratis
             </span>
           </button>
+
+          {canChangeNumbers && (
+            <button
+              type="button"
+              disabled={numberVariantCount >= maxNumberVariants}
+              onClick={onChangeNumbers}
+              className="min-h-[44px] rounded-xl border border-sky-400/35 bg-[#121319] hover:border-sky-400/70 hover:bg-[#1F222D] disabled:opacity-50 px-3 py-2 flex items-center justify-between gap-2 text-left transition-colors"
+            >
+              <span className="inline-flex items-center gap-2 min-w-0">
+                <ArrowsClockwise className="w-4 h-4 text-[#7DD3FC] shrink-0" weight="duotone" aria-hidden="true" />
+                <span className="text-xs font-semibold text-[#F4F5F8] truncate">
+                  {numberVariantCount >= maxNumberVariants ? 'Batas Angka Tercapai' : 'Ganti Angka'}
+                </span>
+              </span>
+              <span className="shrink-0 font-mono text-[11px] font-bold text-[#7DD3FC] tabular-nums">
+                {numberVariantCount}/{maxNumberVariants}
+              </span>
+            </button>
+          )}
 
           <button
             type="button"

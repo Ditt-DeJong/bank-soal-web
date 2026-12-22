@@ -23,6 +23,7 @@ interface QuestionRendererProps {
   showExplanation: boolean;
   isCorrect?: boolean;
   numberLabel?: string;
+  variantBadge?: string;
   eliminatedMcqIndices?: number[];
   revealedHint?: string;
 }
@@ -45,6 +46,7 @@ export function QuestionRenderer({
   showExplanation,
   isCorrect,
   numberLabel,
+  variantBadge,
   eliminatedMcqIndices,
   revealedHint,
 }: QuestionRendererProps) {
@@ -60,6 +62,11 @@ export function QuestionRenderer({
               style={{ backgroundColor: tintBg, color: tintText }}
             >
               {numberLabel}
+            </span>
+          )}
+          {variantBadge && (
+            <span className="px-2.5 py-1 rounded-lg text-xs font-mono font-bold bg-sky-500/15 text-[#7DD3FC] border border-sky-400/35">
+              {variantBadge}
             </span>
           )}
           <span className="px-3 py-1 rounded-lg text-xs font-mono font-semibold bg-[#1F222D] text-[#F4F5F8] border border-white/10">
