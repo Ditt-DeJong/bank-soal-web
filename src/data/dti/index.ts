@@ -1,6 +1,7 @@
 import type { CourseDefinition, SolvedExample } from '../../types/quiz';
 import { dtiQuestionsPart1 } from './part1';
 import { dtiQuestionsPart2 } from './part2';
+import { dtiEssayExample, dtiEssayQuestions } from './essays';
 
 const solvedExamples: SolvedExample[] = [
   {
@@ -168,7 +169,14 @@ export const dtiCourse: CourseDefinition = {
       description: 'Mengidentifikasi beberapa komponen, layanan, atau karakteristik TI yang benar sekaligus.',
       howToAnswer: 'Centang semua pilihan jawaban yang benar (lebih dari satu).',
     },
+    {
+      type: 'essay',
+      label: 'Esai Uraian',
+      shortLabel: 'Esai',
+      description: 'Menganalisis studi kasus konsep TI, arsitektur komputer, konversi bilangan, keamanan siber, dan analitik Big Data secara tertulis.',
+      howToAnswer: 'Tulis jawaban terstruktur minimal 25 kata yang mencakup setiap poin konsep dalam rubrik penilaian.',
+    },
   ],
-  questions: [...dtiQuestionsPart1, ...dtiQuestionsPart2],
-  solvedExamples,
+  questions: [...dtiQuestionsPart1, ...dtiQuestionsPart2, ...dtiEssayQuestions],
+  solvedExamples: [...solvedExamples, dtiEssayExample],
 };

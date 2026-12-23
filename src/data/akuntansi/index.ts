@@ -1,6 +1,7 @@
 import type { CourseDefinition } from '../../types/quiz';
 import { akuntansiQuestionsPart1 } from './part1';
 import { akuntansiQuestionsPart2 } from './part2';
+import { akuntansiEssayQuestions, akuntansiEssayExample } from './essays';
 
 export const akuntansiCourse: CourseDefinition = {
   id: 'akuntansi',
@@ -53,8 +54,15 @@ export const akuntansiCourse: CourseDefinition = {
       description: 'Mengevaluasi ketepatan pernyataan prinsip akuntansi keuangan dan standar pelaporan.',
       howToAnswer: 'Tentukan apakah pernyataan yang disajikan bernilai Benar atau Salah berdasarkan konsep akuntansi yang berlaku.',
     },
+    {
+      type: 'essay',
+      label: 'Esai Uraian',
+      shortLabel: 'Esai',
+      description: 'Menguraikan konsep akuntansi, langkah perhitungan, serta penjelasan ayat jurnal secara tertulis dan terstruktur.',
+      howToAnswer: 'Tuliskan jawaban Anda minimal 25 kata mencakup analisis konsep, angka perhitungan, dan posisi Debit/Kredit yang seimbang.',
+    },
   ],
-  questions: [...akuntansiQuestionsPart1, ...akuntansiQuestionsPart2],
+  questions: [...akuntansiQuestionsPart1, ...akuntansiQuestionsPart2, ...akuntansiEssayQuestions],
   solvedExamples: [
     {
       type: 'mcq',
@@ -176,5 +184,6 @@ export const akuntansiCourse: CourseDefinition = {
           'Benar. Sistem perpetual tidak menggunakan akun Beban Angkut Pembelian (Freight-In); seluruh biaya perolehan persediaan termasuk ongkos angkut pembelian langsung didebit ke akun Persediaan.',
       },
     },
+    akuntansiEssayExample,
   ],
 };

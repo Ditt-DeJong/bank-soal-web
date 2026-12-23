@@ -1,6 +1,7 @@
 import type { CourseDefinition } from '../../types/quiz';
 import { simQuestionsPart1 } from './part1';
 import { simQuestionsPart2 } from './part2';
+import { simEssayExample, simEssayQuestions } from './essays';
 
 export const simCourse: CourseDefinition = {
   id: 'sim',
@@ -54,8 +55,15 @@ export const simCourse: CourseDefinition = {
       description: 'Menyusun siklus aktivitas SI, langkah analisis etika, evolusi infrastruktur TI, hierarki data, atau alur desain e-commerce.',
       howToAnswer: 'Gunakan tombol panah naik/turun untuk menempatkan item dari urutan #1 di atas hingga urutan terakhir di bawah.',
     },
+    {
+      type: 'essay',
+      label: 'Esai Uraian',
+      shortLabel: 'Esai',
+      description: 'Menjawab studi kasus bisnis, etika TI, arsitektur cloud, basis data/BI, dan e-commerce dalam paragraf analitis.',
+      howToAnswer: 'Uraikan konsep kunci sesuai rubrik lalu kaitkan langsung dengan contoh kasus sebelum mengirim jawaban untuk dinilai.',
+    },
   ],
-  questions: [...simQuestionsPart1, ...simQuestionsPart2],
+  questions: [...simQuestionsPart1, ...simQuestionsPart2, ...simEssayQuestions],
   solvedExamples: [
     {
       type: 'mcq',
@@ -161,5 +169,6 @@ export const simCourse: CourseDefinition = {
           'Desain situs e-commerce selalu diawali penentuan tujuan bisnis (*business objectives*), dilanjutkan pemilihan fungsi sistem (*system functionality*), lalu dirinci menjadi kebutuhan informasi (*information requirements*).',
       },
     },
+    simEssayExample,
   ],
 };

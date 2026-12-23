@@ -29,8 +29,8 @@ try {
   console.log('\n=== RINGKASAN VALIDASI BANK SOAL ===');
   for (const course of COURSES) {
     const qCount = course.questions.length;
-    if (qCount !== 100) {
-      errors.push(`[${course.id}] Jumlah soal harus 100, ditemukan ${qCount}`);
+    if (qCount !== 110) {
+      errors.push(`[${course.id}] Jumlah soal harus 110 (100 reguler + 10 esai), ditemukan ${qCount}`);
     }
 
     const typeCounts = new Map();
@@ -133,6 +133,36 @@ try {
         case 'ordering':
           if (!Array.isArray(q.items) || q.items.length < 3) {
             errors.push(`[${q.id}] ordering items < 3`);
+          }
+          break;
+        case 'essay':
+          if (!q.modelAnswer || !q.modelAnswer.trim()) {
+            errors.push(`[${q.id}] essay modelAnswer kosong`);
+          }
+          if (!Array.isArray(q.rubric) || q.rubric.length < 3) {
+            errors.push(`[${q.id}] essay rubric harus punya minimal 3 poin`);
+          } else {
+            const rubricIds = new Set();
+            let weightSum = 0;
+            for (const r of q.rubric) {
+              if (!r.id?.trim() || rubricIds.has(r.id)) {
+                errors.push(`[${q.id}] essay rubric id kosong/duplikat: ${r.id}`);
+              }
+              rubricIds.add(r.id);
+              if (!r.label?.trim()) {
+                errors.push(`[${q.id}] essay rubric label kosong (${r.id})`);
+              }
+              if (!Number.isInteger(r.weight) || r.weight <= 0) {
+                errors.push(`[${q.id}] essay rubric weight tidak valid (${r.id}: ${r.weight})`);
+              }
+              if (!Array.isArray(r.keywords) || r.keywords.length < 2) {
+                errors.push(`[${q.id}] essay rubric keywords < 2 (${r.id})`);
+              }
+              weightSum += r.weight;
+            }
+            if (weightSum !== 100) {
+              errors.push(`[${q.id}] essay total bobot rubrik harus 100, ditemukan ${weightSum}`);
+            }
           }
           break;
         default:

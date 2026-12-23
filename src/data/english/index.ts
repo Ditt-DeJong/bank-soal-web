@@ -1,6 +1,7 @@
 import type { CourseDefinition, SolvedExample } from '../../types/quiz';
 import { englishQuestionsPart1 } from './part1';
 import { englishQuestionsPart2 } from './part2';
+import { englishEssayExample, englishEssayQuestions } from './essays';
 
 const solvedExamples: SolvedExample[] = [
   {
@@ -109,6 +110,7 @@ const solvedExamples: SolvedExample[] = [
         'Salah. Pertama, menurut Empower B1 Unit 5A, cara alami menyebut pekerjaan di bidang TI adalah "works in IT" (bukan "is an IT worker"). Kedua, modal "might" langsung diikuti kata kerja dasar tanpa "to" ("might move").',
     },
   },
+  englishEssayExample,
 ];
 
 export const englishCourse: CourseDefinition = {
@@ -157,7 +159,14 @@ export const englishCourse: CourseDefinition = {
       description: 'Menilai ketepatan tata bahasa (error spotting) atau memahami teks bacaan/email Unit 3–5.',
       howToAnswer: 'Tentukan apakah pernyataan yang diberikan bernilai Benar atau Salah.',
     },
+    {
+      type: 'essay',
+      label: 'Esai Uraian',
+      shortLabel: 'Esai',
+      description: 'Menulis paragraf, email, aturan kerja, atau rencana singkat bahasa Inggris sesuai grammar Empower B1 Unit 3–5.',
+      howToAnswer: 'Ikuti instruksi bahasa Indonesia, lalu tulis jawaban dalam bahasa Inggris lengkap sebelum dinilai berdasarkan rubrik.',
+    },
   ],
-  questions: [...englishQuestionsPart1, ...englishQuestionsPart2],
+  questions: [...englishQuestionsPart1, ...englishQuestionsPart2, ...englishEssayQuestions],
   solvedExamples,
 };

@@ -1,9 +1,11 @@
 import type {
+  EssayUserAnswer,
   FillBlankItem,
   JournalEntryLine,
   Question,
   UserAnswer,
 } from '../types/quiz';
+import { gradeEssayLocally } from './essayGrader';
 
 export interface GradeResult {
   isCorrect: boolean;
@@ -165,6 +167,22 @@ export function gradeQuestion(question: Question, answer: UserAnswer | undefined
         order.every((origIdx, pos) => origIdx === pos);
       return { isCorrect: ok, scoreRatio: ok ? 1 : 0 };
     }
+    case 'essay': {
+      const val = answer as EssayUserAnswer;
+      if (val?.grade) {
+        return {
+          isCorrect: val.grade.isCorrect,
+          scoreRatio: val.grade.score / 100,
+          feedback: val.grade.feedback,
+        };
+      }
+      const local = gradeEssayLocally(question, val?.text ?? '');
+      return {
+        isCorrect: local.isCorrect,
+        scoreRatio: local.score / 100,
+        feedback: local.feedback,
+      };
+    }
   }
 }
 
@@ -197,6 +215,10 @@ export function isAnswerComplete(question: Question, answer: UserAnswer | undefi
     }
     case 'ordering':
       return Array.isArray(answer) && answer.length === question.items.length;
+    case 'essay': {
+      const val = answer as EssayUserAnswer;
+      return typeof val?.text === 'string' && val.text.trim().length >= 5;
+    }
   }
 }
 
@@ -227,5 +249,22 @@ export function createExampleAnswer(question: Question): UserAnswer {
       return question.rows.map((r) => r.expected);
     case 'ordering':
       return question.items.map((_, i) => i);
+    case 'essay':
+      return {
+        text: question.modelAnswer,
+        grade: {
+          score: 100,
+          isCorrect: true,
+          provider: 'local',
+          criteria: question.rubric.map((r) => ({
+            id: r.id,
+            label: r.label,
+            weight: r.weight,
+            status: 'full',
+            reason: 'Tercakup lengkap dalam contoh jawaban model.',
+          })),
+          feedback: 'Contoh jawaban model memenuhi seluruh kriteria rubrik penilaian.',
+        },
+      };
   }
 }

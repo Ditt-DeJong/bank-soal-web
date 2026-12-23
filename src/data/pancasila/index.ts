@@ -1,6 +1,7 @@
 import type { CourseDefinition } from '../../types/quiz';
 import { pancasilaQuestionsPart1 } from './part1';
 import { pancasilaQuestionsPart2 } from './part2';
+import { pancasilaEssayQuestions, pancasilaEssayExample } from './essays';
 
 export const pancasilaCourse: CourseDefinition = {
   id: 'pancasila',
@@ -52,8 +53,15 @@ export const pancasilaCourse: CourseDefinition = {
       description: 'Menyusun hierarki tujuan, tahapan transformasi nilai menjadi hukum, gradasi norma, atau susunan hierarkis-piramidal sila Pancasila.',
       howToAnswer: 'Gunakan tombol panah naik/turun untuk menyusun urutan yang benar dari posisi #1 di atas ke bawah.',
     },
+    {
+      type: 'essay',
+      label: 'Esai Uraian',
+      shortLabel: 'Esai',
+      description: 'Menulis uraian analisis landasan pendidikan, etika politik, dan sistem filsafat Pancasila berdasarkan materi.',
+      howToAnswer: 'Tulis jawaban terstruktur dengan poin konsep utama; sistem menilai otomatis berdasarkan rubrik materi.',
+    },
   ],
-  questions: [...pancasilaQuestionsPart1, ...pancasilaQuestionsPart2],
+  questions: [...pancasilaQuestionsPart1, ...pancasilaQuestionsPart2, ...pancasilaEssayQuestions],
   solvedExamples: [
     {
       type: 'mcq',
@@ -160,5 +168,6 @@ export const pancasilaCourse: CourseDefinition = {
           'Dalam dasar aksiologis Pancasila, nilai disusun bertingkat dari nilai material (jasmani), nilai vital (penunjang aktivitas), hingga nilai kerohanian (kebenaran, keindahan, kebaikan moral, dan religius).',
       },
     },
+    pancasilaEssayExample,
   ],
 };

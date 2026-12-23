@@ -1,5 +1,5 @@
 import { BookOpenText, CheckCircle, Info, Lightbulb, XCircle } from '@phosphor-icons/react';
-import type { Question, QuestionTypeMeta, UserAnswer } from '../../types/quiz';
+import type { EssayUserAnswer, Question, QuestionTypeMeta, UserAnswer } from '../../types/quiz';
 import { MathText } from '../MathText';
 import { VisualBlock } from '../VisualBlock';
 import { McqQuestion } from './McqQuestion';
@@ -10,6 +10,7 @@ import { FillBlankQuestion } from './FillBlankQuestion';
 import { JournalEntryQuestion } from './JournalEntryQuestion';
 import { TruthTableQuestion } from './TruthTableQuestion';
 import { OrderingQuestion } from './OrderingQuestion';
+import { EssayQuestion } from './EssayQuestion';
 
 interface QuestionRendererProps {
   question: Question;
@@ -26,6 +27,7 @@ interface QuestionRendererProps {
   variantBadge?: string;
   eliminatedMcqIndices?: number[];
   revealedHint?: string;
+  isGradingEssay?: boolean;
 }
 
 const DIFFICULTY_BADGE: Record<string, { label: string; cls: string }> = {
@@ -49,6 +51,7 @@ export function QuestionRenderer({
   variantBadge,
   eliminatedMcqIndices,
   revealedHint,
+  isGradingEssay,
 }: QuestionRendererProps) {
   const diff = DIFFICULTY_BADGE[question.difficulty] ?? DIFFICULTY_BADGE.sedang;
 
@@ -175,6 +178,15 @@ export function QuestionRenderer({
             value={value as number[] | undefined}
             onChange={(v) => onChange(v)}
             mode={mode}
+          />
+        )}
+        {question.type === 'essay' && (
+          <EssayQuestion
+            question={question}
+            value={value as EssayUserAnswer | undefined}
+            onChange={(v) => onChange(v)}
+            mode={mode}
+            isGrading={isGradingEssay}
           />
         )}
       </div>

@@ -1,6 +1,7 @@
 import type { CourseDefinition, SolvedExample } from '../../types/quiz';
 import { ekonomiQuestionsPart1 } from './part1';
 import { ekonomiQuestionsPart2 } from './part2';
+import { ekonomiEssayQuestions, ekonomiEssayExample } from './essays';
 
 const solvedExamples: SolvedExample[] = [
   {
@@ -185,7 +186,14 @@ export const ekonomiCourse: CourseDefinition = {
       description: 'Mengidentifikasi beberapa komponen, sifat kurva, atau kesimpulan numerik yang benar sekaligus.',
       howToAnswer: 'Centang semua pilihan jawaban yang benar (lebih dari satu).',
     },
+    {
+      type: 'essay',
+      label: 'Esai Uraian',
+      shortLabel: 'Esai',
+      description: 'Menjelaskan konsep, analisis kebijakan, atau langkah perhitungan makroekonomi secara tertulis dan terstruktur.',
+      howToAnswer: 'Tuliskan jawaban Anda minimal 25 kata mencakup rumus, langkah hitung, serta kesimpulan konsep yang diminta.',
+    },
   ],
-  questions: [...ekonomiQuestionsPart1, ...ekonomiQuestionsPart2],
-  solvedExamples,
+  questions: [...ekonomiQuestionsPart1, ...ekonomiQuestionsPart2, ...ekonomiEssayQuestions],
+  solvedExamples: [...solvedExamples, ekonomiEssayExample],
 };

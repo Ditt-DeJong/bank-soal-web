@@ -1,6 +1,7 @@
 import type { CourseDefinition } from '../../types/quiz';
 import { agamaQuestionsPart1 } from './part1';
 import { agamaQuestionsPart2 } from './part2';
+import { agamaEssayQuestions, agamaEssayExample } from './essays';
 
 export const agamaCourse: CourseDefinition = {
   id: 'agama',
@@ -53,8 +54,15 @@ export const agamaCourse: CourseDefinition = {
       description: 'Menyusun tahapan penciptaan manusia, perkembangan konsep Tuhan, silsilah sanad, atau hierarki sumber hukum.',
       howToAnswer: 'Gunakan tombol panah naik/turun untuk menyusun urutan yang benar dari posisi #1 di atas ke bawah.',
     },
+    {
+      type: 'essay',
+      label: 'Esai Uraian',
+      shortLabel: 'Esai',
+      description: 'Menulis uraian analisis konsep ketuhanan, IMTAQ, hakikat manusia, dan hukum Islam berdasarkan materi.',
+      howToAnswer: 'Tulis jawaban terstruktur dengan poin konsep utama; sistem menilai otomatis berdasarkan rubrik materi.',
+    },
   ],
-  questions: [...agamaQuestionsPart1, ...agamaQuestionsPart2],
+  questions: [...agamaQuestionsPart1, ...agamaQuestionsPart2, ...agamaEssayQuestions],
   solvedExamples: [
     {
       type: 'mcq',
@@ -173,5 +181,6 @@ export const agamaCourse: CourseDefinition = {
           'Kualitas hadits berturut-turut dari yang tertinggi ke terendah adalah Shahih (jujur dan cerdas), Hasan (jujur namun ada yang kurang cerdas), dan Dhoif (sanad terputus atau ada rowi pendusta).',
       },
     },
+    agamaEssayExample,
   ],
 };

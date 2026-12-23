@@ -5,6 +5,7 @@ import {
   ArrowsClockwise,
   Check,
   CheckCircle,
+  CircleNotch,
   Clock,
   Flag,
   Function as FunctionIcon,
@@ -17,12 +18,14 @@ import {
 } from '@phosphor-icons/react';
 import type {
   CourseDefinition,
+  EssayUserAnswer,
   Question,
   QuestionTypeId,
   QuizMode,
   UserAnswer,
 } from '../types/quiz';
 import { gradeQuestion, isAnswerComplete } from '../utils/grading';
+import { gradeEssayWithAI } from '../utils/essayGrader';
 import { buildConceptHint, COURSE_THEMES } from '../utils/courseThemes';
 import {
   getQuestionVariant,
@@ -76,6 +79,8 @@ export function QuizSessionPage({
   const [formulaOpen, setFormulaOpen] = useState(false);
   const [helpMenuOpen, setHelpMenuOpen] = useState(false);
   const [confirmFinishOpen, setConfirmFinishOpen] = useState(false);
+  const [gradingIds, setGradingIds] = useState<Record<string, boolean>>({});
+  const [isSubmittingSession, setIsSubmittingSession] = useState(false);
 
   const submittedRef = useRef(false);
   const helpMenuRef = useRef<HTMLDivElement>(null);
@@ -100,14 +105,40 @@ export function QuizSessionPage({
   }, [questions]);
 
   const finishSession = useCallback(
-    (finalDuration: number) => {
+    async (finalDuration: number) => {
       if (submittedRef.current) return;
       submittedRef.current = true;
+      setIsSubmittingSession(true);
+
+      const finalAnswers: Record<string, UserAnswer> = { ...answers };
+      const pendingEssays = activeQuestions.filter((q) => {
+        if (q.type !== 'essay') return false;
+        const val = finalAnswers[q.id] as EssayUserAnswer | undefined;
+        return Boolean(val?.text && val.text.trim().length >= 5 && !val.grade);
+      });
+
+      if (pendingEssays.length > 0) {
+        const gradedPairs = await Promise.all(
+          pendingEssays.map(async (q) => {
+            const val = finalAnswers[q.id] as EssayUserAnswer;
+            const essayQ = q.type === 'essay' ? q : null;
+            if (!essayQ) return null;
+            const grade = await gradeEssayWithAI(essayQ, val.text);
+            return { qid: q.id, nextVal: { text: val.text, grade } as EssayUserAnswer };
+          }),
+        );
+        for (const pair of gradedPairs) {
+          if (pair) finalAnswers[pair.qid] = pair.nextVal;
+        }
+        setAnswers(finalAnswers);
+      }
+
+      setIsSubmittingSession(false);
       setConfirmFinishOpen(false);
       setIsFinished(true);
       const results = activeQuestions.map((q) => ({
         questionId: q.id,
-        correct: gradeQuestion(q, answers[q.id]).isCorrect,
+        correct: gradeQuestion(q, finalAnswers[q.id]).isCorrect,
       }));
       onCompleteSession(results, finalDuration);
     },
@@ -302,9 +333,28 @@ export function QuizSessionPage({
     setAnswers((prev) => ({ ...prev, [currentQuestion.id]: val }));
   };
 
-  const handleCheckPractice = () => {
+  const handleCheckPractice = async () => {
     setHelpMenuOpen(false);
-    setCheckedIds((prev) => ({ ...prev, [currentQuestion.id]: true }));
+    const q = currentQuestion;
+    if (q.type === 'essay') {
+      const val = answers[q.id] as EssayUserAnswer | undefined;
+      const text = val?.text ?? '';
+      if (text.trim().length < 5) return;
+      setGradingIds((prev) => ({ ...prev, [q.id]: true }));
+      try {
+        const grade = await gradeEssayWithAI(q, text);
+        setAnswers((prev) => ({ ...prev, [q.id]: { text, grade } }));
+        setCheckedIds((prev) => ({ ...prev, [q.id]: true }));
+      } finally {
+        setGradingIds((prev) => {
+          const copy = { ...prev };
+          delete copy[q.id];
+          return copy;
+        });
+      }
+      return;
+    }
+    setCheckedIds((prev) => ({ ...prev, [q.id]: true }));
   };
 
   const handleUseFiftyFifty = () => {
@@ -524,6 +574,7 @@ export function QuizSessionPage({
           }
           eliminatedMcqIndices={eliminatedByQ[currentQuestion.id]}
           revealedHint={hintsByQ[currentQuestion.id]}
+          isGradingEssay={Boolean(gradingIds[currentQuestion.id])}
         />
 
         {/* Quiet Uncluttered Bottom Action Bar */}
@@ -637,12 +688,21 @@ export function QuizSessionPage({
             {mode === 'practice' && !isChecked && (
               <button
                 type="button"
-                disabled={!isComplete}
-                onClick={handleCheckPractice}
+                disabled={!isComplete || Boolean(gradingIds[currentQuestion.id])}
+                onClick={() => void handleCheckPractice()}
                 className="btn-3d-cobalt min-h-[44px] inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold disabled:opacity-40"
               >
-                <CheckCircle className="w-4 h-4" weight="fill" aria-hidden="true" />
-                <span>Periksa</span>
+                {gradingIds[currentQuestion.id] ? (
+                  <>
+                    <CircleNotch className="w-4 h-4 animate-spin" weight="bold" aria-hidden="true" />
+                    <span>Menilai esai...</span>
+                  </>
+                ) : (
+                  <>
+                    <CheckCircle className="w-4 h-4" weight="fill" aria-hidden="true" />
+                    <span>Periksa</span>
+                  </>
+                )}
               </button>
             )}
 
@@ -767,18 +827,27 @@ export function QuizSessionPage({
                 <div className="flex flex-col-reverse sm:flex-row gap-2.5 pt-1">
                   <button
                     type="button"
-                    onClick={() => finishSession(elapsedSeconds)}
-                    className="min-h-[44px] flex-1 px-4 py-2.5 rounded-xl border border-[#FDA4AF] bg-[#FFF1F2] hover:bg-[#FFE4E6] text-[#9F1239] text-xs font-bold transition-colors"
+                    disabled={isSubmittingSession}
+                    onClick={() => void finishSession(elapsedSeconds)}
+                    className="min-h-[44px] flex-1 px-4 py-2.5 rounded-xl border border-[#FDA4AF] bg-[#FFF1F2] hover:bg-[#FFE4E6] text-[#9F1239] text-xs font-bold transition-colors disabled:opacity-50 inline-flex items-center justify-center gap-1.5"
                   >
-                    Tetap Kosongkan &amp; Selesaikan
+                    {isSubmittingSession ? (
+                      <>
+                        <CircleNotch className="w-4 h-4 animate-spin" weight="bold" aria-hidden="true" />
+                        <span>Menilai esai...</span>
+                      </>
+                    ) : (
+                      <span>Tetap Kosongkan &amp; Selesaikan</span>
+                    )}
                   </button>
                   <button
                     type="button"
+                    disabled={isSubmittingSession}
                     onClick={() => {
                       setCurrentIndex(unansweredIndices[0]);
                       setConfirmFinishOpen(false);
                     }}
-                    className="btn-3d-cobalt min-h-[44px] flex-1 px-4 py-2.5 rounded-xl text-xs font-bold"
+                    className="btn-3d-cobalt min-h-[44px] flex-1 px-4 py-2.5 rounded-xl text-xs font-bold disabled:opacity-50"
                   >
                     Lengkapi Soal Kosong
                   </button>
@@ -832,17 +901,26 @@ export function QuizSessionPage({
                 <div className="flex flex-col-reverse sm:flex-row gap-2.5 pt-1">
                   <button
                     type="button"
+                    disabled={isSubmittingSession}
                     onClick={() => setConfirmFinishOpen(false)}
-                    className="min-h-[44px] flex-1 px-4 py-2.5 rounded-xl border border-[#8EB3D1] bg-white hover:bg-[#F4FAFF] text-[#102A43] text-xs font-bold transition-colors"
+                    className="min-h-[44px] flex-1 px-4 py-2.5 rounded-xl border border-[#8EB3D1] bg-white hover:bg-[#F4FAFF] text-[#102A43] text-xs font-bold transition-colors disabled:opacity-50"
                   >
                     Periksa Lagi
                   </button>
                   <button
                     type="button"
-                    onClick={() => finishSession(elapsedSeconds)}
-                    className="btn-3d-sun min-h-[44px] flex-1 px-4 py-2.5 rounded-xl text-xs font-bold"
+                    disabled={isSubmittingSession}
+                    onClick={() => void finishSession(elapsedSeconds)}
+                    className="btn-3d-sun min-h-[44px] flex-1 px-4 py-2.5 rounded-xl text-xs font-bold disabled:opacity-50 inline-flex items-center justify-center gap-1.5"
                   >
-                    Ya, Selesaikan
+                    {isSubmittingSession ? (
+                      <>
+                        <CircleNotch className="w-4 h-4 animate-spin" weight="bold" aria-hidden="true" />
+                        <span>Menilai esai...</span>
+                      </>
+                    ) : (
+                      <span>Ya, Selesaikan</span>
+                    )}
                   </button>
                 </div>
               </>

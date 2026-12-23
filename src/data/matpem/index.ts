@@ -1,6 +1,7 @@
 import type { CourseDefinition } from '../../types/quiz';
 import { matpemQuestionsPart1 } from './part1';
 import { matpemQuestionsPart2 } from './part2';
+import { matpemEssayExample, matpemEssayQuestions } from './essays';
 
 export const matpemCourse: CourseDefinition = {
   id: 'matpem',
@@ -64,8 +65,15 @@ export const matpemCourse: CourseDefinition = {
       description: 'Menentukan ketepatan suatu pernyataan konseptual dalam logika diskrit.',
       howToAnswer: 'Pilih tombol Benar atau Salah setelah mengevaluasi pernyataan yang diberikan.',
     },
+    {
+      type: 'essay',
+      label: 'Esai Uraian',
+      shortLabel: 'Esai',
+      description: 'Menuliskan pembuktian hukum logika, penyederhanaan Boolean, kuantor, perhitungan Inklusi-Eksklusi, analisis relasi, dan komposisi fungsi.',
+      howToAnswer: 'Tulis langkah penalaran dan pembuktian minimal 25 kata secara runtut sesuai poin rubrik.',
+    },
   ],
-  questions: [...matpemQuestionsPart1, ...matpemQuestionsPart2],
+  questions: [...matpemQuestionsPart1, ...matpemQuestionsPart2, ...matpemEssayQuestions],
   solvedExamples: [
     {
       type: 'mcq',
@@ -200,5 +208,6 @@ export const matpemCourse: CourseDefinition = {
           'Salah. Cukup diambil satu *counterexample*, misalnya $x = 1 \\in \\mathbb{Z}$ (atau $x = 0$), sehingga $1^2 - 2 = -1 < 0$. Karena tidak berlaku untuk semua $x \\in \\mathbb{Z}$, pernyataan kuantor universal ini bernilai Salah.',
       },
     },
+    matpemEssayExample,
   ],
 };

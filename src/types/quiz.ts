@@ -16,7 +16,8 @@ export type QuestionTypeId =
   | 'fill-blank'
   | 'journal-entry'
   | 'truth-table'
-  | 'ordering';
+  | 'ordering'
+  | 'essay';
 
 export type DifficultyLevel = 'mudah' | 'sedang' | 'sulit';
 
@@ -146,6 +147,44 @@ export interface OrderingQuestion extends BaseQuestion {
   items: string[];
 }
 
+export interface EssayRubricItem {
+  id: string;
+  label: string;
+  weight: number; // positive integer weights summing to 100
+  keywords: string[];
+}
+
+export type EssayCriterionStatus = 'full' | 'partial' | 'missing';
+
+export interface EssayCriterionResult {
+  id: string;
+  label: string;
+  weight: number;
+  status: EssayCriterionStatus;
+  reason: string;
+}
+
+export interface EssayGradeResult {
+  score: number; // 0..100
+  isCorrect: boolean; // score >= 70
+  provider: 'gemini' | 'groq' | 'local';
+  criteria: EssayCriterionResult[];
+  feedback: string;
+}
+
+export interface EssayUserAnswer {
+  text: string;
+  grade?: EssayGradeResult;
+}
+
+export interface EssayQuestion extends BaseQuestion {
+  type: 'essay';
+  modelAnswer: string;
+  rubric: EssayRubricItem[];
+  minWords?: number;
+  placeholder?: string;
+}
+
 export type Question =
   | McqQuestion
   | MultiSelectQuestion
@@ -154,7 +193,8 @@ export type Question =
   | FillBlankQuestion
   | JournalEntryQuestion
   | TruthTableQuestion
-  | OrderingQuestion;
+  | OrderingQuestion
+  | EssayQuestion;
 
 export type UserAnswer =
   | number // mcq
@@ -164,7 +204,8 @@ export type UserAnswer =
   | string[] // fill-blank
   | { side: 'debit' | 'credit'; account: string; amount: string }[] // journal-entry
   | string[] // truth-table
-  | number[]; // ordering: array of original item indices in user order
+  | number[] // ordering: array of original item indices in user order
+  | EssayUserAnswer; // essay
 
 export interface QuestionTypeMeta {
   type: QuestionTypeId;
