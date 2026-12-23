@@ -898,9 +898,9 @@ export const COURSE_FORMULAS: Record<CourseId, CourseFormulaSheet> = {
 
   pancasila: {
     courseId: 'pancasila',
-    sheetTitle: 'Kaidah & Konsep Pancasila',
+    sheetTitle: 'Kaidah & Konsep Pancasila dan UUD 1945',
     sheetSubtitle:
-      'Ringkasan landasan & hierarki tujuan Pendidikan Pancasila, kaidah sistem etika & politik, serta kesatuan filsafati Pancasila sebagai sistem filsafat.',
+      'Ringkasan landasan, etika & filsafat Pancasila, hukum dasar & hierarki UUD 1945, Pembukaan, sistem pemerintahan & lembaga negara, HAM, lambang negara, serta amandemen.',
     groups: [
       {
         topic: 'Landasan & Tujuan Pendidikan Pancasila',
@@ -976,6 +976,104 @@ export const COURSE_FORMULAS: Record<CourseId, CourseFormulaSheet> = {
             formula: '**Ontologis:** manusia *monopluralis* (jasmani-rohani, individu-sosial, pribadi-makhluk Tuhan)\n**Aksiologis:** nilai `Material` (jasmani) | `Vital` (aktivitas) | `Kerohanian` (kebenaran, keindahan, kebaikan)',
             note: 'Secara **Epistemologis**, Pancasila berfungsi sebagai sumber, objek, dan susunan pengetahuan yang berlandaskan dua kerangka: **moralitas kodrat manusia** dan **moralitas religius**.',
             sourceFile: 'PANCASILKA SBG FILSAFAT.pptx',
+          },
+        ],
+      },
+      {
+        topic: 'Hukum Dasar & Kedudukan UUD 1945',
+        summary: 'Bentuk hukum dasar tertulis dan konvensi ketatanegaraan, 5 sifat UUD 1945, puncak hierarki UU No. 12/2011, serta 4 tujuan dan 3 fungsi konstitusi.',
+        sourceFiles: ['Hukum Dasar_20261118_072058_0000.pdf', 'Makalah Kelompok 1.docx'],
+        entries: [
+          {
+            id: 'pan-b4-1',
+            title: 'Hukum Dasar Tertulis vs Konvensi Ketatanegaraan',
+            formula: '**Tertulis:** `UUD NRI 1945`  |  **Tidak Tertulis:** `Konvensi Ketatanegaraan` *(kebiasaan berulang, tidak bertentangan UUD)*',
+            note: 'Hukum dasar mengatur pokok penyelenggaraan negara (bentuk negara, sistem pemerintahan, pembagian kekuasaan, hak & kewajiban warga). Contoh konvensi: **Pidato Kenegaraan Presiden 16 Agustus** dan keterangan pemerintah mengenai RAPBN ke DPR.',
+            sourceFile: 'Hukum Dasar_20261118_072058_0000.pdf',
+          },
+          {
+            id: 'pan-b4-2',
+            title: 'Lima Sifat & Empat Kedudukan UUD 1945',
+            formula: '**5 Sifat:** `Tertulis` | `Singkat` | `Supel/Fleksibel` | `Kaku (Rigid)` | `Suprematif`',
+            note: 'UUD 1945 **singkat** (*concise*) sehingga rinciannya diatur UU, **supel** (*living constitution*) mengikuti zaman, namun **kaku** karena hanya dapat diubah lewat prosedur khusus Pasal 37. Empat kedudukannya: hukum dasar tertulis, puncak hierarki peraturan, kontrak sosial bangsa, serta identitas & jati diri bangsa.',
+            sourceFile: 'Makalah Kelompok 1.docx',
+          },
+          {
+            id: 'pan-b4-3',
+            title: 'Hierarki Peraturan (UU No. 12/2011 Pasal 7) & 3 Fungsi UUD',
+            formula: '`UUD 1945` -> `TAP MPR` -> `UU/Perppu` -> `PP` -> `Perpres` -> `Perda Provinsi` -> `Perda Kab/Kota`',
+            note: 'Asas *lex superior derogat legi inferiori*: aturan lebih rendah tidak boleh bertentangan dengan aturan lebih tinggi. Tiga fungsi UUD 1945: (1) **alat kontrol/batu uji** hukum (pengujian UU ke MK), (2) **pengatur & pembatas kekuasaan** (Presiden maks 2 periode @ 5 tahun), (3) **penjamin HAM** dan kewajiban warga negara.',
+            sourceFile: 'Hukum Dasar_20261118_072058_0000.pdf',
+          },
+        ],
+      },
+      {
+        topic: 'Pembukaan UUD 1945 & Pokok Pikiran',
+        summary: 'Makna empat alinea Pembukaan UUD 1945, hubungan empat pokok pikiran dengan pasal Batang Tubuh, serta sifat tetap Pembukaan.',
+        sourceFiles: ['MAKALAH PANCASILA KEL 2.pdf'],
+        entries: [
+          {
+            id: 'pan-b5-1',
+            title: 'Makna 4 Alinea Pembukaan UUD 1945',
+            formula: '**I:** Kemanusiaan & anti-penjajahan | **II:** Persatuan & hasil perjuangan | **III:** Ketuhanan (rahmat Allah) | **IV:** Tujuan, UUD & 5 sila Pancasila',
+            note: 'Pembukaan memiliki 3 makna utama: kemerdekaan hak segala bangsa, cita-cita & tujuan negara, serta kaidah fundamental negara (sumber nilai hukum). Alinea II menegaskan kemerdekaan bukan pemberian, melainkan pintu gerbang negara merdeka, bersatu, berdaulat, adil, dan makmur.',
+            sourceFile: 'MAKALAH PANCASILA KEL 2.pdf',
+          },
+          {
+            id: 'pan-b5-2',
+            title: 'Empat Pokok Pikiran & Pasal Batang Tubuh',
+            formula: '`Persatuan` (Ps. 1(1), 25A) | `Keadilan Sosial` (Ps. 27(2), 31, 33, 34) | `Kedaulatan Rakyat` (Ps. 1(2), 2, 22E) | `Ketuhanan & Kemanusiaan` (Ps. 29, 28A-28J)',
+            note: 'Secara fundamental Pembukaan **lebih tinggi** dari Batang Tubuh serta bersifat **tetap dan tidak dapat diubah**. Batang Tubuh merupakan penjabaran operasional dalam pasal-pasal yang telah diamandemen 4 kali (1999, 2000, 2001, 2002).',
+            sourceFile: 'MAKALAH PANCASILA KEL 2.pdf',
+          },
+        ],
+      },
+      {
+        topic: 'Sistem Pemerintahan, Lembaga Negara & HAM',
+        summary: 'Negara hukum dan checks and balances pasca-amandemen, kewenangan lembaga negara, hak dan kewajiban warga, serta rincian Bab XA HAM.',
+        sourceFiles: ['MAKALAH KONSTITUALISME DALAM BATANG TUBUH UUD TERAKHIR (1).pdf'],
+        entries: [
+          {
+            id: 'pan-b6-1',
+            title: 'Asas Negara & Prinsip Checks and Balances',
+            formula: '`Ps. 1(1)` NKRI | `Ps. 1(2)` Kedaulatan Rakyat | `Ps. 1(3)` Negara Hukum (*law supremacy* & *equality before law*)',
+            note: 'Pasca-amandemen tidak ada lagi lembaga tertinggi negara; seluruh lembaga sejajar dan saling mengimbangi (**checks and balances**). Kedaulatan rakyat diwujudkan melalui Pemilu berkala 5 tahunan oleh **KPU** (Ps. 22E(5)), sedangkan bank sentral diatur pada **Bank Indonesia** (Ps. 23D).',
+            sourceFile: 'MAKALAH KONSTITUALISME DALAM BATANG TUBUH UUD TERAKHIR (1).pdf',
+          },
+          {
+            id: 'pan-b6-2',
+            title: 'Peta Kewenangan Lembaga Negara Utama',
+            formula: '`MPR` (732 = 580 DPR + 152 DPD) | `MK` (9 hakim: 3 MA, 3 DPR, 3 Presiden) | `KY` (7 anggota) | `BPK` (9 anggota)',
+            note: '**MPR** (Ps. 2-3): ubah UUD, lantik/berhentikan Presiden. **DPR** (Ps. 19-22B): legislasi, anggaran, pengawasan (hak interpelasi, angket, menyatakan pendapat). **DPD** (Ps. 22C-22D): 4 x 38 provinsi, RUU otonomi/SDA & pertimbangan APBN/pajak/pendidikan/agama. **Presiden** (Ps. 4-15): grasi/rehabilitasi (MA), amnesti/abolisi (DPR). **MA** (Ps. 24A): puncak 4 peradilan, kasasi & uji di bawah UU. **MK** (Ps. 24C): *judicial review* UU thd UUD, sengketa lembaga/pemilu, parpol, pemakzulan (final & mengikat).',
+            sourceFile: 'MAKALAH KONSTITUALISME DALAM BATANG TUBUH UUD TERAKHIR (1).pdf',
+          },
+          {
+            id: 'pan-b6-3',
+            title: 'Hak, Kewajiban & Bab XA HAM (Pasal 28A-28J)',
+            formula: '**Tonggak HAM:** `Komnas HAM 1993` -> `TAP MPR XVII/1998` -> `UU 39/1999` -> `Bab XA UUD 1945 (2000)`',
+            note: '**28A** hidup | **28B** keluarga & anak | **28C** pengembangan diri | **28D** kepastian hukum & persamaan | **28E** agama/pendapat/berserikat | **28F** komunikasi & informasi | **28G** perlindungan diri | **28H** kesejahteraan/kesehatan/lingkungan | **28I** *non-derogable rights* & anti-diskriminasi | **28J** kewajiban hormati HAM orang lain & pembatasan UU. Kewajiban lain: taat hukum (27(1)), bela negara (27(3)), pajak (23A), hankam (30(1)), pendidikan dasar (31(2)).',
+            sourceFile: 'MAKALAH KONSTITUALISME DALAM BATANG TUBUH UUD TERAKHIR (1).pdf',
+          },
+        ],
+      },
+      {
+        topic: 'Lambang Negara, Amandemen & Aturan Peralihan',
+        summary: 'Identitas nasional Bab XV & UU No. 24/2009, prosedur Pasal 37, 5 kesepakatan dasar MPR, kronologi 4 perubahan, dan fungsi aturan peralihan/tambahan.',
+        sourceFiles: ['Merah dan Putih Modern Pancasila Presentasi_20261202_070816_0000.pdf'],
+        entries: [
+          {
+            id: 'pan-b7-1',
+            title: 'Lambang Persatuan (Bab XV UUD 1945 & UU No. 24/2009)',
+            formula: '`Ps. 35` Merah Putih (rasio 2:3) | `Ps. 36` Bahasa Indonesia | `Ps. 36A` Garuda (17-8-19-45) | `Ps. 36B` Indonesia Raya',
+            note: 'Merah berarti berani/jasmani, putih suci/rohani. Garuda Pancasila memuat semboyan *Bhinneka Tunggal Ika* (kakawin Sutasoma). Pidana merusak/menghina bendera atau lambang maks 5 th / Rp500 jt (Ps. 66); iklan/coret bendera, logo rusak, atau ubah nada/komersial lagu kebangsaan maks 1 th / Rp100 jt (Ps. 67, 69, 70). Pasal 36C mengatur ketentuan lanjut lewat UU.',
+            sourceFile: 'Merah dan Putih Modern Pancasila Presentasi_20261202_070816_0000.pdf',
+          },
+          {
+            id: 'pan-b7-2',
+            title: 'Pasal 37, 4 Amandemen (1999-2002) & Aturan Peralihan/Tambahan',
+            formula: '**Pasal 37:** `Usul >= 1/3 MPR` -> `Tertulis + alasan` -> `Kuorum >= 2/3 MPR` -> `Setuju > 50% + 1 seluruh MPR` *(NKRI tidak dapat diubah)*',
+            note: '**5 Kesepakatan Dasar:** tidak ubah Pembukaan, pertahankan NKRI, pertegas presidensial, lebur Penjelasan normatif ke pasal, sistem adendum. **Kronologi:** I (Okt 1999: batasi Presiden, 2 periode), II (18 Agt 2000: Pemda, wilayah 25A, HAM 28A-J, lambang 36A-C), III (9 Nov 2001: negara hukum, Pemilu Presiden, DPD, KPU, BPK, MA/KY/MK), IV (10 Agt 2002: MPR=DPR+DPD, hapus DPA, BI, pendidikan 20%, Ps. 37 & tenggat MK 17 Agt 2003). **Aturan Peralihan** mencegah kekosongan hukum (*rechtsvacuum*); **Aturan Tambahan** menindaklanjuti perubahan & status naskah UUD 1945.',
+            sourceFile: 'Merah dan Putih Modern Pancasila Presentasi_20261202_070816_0000.pdf',
           },
         ],
       },
@@ -1099,4 +1197,11 @@ export const COURSE_FORMULAS: Record<CourseId, CourseFormulaSheet> = {
 
 export function getCourseFormulaSheet(courseId: CourseId): CourseFormulaSheet {
   return COURSE_FORMULAS[courseId];
+}
+
+export function getTotalFormulaCount(): number {
+  return Object.values(COURSE_FORMULAS).reduce(
+    (sum, sheet) => sum + sheet.groups.reduce((gs, group) => gs + group.entries.length, 0),
+    0,
+  );
 }

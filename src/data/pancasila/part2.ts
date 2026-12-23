@@ -2,915 +2,1197 @@ import type { Question } from '../../types/quiz';
 
 export const pancasilaQuestionsPart2: Question[] = [
   // =========================================================================
-  // BAB 2 (Part B): Pancasila sebagai Sistem Etika & Politik (pancasila-051 .. pancasila-067)
-  // In part2: 7 multi-select, 7 matching, 3 ordering
+  // TOPIK 1: Hukum Dasar & Kedudukan UUD 1945 (pancasila-044 .. pancasila-058)
+  // Distribusi: 4 mcq, 3 true-false, 3 multi-select, 3 matching, 2 ordering
   // =========================================================================
 
-  // --- MULTI-SELECT (pancasila-051 .. pancasila-057) ---
+  // --- MCQ (pancasila-044 .. pancasila-047) ---
+  {
+    id: 'pancasila-044',
+    courseId: 'pancasila',
+    topic: 'Hukum Dasar & Kedudukan UUD 1945',
+    type: 'mcq',
+    difficulty: 'sedang',
+    instruction: 'Pilih satu jawaban yang paling tepat berdasarkan analisis konvensi ketatanegaraan berikut.',
+    prompt:
+      'Setiap tanggal 16 Agustus, Presiden secara rutin menyampaikan Pidato Kenegaraan di hadapan sidang bersama DPR dan DPD serta menyampaikan keterangan pemerintah mengenai RAPBN. Praktik ini tetap dijalankan secara konsisten meskipun tidak diatur secara rinci dalam pasal UUD NRI 1945. Secara ketatanegaraan, praktik tersebut tergolong sah sebagai hukum dasar tidak tertulis (*konvensi ketatanegaraan*) apabila memenuhi syarat...',
+    options: [
+      'Ditetapkan melalui referendum nasional dan menggantikan ketentuan pasal-pasal UUD NRI 1945',
+      'Dilakukan berulang kali dalam praktik penyelenggaraan negara, diterima luas, serta tidak bertentangan dengan UUD NRI 1945',
+      'Dituangkan terlebih dahulu dalam Peraturan Daerah agar memperoleh kekuatan memaksa secara pidana',
+      'Disahkan secara sepihak oleh lembaga eksekutif meskipun menggeser batas masa jabatan Presiden',
+    ],
+    correctIndex: 1,
+    explanation:
+      'Konvensi ketatanegaraan merupakan hukum dasar tidak tertulis yang tumbuh dari kebiasaan berulang, diterima oleh penyelenggara negara, dan wajib selaras (tidak bertentangan) dengan aturan pokok dalam UUD NRI 1945.',
+  },
+  {
+    id: 'pancasila-045',
+    courseId: 'pancasila',
+    topic: 'Hukum Dasar & Kedudukan UUD 1945',
+    type: 'mcq',
+    difficulty: 'sulit',
+    instruction: 'Pilih satu jawaban yang paling tepat mengenai sifat UUD NRI 1945.',
+    prompt:
+      'Pemerintah bersama DPR tidak dapat mengubah ketentuan masa jabatan Presiden melalui pembentukan Undang-Undang (UU) biasa maupun Peraturan Pemerintah Pengganti Undang-Undang (Perppu), melainkan wajib menempuh mekanisme khusus menurut Pasal 37 oleh MPR. Fakta ini membuktikan bahwa UUD NRI 1945 memiliki sifat...',
+    options: [
+      'Singkat (*concise*), karena hanya memuat pasal-pasal pokok tanpa rincian teknis',
+      'Supel (*elastic*), karena mengikuti dinamika sosial melalui penafsiran pengadilan',
+      'Kaku (*rigid*), karena perubahannya mensyaratkan prosedur khusus yang lebih ketat dibanding undang-undang biasa',
+      'Tidak tertulis, karena bersumber dari kebiasaan yang terus berulang dalam sidang parlemen',
+    ],
+    correctIndex: 2,
+    explanation:
+      'Sifat kaku (*rigid*) menunjukkan bahwa UUD NRI 1945 tidak bisa diubah lewat mekanisme legislasi biasa seperti UU atau Perppu, tetapi memerlukan prosedur konstitusional khusus sebagaimana diatur dalam Pasal 37.',
+  },
+  {
+    id: 'pancasila-046',
+    courseId: 'pancasila',
+    topic: 'Hukum Dasar & Kedudukan UUD 1945',
+    type: 'mcq',
+    difficulty: 'sedang',
+    instruction: 'Pilih satu jawaban yang paling tepat mengenai hierarki peraturan perundang-undangan.',
+    prompt:
+      'Sebuah Peraturan Daerah (Perda) Kabupaten mengatur pungutan yang membatasi hak warga memperoleh pendidikan dasar, padahal UU Pendidikan dan Pasal 31 ayat (1) UUD NRI 1945 menjamin hak tersebut. Berdasarkan Pasal 7 UU No. 12 Tahun 2011 dan asas *lex superior derogat legi inferiori*, bagaimana kedudukan hukum Perda tersebut?',
+    options: [
+      'Tetap berlaku mengikat di wilayah kabupaten karena diterbitkan lebih baru daripada UUD NRI 1945',
+      'Dapat mengesampingkan Undang-Undang sepanjang disetujui oleh kepala daerah setempat',
+      'Memiliki kedudukan setara dengan Peraturan Presiden sehingga hanya dapat dibatalkan melalui sidang MPR',
+      'Tidak boleh bertentangan dan dapat dikesampingkan atau dibatalkan karena peraturan yang lebih tinggi mengalahkan peraturan yang lebih rendah',
+    ],
+    correctIndex: 3,
+    explanation:
+      'Asas *lex superior derogat legi inferiori* menegaskan bahwa aturan yang berada di tingkat lebih tinggi (seperti UUD NRI 1945 dan UU) mengesampingkan aturan di bawahnya (seperti Perda) apabila terjadi pertentangan norma.',
+  },
+  {
+    id: 'pancasila-047',
+    courseId: 'pancasila',
+    topic: 'Hukum Dasar & Kedudukan UUD 1945',
+    type: 'mcq',
+    difficulty: 'sedang',
+    instruction: 'Pilih satu jawaban yang paling tepat terkait fungsi dan tujuan UUD NRI 1945.',
+    prompt:
+      'Ketika Mahkamah Konstitusi (MK) memeriksa suatu pasal dalam Undang-Undang yang dianggap merampas kebebasan warga negara dan kemudian menyatakannya bertentangan dengan UUD NRI 1945, fungsi UUD NRI 1945 yang sedang bekerja adalah sebagai...',
+    options: [
+      'Alat kontrol atau batu uji apakah norma hukum di bawahnya telah selaras dengan konstitusi',
+      'Kontrak sosial informal yang tidak memiliki akibat hukum mengikat bagi pembentuk undang-undang',
+      'Instrumen politik luar negeri bebas-aktif untuk mengirim pasukan perdamaian internasional',
+      'Pedoman protokoler untuk mengatur tata urutan upacara kenegaraan tahunan',
+    ],
+    correctIndex: 0,
+    explanation:
+      'Sebagai alat kontrol (batu uji), UUD NRI 1945 menjadi tolok ukur konstitusionalitas bagi seluruh peraturan perundang-undangan di bawahnya, khususnya dalam pengujian undang-undang di Mahkamah Konstitusi.',
+  },
+
+  // --- TRUE/FALSE (pancasila-048 .. pancasila-050) ---
+  {
+    id: 'pancasila-048',
+    courseId: 'pancasila',
+    topic: 'Hukum Dasar & Kedudukan UUD 1945',
+    type: 'true-false',
+    difficulty: 'sedang',
+    instruction: 'Tentukan apakah pernyataan berikut Benar atau Salah.',
+    prompt: 'Evaluasi pernyataan mengenai sifat supel dan sifat kaku pada UUD NRI 1945.',
+    statement:
+      'UUD NRI 1945 bersifat supel (*elastic* atau *living constitution*) sehingga dapat mengikuti perkembangan zaman melalui aturan turunan dan penafsiran konstitusional, meskipun secara prosedur perubahan naskahnya tetap bersifat kaku (*rigid*).',
+    correctAnswer: true,
+    explanation:
+      'Benar. Karena hanya memuat aturan pokok (singkat), UUD NRI 1945 mampu menyesuaikan diri dengan perubahan masyarakat melalui undang-undang pelaksana dan tafsir konstitusi (supel), sementara perubahan teks pasalnya tetap terikat prosedur ketat Pasal 37 (kaku).',
+  },
+  {
+    id: 'pancasila-049',
+    courseId: 'pancasila',
+    topic: 'Hukum Dasar & Kedudukan UUD 1945',
+    type: 'true-false',
+    difficulty: 'mudah',
+    instruction: 'Tentukan apakah pernyataan berikut Benar atau Salah.',
+    prompt: 'Evaluasi pernyataan mengenai posisi konvensi ketatanegaraan terhadap konstitusi tertulis.',
+    statement:
+      'Apabila sebuah kebiasaan ketatanegaraan sudah berjalan selama sepuluh tahun berturut-turut, kebiasaan tersebut otomatis membolehkan penyelenggara negara mengesampingkan ketentuan tertulis dalam UUD NRI 1945.',
+    correctAnswer: false,
+    explanation:
+      'Salah. Konvensi ketatanegaraan berfungsi melengkapi dan menghidupkan praktik penyelenggaraan negara, tetapi tidak pernah boleh bertentangan dengan atau membatalkan ketentuan tertulis UUD NRI 1945.',
+  },
+  {
+    id: 'pancasila-050',
+    courseId: 'pancasila',
+    topic: 'Hukum Dasar & Kedudukan UUD 1945',
+    type: 'true-false',
+    difficulty: 'sedang',
+    instruction: 'Tentukan apakah pernyataan berikut Benar atau Salah.',
+    prompt: 'Evaluasi pernyataan mengenai kedudukan UUD NRI 1945 sebagai pembatas kekuasaan.',
+    statement:
+      'Pembatasan masa jabatan Presiden dan Wakil Presiden maksimal dua periode masing-masing lima tahun mencerminkan fungsi UUD NRI 1945 sebagai pengatur dan pembatas kekuasaan negara.',
+    correctAnswer: true,
+    explanation:
+      'Benar. Salah satu fungsi inti konstitusi adalah mengatur sekaligus membatasi kekuasaan penyelenggara negara guna mencegah penyalahgunaan wewenang dan pemusatan kekuasaan secara permanen.',
+  },
+
+  // --- MULTI-SELECT (pancasila-051 .. pancasila-053) ---
   {
     id: 'pancasila-051',
     courseId: 'pancasila',
-    topic: 'Pancasila sebagai Sistem Etika & Politik',
+    topic: 'Hukum Dasar & Kedudukan UUD 1945',
     type: 'multi-select',
-    difficulty: 'mudah',
-    instruction: 'Pilih SEMUA nilai yang termasuk dalam enam nilai pokok etika berbangsa (substansi TAP MPR No. VI/MPR/2001).',
+    difficulty: 'sedang',
+    instruction: 'Pilih SEMUA unsur pokok yang umumnya diatur oleh suatu hukum dasar (konstitusi).',
     prompt:
-      'Manakah di antara nilai-nilai berikut yang menjadi nilai pokok etika kehidupan berbangsa di Indonesia?',
+      'Berdasarkan maknanya sebagai aturan pokok penyelenggaraan negara, substansi apa saja yang diatur dalam hukum dasar suatu negara?',
     options: [
-      'Jujur dan amanah dalam mengemban kepercayaan',
-      'Keteladanan dan toleransi terhadap sesama',
-      'Rasa malu untuk berbuat tercela',
-      'Tanggung jawab dalam menjaga kehormatan bangsa',
-      'Mengutamakan kepentingan kelompok pribadi di atas keadilan umum',
+      'Bentuk negara dan bentuk pemerintahan',
+      'Jadwal harian rapat internal setiap kantor kementerian',
+      'Sistem pembagian dan pembatasan kekuasaan antarlembaga negara',
+      'Hak asasi serta kewajiban pokok warga negara',
+      'Besaran tarif parkir di fasilitas umum tingkat kelurahan',
     ],
-    correctIndices: [0, 1, 2, 3],
+    correctIndices: [0, 2, 3],
     explanation:
-      'Enam nilai pokok etika berbangsa meliputi: jujur, amanah, keteladanan, toleransi, rasa malu, dan tanggung jawab menjaga kehormatan bangsa. Sikap mementingkan kelompok pribadi bertentangan dengan nilai etika publik.',
+      'Hukum dasar hanya memuat ketentuan fundamental penyelenggaraan negara, meliputi bentuk negara, sistem pemerintahan, pembagian kekuasaan, serta hak dan kewajiban warga negara. Hal teknis harian diatur oleh peraturan pelaksana.',
   },
   {
     id: 'pancasila-052',
     courseId: 'pancasila',
-    topic: 'Pancasila sebagai Sistem Etika & Politik',
+    topic: 'Hukum Dasar & Kedudukan UUD 1945',
     type: 'multi-select',
     difficulty: 'sedang',
-    instruction: 'Pilih SEMUA pernyataan yang merupakan ciri pemerintahan yang bersih dan demokratis.',
+    instruction: 'Pilih SEMUA pernyataan yang tepat mengenai lima sifat UUD NRI 1945.',
     prompt:
-      'Pemerintahan yang bersih dan demokratis dalam bingkai etika politik Pancasila ditandai oleh...',
+      'Manakah di antara karakteristik berikut yang benar-benar melekat pada UUD NRI 1945 sebagai konstitusi Indonesia?',
     options: [
-      'Transparansi dalam pengelolaan anggaran dan pengambilan keputusan publik',
-      'Akuntabilitas serta kepatuhan penuh terhadap supremasi hukum',
-      'Pelayanan publik yang adil dan bebas dari praktik korupsi, kolusi, serta nepotisme',
-      'Penghormatan terhadap partisipasi warga negara dan hak asasi manusia',
-      'Pembatasan seluruh kritik rakyat agar kebijakan pemerintah tidak pernah dipertanyakan',
+      'Tertulis (*written constitution*) dalam satu naskah resmi yang dapat dibaca dan diuji bersama',
+      'Singkat (*concise*) karena hanya memuat kaidah pokok tanpa mengurai hal teknis secara berlebihan',
+      'Fleksibel penuh sehingga setiap pasal dapat direvisi cukup melalui Peraturan Pemerintah',
+      'Suprematif (*supreme law of the land*) sehingga seluruh aturan di bawahnya wajib tunduk padanya',
     ],
-    correctIndices: [0, 1, 2, 3],
+    correctIndices: [0, 1, 3],
     explanation:
-      'Pemerintahan bersih dan demokratis menjamin keterbukaan, akuntabilitas, supremasi hukum, layanan publik bebas KKN, serta menghormati kritik dan partisipasi masyarakat.',
+      'Lima sifat UUD NRI 1945 adalah tertulis, singkat, supel/fleksibel (dalam penerapannya melalui aturan turunan), kaku (dalam prosedur perubahannya), dan suprematif. Mengubah pasal melalui Peraturan Pemerintah jelas bertentangan dengan sifat kaku dan suprematifnya.',
   },
   {
     id: 'pancasila-053',
     courseId: 'pancasila',
-    topic: 'Pancasila sebagai Sistem Etika & Politik',
+    topic: 'Hukum Dasar & Kedudukan UUD 1945',
     type: 'multi-select',
-    difficulty: 'sedang',
-    instruction: 'Pilih SEMUA target utama dari penerapan etika politik dan pemerintahan.',
+    difficulty: 'sulit',
+    instruction: 'Pilih SEMUA kebijakan nyata yang sejalan dengan empat tujuan negara dalam UUD NRI 1945.',
     prompt:
-      'Manakah di antara pernyataan berikut yang merupakan tiga target pokok etika politik dan pemerintahan?',
+      'Di antara kebijakan pemerintah berikut, manakah yang secara langsung mencerminkan perwujudan tujuan mencerdaskan kehidupan bangsa dan ikut melaksanakan ketertiban dunia?',
     options: [
-      'Mewujudkan pemerintahan yang bersih, efisien, dan efektif',
-      'Menumbuhkan suasana politik yang demokratis, terbuka, dan menghargai perbedaan',
-      'Menjunjung tinggi hak asasi manusia serta kehidupan politik yang bermartabat dan taat hukum',
-      'Menjamin satu partai politik memegang kekuasaan permanen tanpa evaluasi publik',
+      'Penyelenggaraan program wajib belajar 12 tahun secara merata di berbagai daerah',
+      'Pemberian bantuan pendidikan tinggi melalui KIP Kuliah dan beasiswa LPDP',
+      'Pengiriman Kontingen Garuda dalam misi pemeliharaan perdamaian PBB',
+      'Penutupan total seluruh hubungan diplomatik dengan negara anggota PBB',
+      'Pengalihan seluruh anggaran pendidikan nasional untuk pembangunan gedung mewah pejabat',
     ],
     correctIndices: [0, 1, 2],
     explanation:
-      'Tiga target etika politik dan pemerintahan berpusat pada pemerintahan yang bersih-efisien-efektif, iklim politik yang demokratis, serta penghormatan terhadap martabat kemanusiaan, HAM, dan kepastian hukum.',
+      'Wajib belajar 12 tahun, KIP Kuliah, dan LPDP merealisasikan tujuan mencerdaskan kehidupan bangsa, sedangkan pengiriman Kontingen Garuda PBB merupakan implementasi politik luar negeri bebas-aktif demi ketertiban dunia.',
   },
+
+  // --- MATCHING (pancasila-054 .. pancasila-056) ---
   {
     id: 'pancasila-054',
     courseId: 'pancasila',
-    topic: 'Pancasila sebagai Sistem Etika & Politik',
-    type: 'multi-select',
-    difficulty: 'sedang',
-    instruction: 'Pilih SEMUA sikap yang dituntut dari pejabat atau elit politik dalam etika pemerintahan.',
-    prompt:
-      'Dalam mengemban jabatan publik, sikap-sikap etis manakah yang wajib dimiliki seorang pejabat atau elit politik?',
-    options: [
-      'Jujur, amanah, dan siap melayani kepentingan masyarakat luas',
-      'Berjiwa besar, rendah hati, serta memiliki keteladanan dalam perkataan dan tindakan',
-      'Sportif dalam kompetisi dan bertanggung jawab penuh atas kebijakan yang diambil',
-      'Siap mengundurkan diri apabila terbukti melanggar etika atau gagal mengemban amanat rakyat',
-      'Menghindari transparansi harta kekayaan demi menjaga privasi jabatan',
+    topic: 'Hukum Dasar & Kedudukan UUD 1945',
+    type: 'matching',
+    difficulty: 'mudah',
+    instruction: 'Pasangkan setiap kedudukan UUD NRI 1945 di kolom kiri dengan penjelasan yang paling tepat di kolom kanan.',
+    prompt: 'Hubungkan empat kedudukan utama UUD NRI 1945 dengan makna konstitusionalnya.',
+    pairs: [
+      {
+        left: 'Hukum dasar tertulis',
+        right: 'Mengatur bentuk negara, lembaga negara, dan pembagian kekuasaan eksekutif-legislatif-yudikatif',
+      },
+      {
+        left: 'Puncak hierarki peraturan',
+        right: 'Menjadi sumber hukum tertinggi yang membawahi TAP MPR, UU/Perppu, PP, Perpres, hingga Perda',
+      },
+      {
+        left: 'Kontrak sosial bangsa',
+        right: 'Kesepakatan luhur seluruh rakyat Indonesia mengenai aturan main hidup bernegara',
+      },
+      {
+        left: 'Identitas dan jati diri bangsa',
+        right: 'Mencerminkan nilai Pancasila, persatuan, dan karakter khas kebangsaan Indonesia',
+      },
     ],
-    correctIndices: [0, 1, 2, 3],
     explanation:
-      'Delapan sikap pejabat/elit mencakup jujur, amanah, siap melayani, berjiwa besar, memiliki keteladanan, rendah hati, sportif/legowo, dan bertanggung jawab termasuk siap mundur dari jabatan apabila bersalah.',
+      'Keempat kedudukan UUD NRI 1945 saling melengkapi: sebagai landasan tertulis struktur kekuasaan, puncak tata urutan hukum, kesepakatan kolektif bangsa (kontrak sosial), serta cerminan jati diri Indonesia.',
   },
   {
     id: 'pancasila-055',
     courseId: 'pancasila',
-    topic: 'Pancasila sebagai Sistem Etika & Politik',
-    type: 'multi-select',
-    difficulty: 'sulit',
-    instruction: 'Pilih SEMUA contoh wujud konkret perilaku etika politik dalam kehidupan bernegara.',
-    prompt:
-      'Tindakan manakah yang termasuk wujud konkret penerapan etika politik Pancasila?',
-    options: [
-      'Menolak politik uang, suap, dan nepotisme dalam proses pemilu maupun pengangkatan pejabat',
-      'Membuka akses informasi penggunaan anggaran publik agar dapat diawasi warga',
-      'Menghormati pendapat berbeda dari kelompok oposisi secara santun dalam forum resmi',
-      'Menggunakan fasilitas negara untuk mendukung kampanye pribadi kerabat pejabat',
-      'Mematuhi putusan hukum dan bersedia menanggung sanksi bila terjadi pelanggaran',
+    topic: 'Hukum Dasar & Kedudukan UUD 1945',
+    type: 'matching',
+    difficulty: 'sedang',
+    instruction: 'Pasangkan setiap sifat UUD NRI 1945 di kolom kiri dengan implikasi praktisnya di kolom kanan.',
+    prompt: 'Cocokkan sifat konstitusi dengan bukti penerapannya dalam sistem hukum Indonesia.',
+    pairs: [
+      {
+        left: 'Singkat (*concise*)',
+        right: 'Rincian teknis penyelenggaraan pemilu dan pajak didelegasikan ke undang-undang pelaksana',
+      },
+      {
+        left: 'Supel (*living constitution*)',
+        right: 'Nilai pokok konstitusi tetap relevan menghadapi tantangan digitalisasi dan perubahan zaman',
+      },
+      {
+        left: 'Kaku (*rigid*)',
+        right: 'Amandemen pasal wajib melewati kuorum dan mekanisme persetujuan khusus Pasal 37',
+      },
+      {
+        left: 'Suprematif (*supreme law of the land*)',
+        right: 'Peraturan apa pun yang bertentangan dengan UUD NRI 1945 batal atau tidak memiliki kekuatan mengikat',
+      },
     ],
-    correctIndices: [0, 1, 2, 4],
     explanation:
-      'Wujud konkret etika politik meliputi menolak KKN/politik uang, transparansi anggaran, menghormati perbedaan/oposisi, mengutamakan kepentingan publik, tidak menyalahgunakan wewenang, dan patuh pada hukum.',
+      'Membedakan sifat singkat, supel, kaku, dan suprematif membantu memahami mengapa UUD NRI 1945 stabil secara naskah namun tetap adaptif secara penerapan hukum.',
   },
   {
     id: 'pancasila-056',
     courseId: 'pancasila',
-    topic: 'Pancasila sebagai Sistem Etika & Politik',
-    type: 'multi-select',
+    topic: 'Hukum Dasar & Kedudukan UUD 1945',
+    type: 'matching',
     difficulty: 'sedang',
-    instruction: 'Pilih SEMUA faktor domestik yang memicu kemunduran etika berbangsa.',
-    prompt:
-      'Manakah di antara hal-hal berikut yang tergolong faktor domestik penyebab menurunnya etika berbangsa?',
-    options: [
-      'Pemahaman ajaran agama yang sempit dan eksklusif',
-      'Sentralisasi kekuasaan yang memicu fanatisme daerah berlebihan',
-      'Lemahnya pemahaman terhadap kebhinekaan bangsa',
-      'Ketidakadilan ekonomi dan kurangnya keteladanan para pemimpin',
-      'Tingginya partisipasi masyarakat dalam mengawasi anggaran publik secara transparan',
+    instruction: 'Pasangkan setiap contoh norma atau praktik berikut dengan pasal rujukan yang sesuai.',
+    prompt: 'Hubungkan substansi dasar penyelenggaraan negara dengan pasal dalam UUD NRI 1945.',
+    pairs: [
+      {
+        left: 'Bentuk negara kesatuan yang berbentuk republik',
+        right: 'Pasal 1 ayat (1) UUD NRI 1945',
+      },
+      {
+        left: 'Keanggotaan MPR terdiri dari anggota DPR dan DPD',
+        right: 'Pasal 2 ayat (1) UUD NRI 1945',
+      },
+      {
+        left: 'Presiden memegang kekuasaan pemerintahan menurut UUD',
+        right: 'Pasal 4 ayat (1) UUD NRI 1945',
+      },
+      {
+        left: 'Setiap warga negara berhak mendapat pendidikan',
+        right: 'Pasal 31 ayat (1) UUD NRI 1945',
+      },
     ],
-    correctIndices: [0, 1, 2, 3],
     explanation:
-      'Lima faktor domestik kemunduran etika berbangsa adalah pemahaman agama sempit, sentralisasi yang memicu fanatisme daerah, lemahnya pemahaman kebhinekaan, ketidakadilan ekonomi, dan kurangnya keteladanan pemimpin.',
+      'Pasal 1 ayat (1), Pasal 2 ayat (1), Pasal 4 ayat (1), dan Pasal 31 ayat (1) menegaskan kedudukan UUD NRI 1945 sebagai hukum dasar tertulis yang menata bentuk negara, legislatif, eksekutif, serta hak warga.',
   },
+
+  // --- ORDERING (pancasila-057 .. pancasila-058) ---
   {
     id: 'pancasila-057',
     courseId: 'pancasila',
-    topic: 'Pancasila sebagai Sistem Etika & Politik',
-    type: 'multi-select',
-    difficulty: 'sulit',
-    instruction: 'Pilih SEMUA contoh penerapan yang tepat terkait empat macam norma dalam masyarakat.',
-    prompt:
-      'Manakah pernyataan yang benar mengenai karakteristik dan sanksi keempat macam norma?',
-    options: [
-      'Norma agama bersumber dari wahyu Tuhan dengan sanksi spiritual seperti dosa',
-      'Norma kesusilaan bersumber dari hati nurani manusia dengan sanksi penyesalan batin',
-      'Norma kemasyarakatan bersumber dari kebiasaan sosial dengan sanksi celaan atau pengucilan',
-      'Norma hukum bersumber dari lembaga negara berwenang dengan sanksi tegas yang memaksa',
-      'Norma kemasyarakatan menjatuhkan hukuman penjara apabila seseorang lupa mengucapkan salam',
+    topic: 'Hukum Dasar & Kedudukan UUD 1945',
+    type: 'ordering',
+    difficulty: 'mudah',
+    instruction: 'Urutkan lima tingkat teratas hierarki peraturan perundang-undangan menurut Pasal 7 UU No. 12 Tahun 2011 dari yang tertinggi (#1) ke yang lebih rendah (#5).',
+    prompt: 'Susun urutan tata urutan peraturan berikut sesuai asas *lex superior derogat legi inferiori*.',
+    items: [
+      'Undang-Undang Dasar Negara Republik Indonesia Tahun 1945',
+      'Ketetapan Majelis Permusyawaratan Rakyat (TAP MPR)',
+      'Undang-Undang (UU) / Peraturan Pemerintah Pengganti Undang-Undang (Perppu)',
+      'Peraturan Pemerintah (PP)',
+      'Peraturan Presiden (Perpres)',
     ],
-    correctIndices: [0, 1, 2, 3],
     explanation:
-      'Keempat norma memiliki sumber dan sanksi berbeda: agama (wahyu/dosa), kesusilaan (hati nurani/penyesalan), kemasyarakatan (kebiasaan sosial/celaan), dan hukum (negara/sanksi tegas memaksa).',
+      'Pasal 7 UU No. 12 Tahun 2011 menempatkan urutan dari puncak: UUD NRI 1945, TAP MPR, UU/Perppu, PP, Perpres, kemudian dilanjutkan Perda Provinsi dan Perda Kabupaten/Kota.',
   },
-
-  // --- MATCHING (pancasila-058 .. pancasila-064) ---
   {
     id: 'pancasila-058',
     courseId: 'pancasila',
-    topic: 'Pancasila sebagai Sistem Etika & Politik',
-    type: 'matching',
-    difficulty: 'mudah',
-    instruction: 'Pasangkan setiap istilah dasar etika di kolom kiri dengan asal kata atau definisi intinya di kolom kanan.',
-    prompt: 'Hubungkan empat istilah kunci dalam kajian sistem etika berikut secara tepat.',
-    pairs: [
-      { left: 'Etika (*ethos*)', right: 'Refleksi kritis dan perilaku baik-buruk manusia dalam interaksi dengan lingkungan' },
-      { left: 'Etiket (*etiquette*)', right: 'Tata krama dan sopan santun lahiriah yang berlaku dalam pergaulan sosial' },
-      { left: 'Moral (*mos* / *morale*)', right: 'Keyakinan batin internal seseorang mengenai ajaran baik dan buruk' },
-      { left: 'Nilai (*value* / *valere*)', right: 'Kualitas berguna dan berharga yang mendasari penentuan sikap dan norma' },
+    topic: 'Hukum Dasar & Kedudukan UUD 1945',
+    type: 'ordering',
+    difficulty: 'sedang',
+    instruction: 'Urutkan lima jenjang akhir hierarki peraturan perundang-undangan dari tingkat lebih tinggi (#1) hingga terendah (#5).',
+    prompt: 'Susun jenjang aturan pelaksana nasional hingga daerah berdasarkan Pasal 7 UU No. 12 Tahun 2011.',
+    items: [
+      'Undang-Undang (UU) / Perppu',
+      'Peraturan Pemerintah (PP)',
+      'Peraturan Presiden (Perpres)',
+      'Peraturan Daerah (Perda) Provinsi',
+      'Peraturan Daerah (Perda) Kabupaten/Kota',
     ],
     explanation:
-      'Etika (*ethos*) fokus pada perilaku interaktif dan refleksi kritis, etiket (*etiquette*) pada kesopanan lahiriah, moral (*mos*) pada kesadaran batin internal, dan nilai (*valere*) pada kualitas berharga penentu arah sikap.',
+      'Setiap norma di tingkat bawah (hingga Perda Kabupaten/Kota) hanya sah apabila dibentuk untuk melaksanakan atau selaras dengan peraturan yang berada di atasnya.',
   },
+
+  // =========================================================================
+  // TOPIK 2: Pembukaan UUD 1945 & Pokok Pikiran (pancasila-059 .. pancasila-072)
+  // Distribusi: 4 mcq, 3 true-false, 2 multi-select, 3 matching, 2 ordering
+  // =========================================================================
+
+  // --- MCQ (pancasila-059 .. pancasila-062) ---
   {
     id: 'pancasila-059',
     courseId: 'pancasila',
-    topic: 'Pancasila sebagai Sistem Etika & Politik',
-    type: 'matching',
-    difficulty: 'mudah',
-    instruction: 'Pasangkan setiap jenis norma di kolom kiri dengan contoh bentuk sanksinya di kolom kanan.',
-    prompt: 'Cocokkan empat macam norma dengan karakteristik sanksi utamanya.',
-    pairs: [
-      { left: 'Norma Agama', right: 'Rasa berdosa dan pertanggungjawaban di hadapan Tuhan YME' },
-      { left: 'Norma Kesusilaan', right: 'Rasa bersalah, menyesal, dan malu dalam hati nurani sendiri' },
-      { left: 'Norma Kemasyarakatan', right: 'Teguran, cibiran, atau pengucilan dari lingkungan pergaulan' },
-      { left: 'Norma Hukum', right: 'Denda, pencabutan hak, atau hukuman penjara oleh aparat negara' },
+    topic: 'Pembukaan UUD 1945 & Pokok Pikiran',
+    type: 'mcq',
+    difficulty: 'sedang',
+    instruction: 'Pilih satu jawaban yang paling tepat berdasarkan analisis isi alinea Pembukaan UUD 1945.',
+    prompt:
+      'Alinea pertama Pembukaan UUD 1945 menegaskan bahwa penjajahan di atas dunia harus dihapuskan karena tidak sesuai dengan perikemanusiaan dan perikeadilan. Implikasi konstitusional dari pernyataan ini dalam hubungan antarbangsa adalah...',
+    options: [
+      'Indonesia mengakui kemerdekaan hanya bagi negara-negara yang serumpun secara geografis',
+      'Indonesia mewajibkan diri melakukan intervensi militer ke setiap negara yang sedang berkonflik',
+      'Indonesia menunda pengakuan kedaulatan hingga seluruh bangsa lain memiliki sistem ekonomi serupa',
+      'Indonesia menempatkan kemerdekaan sebagai hak asasi universal segala bangsa sekaligus dasar moral menolak segala bentuk penindasan kolonial',
     ],
+    correctIndex: 3,
     explanation:
-      'Masing-masing norma ditegakkan dengan jenis sanksi berbeda: spiritual (agama), internal batin (kesusilaan), tekanan sosial (kemasyarakatan), dan paksaan negara yang tegas (hukum).',
+      'Alinea I mengandung nilai kemanusiaan universal: kemerdekaan adalah hak kodrati segala bangsa sehingga penjajahan dalam bentuk apa pun bertentangan dengan martabat manusia dan rasa keadilan.',
   },
   {
     id: 'pancasila-060',
     courseId: 'pancasila',
-    topic: 'Pancasila sebagai Sistem Etika & Politik',
-    type: 'matching',
+    topic: 'Pembukaan UUD 1945 & Pokok Pikiran',
+    type: 'mcq',
     difficulty: 'sedang',
-    instruction: 'Pasangkan setiap cabang klasifikasi etika di kolom kiri dengan fokus kajian atau contohnya di kolom kanan.',
-    prompt: 'Hubungkan pembagian etika berikut dengan ruang lingkup penerapannya.',
-    pairs: [
-      { left: 'Etika Umum', right: 'Prinsip dasar dan syarat umum manusia bertindak secara etis' },
-      { left: 'Etika Khusus', right: 'Penerapan prinsip etis pada bidang atau peran kehidupan tertentu' },
-      { left: 'Etika Individual', right: 'Kewajiban moral manusia terhadap dirinya sendiri, seperti disiplin dan menjaga kesehatan' },
-      { left: 'Etika Sosial', right: 'Kewajiban manusia sebagai anggota masyarakat, termasuk etika profesi dan politik' },
+    instruction: 'Pilih satu jawaban yang paling tepat mengenai perbedaan makna antaralinea Pembukaan.',
+    prompt:
+      'Rumusan kemerdekaan Indonesia dalam Pembukaan UUD 1945 secara tegas menolak anggapan bahwa kemerdekaan diperoleh sebagai hadiah bangsa lain. Selain itu, diakui pula adanya dorongan spiritual dalam tercapainya kemerdekaan tersebut. Penegasan keduanya secara berurutan terkandung pada...',
+    options: [
+      'Alinea I (hasil perjuangan) dan Alinea II (berkat rahmat Tuhan)',
+      'Alinea III (hasil perjuangan) dan Alinea IV (berkat rahmat Tuhan)',
+      'Alinea II (hasil perjuangan menuju pintu gerbang merdeka) dan Alinea III (atas berkat rahmat Allah YMK)',
+      'Alinea I (cita-cita keadilan sosial) dan Alinea IV (penghapusan penjajahan)',
     ],
+    correctIndex: 2,
     explanation:
-      'Etika terbagi atas Etika Umum (prinsip dasar) dan Etika Khusus (penerapan spesifik). Etika Khusus kemudian terbagi menjadi Etika Individual dan Etika Sosial.',
+      'Alinea II menekankan perjuangan bersama bangsa yang mengantarkan Indonesia ke pintu gerbang negara merdeka, bersatu, berdaulat, adil, dan makmur (nilai persatuan), sedangkan Alinea III menyatakan pengakuan spiritual atas berkat rahmat Allah YMK (nilai ketuhanan).',
   },
   {
     id: 'pancasila-061',
     courseId: 'pancasila',
-    topic: 'Pancasila sebagai Sistem Etika & Politik',
-    type: 'matching',
-    difficulty: 'sedang',
-    instruction: 'Pasangkan setiap situasi publik di kolom kiri dengan nilai pokok etika berbangsa yang paling sesuai di kolom kanan.',
-    prompt: 'Hubungkan contoh perilaku berikut dengan nilai pokok etika berbangsa (TAP MPR No. VI/MPR/2001).',
-    pairs: [
-      { left: 'Menyampaikan laporan keuangan proyek sesuai fakta tanpa manipulasi', right: 'Jujur' },
-      { left: 'Menjalankan wewenang jabatan publik semata demi kepentingan rakyat', right: 'Amanah' },
-      { left: 'Menghormati umat agama lain yang sedang merayakan hari besar', right: 'Toleransi' },
-      { left: 'Menghindari perilaku korupsi karena merendahkan martabat diri dan negara', right: 'Rasa malu dan tanggung jawab kehormatan bangsa' },
+    topic: 'Pembukaan UUD 1945 & Pokok Pikiran',
+    type: 'mcq',
+    difficulty: 'sulit',
+    instruction: 'Pilih satu jawaban yang paling tepat mengenai hubungan Pokok Pikiran dengan Batang Tubuh.',
+    prompt:
+      'Pemerintah memperluas jaminan kesehatan bagi keluarga prasejahtera, mengelola cabang produksi penting bagi hajat hidup orang banyak, serta memperluas akses lapangan kerja layak. Rangkaian kebijakan tersebut merupakan penjabaran operasional dari Pokok Pikiran Keadilan Sosial yang terhubung langsung dengan pasal-pasal...',
+    options: [
+      'Pasal 27 ayat (2), Pasal 31, Pasal 33, dan Pasal 34 UUD NRI 1945',
+      'Pasal 1 ayat (1) dan Pasal 25A tentang bentuk negara dan wilayah kepulauan',
+      'Pasal 2 ayat (1) dan Pasal 22E tentang susunan MPR dan penyelenggaraan pemilu',
+      'Pasal 35 dan Pasal 36B tentang bendera negara dan lagu kebangsaan',
     ],
+    correctIndex: 0,
     explanation:
-      'Nilai pokok etika berbangsa tercermin nyata saat pejabat jujur pada fakta, amanah memegang kepercayaan, toleran terhadap keragaman, serta memiliki rasa malu untuk merusak kehormatan bangsa.',
+      'Pokok Pikiran Keadilan Sosial dijabarkan dalam Batang Tubuh antara lain pada Pasal 27 ayat (2) (pekerjaan dan penghidupan layak), Pasal 31 (pendidikan), Pasal 33 (perekonomian untuk kemakmuran rakyat), dan Pasal 34 (fakir miskin serta jaminan sosial).',
   },
   {
     id: 'pancasila-062',
     courseId: 'pancasila',
-    topic: 'Pancasila sebagai Sistem Etika & Politik',
-    type: 'matching',
+    topic: 'Pembukaan UUD 1945 & Pokok Pikiran',
+    type: 'mcq',
     difficulty: 'sulit',
-    instruction: 'Pasangkan setiap faktor domestik kemunduran etika berbangsa di kolom kiri dengan gejala nyatanya di kolom kanan.',
-    prompt: 'Cocokkan penyebab kemunduran etika berbangsa berikut dengan dampak yang ditimbulkannya.',
-    pairs: [
-      { left: 'Pemahaman agama yang sempit', right: 'Sikap eksklusif dan mudah menyalahkan kelompok berkeyakinan berbeda' },
-      { left: 'Sentralisasi kekuasaan masa lalu', right: 'Memicu ketidakpuasan lokal dan fanatisme daerah berlebihan' },
-      { left: 'Lemahnya pemahaman kebhinekaan', right: 'Rentan terjadi konflik horizontal akibat perbedaan suku dan budaya' },
-      { left: 'Ketidakadilan ekonomi', right: 'Kesenjangan sosial tajam yang menggerus rasa persaudaraan nasional' },
+    instruction: 'Pilih satu jawaban yang paling tepat mengenai hubungan kedudukan Pembukaan dan Batang Tubuh.',
+    prompt:
+      'Selama periode 1999 hingga 2002, MPR melakukan empat kali perubahan terhadap pasal-pasal Batang Tubuh UUD 1945, tetapi tetap sepakat tidak mengubah satu kalimat pun dalam Pembukaan UUD 1945. Alasan konstitusional paling mendasar dari sikap tersebut adalah...',
+    options: [
+      'Pembukaan hanya berfungsi sebagai pengantar sastra yang tidak memiliki daya ikat hukum',
+      'Pasal 37 melarang pembacaan ulang Pembukaan dalam sidang tahunan MPR',
+      'Batang Tubuh memiliki kedudukan lebih tinggi daripada Pembukaan sehingga cukup Batang Tubuh saja yang diperhatikan',
+      'Pembukaan berkedudukan sebagai kaidah fundamental negara yang memuat dasar filosofis serta cita-cita berdirinya negara sehingga mengubahnya berarti membubarkan eksistensi negara Proklamasi',
     ],
+    correctIndex: 3,
     explanation:
-      'Keempat faktor domestik tersebut (bersama kurangnya keteladanan pemimpin) merupakan akar utama pelemahan etika kehidupan berbangsa di Indonesia.',
+      'Pembukaan lebih tinggi secara fundamental daripada Batang Tubuh karena merupakan kaidah negara fundamental yang memuat Pancasila, tujuan negara, dan bentuk republik berkedaulatan rakyat. Batang Tubuh adalah penjabaran operasional yang dapat diamandemen mengikuti perkembangan zaman.',
   },
+
+  // --- TRUE/FALSE (pancasila-063 .. pancasila-065) ---
   {
     id: 'pancasila-063',
     courseId: 'pancasila',
-    topic: 'Pancasila sebagai Sistem Etika & Politik',
-    type: 'matching',
-    difficulty: 'sedang',
-    instruction: 'Pasangkan setiap sikap pejabat/elit di kolom kiri dengan contoh penerapannya di kolom kanan.',
-    prompt: 'Hubungkan karakter etis penyelenggara negara berikut dengan tindakan konkretnya.',
-    pairs: [
-      { left: 'Siap melayani', right: 'Mempermudah prosedur izin usaha bagi warga kecil tanpa pungutan liar' },
-      { left: 'Berjiwa besar', right: 'Menerima kekalahan dalam pemilu secara sportif dan memberi selamat pada pemenang' },
-      { left: 'Rendah hati', right: 'Mendengarkan kritik warga secara terbuka tanpa merasa paling benar' },
-      { left: 'Siap mundur', right: 'Meletakkan jabatan secara sukarela setelah terbukti melanggar kode etik publik' },
-    ],
+    topic: 'Pembukaan UUD 1945 & Pokok Pikiran',
+    type: 'true-false',
+    difficulty: 'mudah',
+    instruction: 'Tentukan apakah pernyataan berikut Benar atau Salah.',
+    prompt: 'Evaluasi pernyataan mengenai rumusan dasar negara dalam Pembukaan UUD 1945.',
+    statement:
+      'Alinea keempat Pembukaan UUD 1945 memuat empat unsur penting secara sekaligus, yaitu tujuan negara, penyusunan kemerdekaan dalam suatu UUD, bentuk negara republik berkedaulatan rakyat, serta rumusan lima sila dasar negara Pancasila.',
+    correctAnswer: true,
     explanation:
-      'Etika politik menuntut pejabat memiliki jiwa melayani, kebesaran hati, kerendahan hati menerima kritik, serta kesediaan mundur sebagai pertanggungjawaban moral.',
+      'Benar. Alinea IV menjadi bagian paling operasional dalam Pembukaan karena merumuskan tujuan nasional, keberadaan UUD, sistem republik berkedaulatan rakyat, dan kelima sila Pancasila.',
   },
   {
     id: 'pancasila-064',
     courseId: 'pancasila',
-    topic: 'Pancasila sebagai Sistem Etika & Politik',
-    type: 'matching',
-    difficulty: 'sulit',
-    instruction: 'Pasangkan setiap target etika politik dan pemerintahan di kolom kiri dengan indikator keberhasilannya di kolom kanan.',
-    prompt: 'Hubungkan konsep kunci tata kelola pemerintahan berikut dengan ukuran keberhasilannya.',
-    pairs: [
-      { left: 'Pemerintahan bersih, efisien, dan efektif', right: 'Anggaran terserap tepat sasaran tanpa kebocoran suap maupun birokrasi berbelit' },
-      { left: 'Suasana politik demokratis', right: 'Persaingan gagasan berlangsung jujur, terbuka, dan menghormati perbedaan' },
-      { left: 'Kehidupan politik bermartabat dan taat hukum', right: 'Hak asasi manusia dilindungi dan hukum berlaku setara bagi setiap warga' },
-      { left: 'Amanat pelayanan publik penyelenggara negara', right: 'Kualitas layanan kesehatan, pendidikan, dan administrasi meningkat merata' },
-    ],
+    topic: 'Pembukaan UUD 1945 & Pokok Pikiran',
+    type: 'true-false',
+    difficulty: 'sedang',
+    instruction: 'Tentukan apakah pernyataan berikut Benar atau Salah.',
+    prompt: 'Evaluasi pernyataan mengenai sifat perubahan Pembukaan dan Batang Tubuh UUD 1945.',
+    statement:
+      'Sebagaimana pasal-pasal Batang Tubuh yang telah mengalami empat kali amandemen (1999, 2000, 2001, dan 2002), alinea Pembukaan UUD 1945 juga telah direvisi sebanyak empat kali untuk menyesuaikan situasi politik modern.',
+    correctAnswer: false,
     explanation:
-      'Tiga target etika politik dan pemerintahan diukur melalui birokrasi yang bersih-efektif, kualitas demokrasi yang jujur dan inklusif, serta perlindungan HAM dan kepastian hukum.',
+      'Salah. Hanya Batang Tubuh (pasal-pasal) yang mengalami empat kali amandemen pada 1999-2002. Pembukaan UUD 1945 bersifat tetap dan tidak diubah karena menjadi kaidah fundamental negara.',
   },
-
-  // --- ORDERING (pancasila-065 .. pancasila-067) ---
   {
     id: 'pancasila-065',
     courseId: 'pancasila',
-    topic: 'Pancasila sebagai Sistem Etika & Politik',
-    type: 'ordering',
+    topic: 'Pembukaan UUD 1945 & Pokok Pikiran',
+    type: 'true-false',
     difficulty: 'sedang',
-    instruction: 'Susunlah tahapan transformasi nilai Pancasila menjadi aturan yang mengikat secara operasional di masyarakat.',
-    prompt: 'Urutkan proses operasionalisasi Pancasila dari tingkat paling abstrak (#1) hingga penerapan konkret (#4).',
-    items: [
-      'Nilai dasar Pancasila (bersifat umum, abstrak, dan fundamental)',
-      'Norma moral / etika publik (pedoman baik-buruk sikap dan interaksi sosial)',
-      'Norma hukum positif (undang-undang dan peraturan pelaksana teknis)',
-      'Penegakan sanksi tegas dan evaluasi perilaku nyata di ruang publik',
-    ],
+    instruction: 'Tentukan apakah pernyataan berikut Benar atau Salah.',
+    prompt: 'Evaluasi pernyataan mengenai kaitan Pokok Pikiran Kedaulatan Rakyat dengan pasal konstitusi.',
+    statement:
+      'Ketentuan Pasal 1 ayat (2), Pasal 2, dan Pasal 22E mengenai kedaulatan di tangan rakyat, keanggotaan MPR, serta pemilu merupakan penjabaran langsung dari Pokok Pikiran Persatuan.',
+    correctAnswer: false,
     explanation:
-      'Sila Pancasila tidak langsung menjadi aturan teknis, melainkan ditransformasikan dari nilai dasar menuju norma moral/etika, dikonkretkan menjadi norma hukum positif, lalu ditegakkan dalam praktik nyata.',
+      'Salah. Pasal 1 ayat (2), Pasal 2, dan Pasal 22E merupakan penjabaran Pokok Pikiran Kedaulatan Rakyat (ketiga), sedangkan Pokok Pikiran Persatuan (pertama) dijabarkan antara lain pada Pasal 1 ayat (1) dan Pasal 25A.',
   },
+
+  // --- MULTI-SELECT (pancasila-066 .. pancasila-067) ---
   {
     id: 'pancasila-066',
     courseId: 'pancasila',
-    topic: 'Pancasila sebagai Sistem Etika & Politik',
-    type: 'ordering',
+    topic: 'Pembukaan UUD 1945 & Pokok Pikiran',
+    type: 'multi-select',
     difficulty: 'sedang',
-    instruction: 'Susunlah keempat jenis norma berikut berdasarkan tingkat daya paksa eksternal sanksinya, dari paling internal/non-paksa (#1) hingga paling tegas dan memaksa secara negara (#4).',
-    prompt: 'Urutkan norma berikut dari sanksi paling bersifat batin pribadi menuju sanksi paksaan aparat negara.',
-    items: [
-      'Norma Kesusilaan (sanksi penyesalan batin dari hati nurani sendiri)',
-      'Norma Agama (sanksi spiritual berupa dosa dan pertanggungjawaban kepada Tuhan)',
-      'Norma Kemasyarakatan (sanksi sosial berupa celaan atau pengucilan dari lingkungan)',
-      'Norma Hukum (sanksi fisik/finansial yang tegas dan memaksa dari negara)',
+    instruction: 'Pilih SEMUA pernyataan yang tepat mengenai tiga makna utama Pembukaan UUD 1945.',
+    prompt:
+      'Apa saja tiga makna fundamental yang terkandung dalam Pembukaan UUD 1945 bagi negara Indonesia?',
+    options: [
+      'Menegaskan bahwa kemerdekaan merupakan hak segala bangsa yang tidak boleh dirampas',
+      'Mengatur tarif pajak penghasilan dan struktur organisasi kementerian secara rinci',
+      'Merumuskan cita-cita luhur dan tujuan berdirinya negara Indonesia',
+      'Menjadi sumber nilai hukum sekaligus kaidah negara fundamental bagi seluruh aturan di bawahnya',
     ],
+    correctIndices: [0, 2, 3],
     explanation:
-      'Secara bertahap dari dalam diri ke paksaan institusional negara: kesusilaan bekerja melalui hati nurani, agama melalui kesadaran spiritual, kemasyarakatan melalui kontrol sosial, dan hukum melalui aparat negara yang memaksa.',
+      'Tiga makna utama Pembukaan UUD 1945 adalah pernyataan hak kemerdekaan segala bangsa, perumusan cita-cita serta tujuan negara, dan kedudukannya sebagai sumber nilai hukum (kaidah negara fundamental). Aturan teknis pajak atau kementerian berada di tingkat undang-undang.',
   },
   {
     id: 'pancasila-067',
     courseId: 'pancasila',
-    topic: 'Pancasila sebagai Sistem Etika & Politik',
-    type: 'ordering',
+    topic: 'Pembukaan UUD 1945 & Pokok Pikiran',
+    type: 'multi-select',
     difficulty: 'sulit',
-    instruction: 'Susunlah alur pertanggungjawaban etis seorang pejabat publik ketika muncul dugaan penyalahgunaan wewenang di instansinya.',
-    prompt: 'Urutkan langkah penanganan krisis integritas pejabat sesuai prinsip etika politik Pancasila (#1 ke #4).',
-    items: [
-      'Membuka informasi dan fakta anggaran secara jujur serta transparan kepada publik',
-      'Menghormati proses audit dan pemeriksaan hukum tanpa intervensi kekuasaan',
-      'Mengakui kesalahan secara berjiwa besar dan siap mundur jika terbukti melanggar etika/amanat',
-      'Memulihkan kepercayaan masyarakat melalui perbaikan layanan publik yang bersih dan akuntabel',
+    instruction: 'Pilih SEMUA pasal Batang Tubuh yang merupakan penjabaran dari Pokok Pikiran Ketuhanan dan Kemanusiaan.',
+    prompt:
+      'Dalam struktur konstitusi, Pokok Pikiran keempat (Ketuhanan menurut dasar kemanusiaan yang adil dan beradab) tercermin dalam pasal-pasal berikut, yaitu...',
+    options: [
+      'Pasal 29 ayat (1) tentang negara berdasar atas Ketuhanan Yang Maha Esa',
+      'Pasal 25A tentang batas dan ciri negara kepulauan yang berciri nusantara',
+      'Pasal 29 ayat (2) tentang jaminan kemerdekaan tiap penduduk memeluk agama dan beribadat',
+      'Pasal 28A sampai dengan Pasal 28J mengenai perlindungan hak asasi manusia',
+      'Pasal 23D tentang keberadaan bank sentral',
     ],
+    correctIndices: [0, 2, 3],
     explanation:
-      'Pejabat beretika mendahulukan transparansi fakta, tunduk pada pemeriksaan objektif, berani mundur jika terbukti melanggar amanat, dan mendorong perbaikan sistem pelayanan publik.',
+      'Pokok Pikiran Ketuhanan dan Kemanusiaan dijabarkan secara tegas melalui Pasal 29 ayat (1)-(2) dan rangkaian jaminan HAM pada Bab XA Pasal 28A-28J. Sementara Pasal 25A terkait Pokok Pikiran Persatuan dan Pasal 23D mengatur bank sentral.',
   },
 
-  // =========================================================================
-  // BAB 3: Pancasila sebagai Sistem Filsafat (pancasila-068 .. pancasila-100)
-  // Distribution: 10 mcq, 6 true-false, 7 multi-select, 6 matching, 4 ordering
-  // =========================================================================
-
-  // --- MCQ (pancasila-068 .. pancasila-077) ---
+  // --- MATCHING (pancasila-068 .. pancasila-070) ---
   {
     id: 'pancasila-068',
     courseId: 'pancasila',
-    topic: 'Pancasila sebagai Sistem Filsafat',
-    type: 'mcq',
+    topic: 'Pembukaan UUD 1945 & Pokok Pikiran',
+    type: 'matching',
     difficulty: 'mudah',
-    instruction: 'Pilih satu jawaban yang paling tepat mengenai etimologi kata filsafat.',
-    prompt:
-      'Secara etimologis, istilah filsafat berasal dari bahasa Yunani *philein*/*philos* dan *sophos*/*sophia*. Apa arti harfiah gabungan kedua kata tersebut?',
-    options: [
-      'Cinta akan kebijaksanaan atau kearifan',
-      'Ilmu tentang kekuasaan negara dan hukum tertulis',
-      'Pengetahuan mutlak tentang eksperimen laboratorium',
-      'Tata cara sopan santun dalam kehidupan sehari-hari',
+    instruction: 'Pasangkan setiap alinea Pembukaan UUD 1945 di kolom kiri dengan nilai dominan dan fokus utamanya di kolom kanan.',
+    prompt: 'Hubungkan keempat alinea Pembukaan dengan muatan nilai pokoknya.',
+    pairs: [
+      {
+        left: 'Alinea I',
+        right: 'Penolakan penjajahan karena bertentangan dengan perikemanusiaan dan perikeadilan (nilai kemanusiaan)',
+      },
+      {
+        left: 'Alinea II',
+        right: 'Kemerdekaan hasil perjuangan menuju negara merdeka, bersatu, berdaulat, adil, dan makmur (nilai persatuan)',
+      },
+      {
+        left: 'Alinea III',
+        right: 'Pengakuan atas berkat rahmat Allah YMK dan keinginan luhur berkehidupan bebas (nilai ketuhanan)',
+      },
+      {
+        left: 'Alinea IV',
+        right: 'Tujuan negara, penyusunan UUD, republik berkedaulatan rakyat, serta lima sila Pancasila',
+      },
     ],
-    correctIndex: 0,
     explanation:
-      'Kata *philein*/*philos* berarti mencintai atau sahabat, sedangkan *sophos*/*sophia* berarti kebijaksanaan atau kearifan. Jadi filsafat secara harfiah berarti cinta akan kebijaksanaan.',
+      'Setiap alinea memiliki fungsi berkesinambungan: dasar kemanusiaan universal (I), kesatuan perjuangan dan cita-cita negara (II), landasan religius-spiritual (III), dan arah operasional kenegaraan beserta Pancasila (IV).',
   },
   {
     id: 'pancasila-069',
     courseId: 'pancasila',
-    topic: 'Pancasila sebagai Sistem Filsafat',
-    type: 'mcq',
+    topic: 'Pembukaan UUD 1945 & Pokok Pikiran',
+    type: 'matching',
     difficulty: 'sedang',
-    instruction: 'Pilih satu jawaban yang paling tepat membedakan filsafat sebagai produk dan proses.',
-    prompt:
-      'Sekelompok mahasiswa berdiskusi secara kritis, mendalam, dan sistematis untuk menguji apakah suatu kebijakan subsidi benar-benar memenuhi asas keadilan sosial. Aktivitas berpikir tersebut mencerminkan filsafat sebagai...',
-    options: [
-      'Produk, karena menghasilkan aturan hukum tertulis',
-      'Etiket, karena berlangsung dalam forum diskusi formal kampus',
-      'Proses, karena berupa kegiatan berpikir kritis dan reflektif untuk mencari kebenaran hakiki',
-      'Ideologi tertutup, karena melarang peserta mengajukan pertanyaan balik',
+    instruction: 'Pasangkan setiap Pokok Pikiran Pembukaan di kolom kiri dengan gugus pasal Batang Tubuh di kolom kanan.',
+    prompt: 'Cocokkan empat Pokok Pikiran dengan penjabaran normatifnya dalam pasal UUD NRI 1945.',
+    pairs: [
+      {
+        left: 'Pokok Pikiran Persatuan',
+        right: 'Pasal 1 ayat (1) dan Pasal 25A',
+      },
+      {
+        left: 'Pokok Pikiran Keadilan Sosial',
+        right: 'Pasal 27 ayat (2), Pasal 31, Pasal 33, dan Pasal 34',
+      },
+      {
+        left: 'Pokok Pikiran Kedaulatan Rakyat',
+        right: 'Pasal 1 ayat (2), Pasal 2, dan Pasal 22E',
+      },
+      {
+        left: 'Pokok Pikiran Ketuhanan dan Kemanusiaan',
+        right: 'Pasal 29 ayat (1)-(2) dan Pasal 28A-28J',
+      },
     ],
-    correctIndex: 2,
     explanation:
-      'Filsafat sebagai *proses* adalah aktivitas berfilsafat (berpikir kritis, radikal, sistematis, dan universal), sedangkan filsafat sebagai *produk* adalah hasil pemikiran berupa konsep, ajaran, atau sistem nilai seperti rumusan Pancasila.',
+      'Empat Pokok Pikiran tersebut menjadi jembatan normatif dari cita-cita Pancasila dalam Pembukaan menuju aturan konkret dalam Batang Tubuh UUD NRI 1945.',
   },
   {
     id: 'pancasila-070',
     courseId: 'pancasila',
-    topic: 'Pancasila sebagai Sistem Filsafat',
-    type: 'mcq',
-    difficulty: 'mudah',
-    instruction: 'Pilih satu jawaban yang paling tepat mengenai enam cabang filsafat.',
-    prompt:
-      'Cabang filsafat yang secara khusus mengkaji kaidah dan prinsip berpikir lurus agar penarikan kesimpulan terhindar dari sesat pikir disebut...',
-    options: [
-      'Estetika',
-      'Metafisika',
-      'Etika',
-      'Logika',
+    topic: 'Pembukaan UUD 1945 & Pokok Pikiran',
+    type: 'matching',
+    difficulty: 'sulit',
+    instruction: 'Pasangkan setiap ciri di kolom kiri dengan bagian naskah UUD NRI 1945 yang tepat di kolom kanan.',
+    prompt: 'Bandingkan karakteristik kedudukan Pembukaan dan Batang Tubuh melalui contoh-contoh berikut.',
+    pairs: [
+      {
+        left: 'Berkedudukan sebagai kaidah fundamental negara dan tidak diubah',
+        right: 'Pembukaan UUD 1945',
+      },
+      {
+        left: 'Telah mengalami empat kali amandemen (1999, 2000, 2001, 2002)',
+        right: 'Batang Tubuh UUD NRI 1945',
+      },
+      {
+        left: 'Memuat cita-cita merdeka, bersatu, berdaulat, adil, dan makmur',
+        right: 'Pembukaan UUD 1945 alinea kedua',
+      },
+      {
+        left: 'Menjabarkan wewenang lembaga negara secara operasional dalam pasal-pasal',
+        right: 'Batang Tubuh UUD NRI 1945',
+      },
     ],
-    correctIndex: 3,
     explanation:
-      'Logika membahas prinsip berpikir lurus dan penarikan kesimpulan yang sahih. Estetika mengkaji keindahan, metafisika mengkaji hakikat realitas, dan etika mengkaji baik-buruk moral.',
+      'Pembukaan memuat fondasi nilai yang bersifat tetap, sedangkan Batang Tubuh menjabarkan nilai tersebut ke dalam norma operasional yang adaptif melalui amandemen konstitusi.',
   },
+
+  // --- ORDERING (pancasila-071 .. pancasila-072) ---
   {
     id: 'pancasila-071',
     courseId: 'pancasila',
-    topic: 'Pancasila sebagai Sistem Filsafat',
-    type: 'mcq',
-    difficulty: 'sedang',
-    instruction: 'Pilih satu jawaban yang paling tepat mengenai ciri Pancasila sebagai sistem.',
-    prompt:
-      'Sila-sila Pancasila masing-masing memiliki makna tersendiri, namun saling berhubungan dan saling bergantung untuk mencapai tujuan bangsa yang adil dan makmur. Hal ini paling tepat menggambarkan Pancasila sebagai suatu...',
-    options: [
-      'Daftar slogan terpisah yang dapat dipilih sesuai selera kelompok',
-      'Sistem, yaitu kesatuan bagian-bagian berinteraksi yang bekerja sama menuju satu tujuan bersama',
-      'Kumpulan etiket formal yang berubah mengikuti musim politik',
-      'Rumusan teknis sementara yang tidak berkaitan antarsila',
+    topic: 'Pembukaan UUD 1945 & Pokok Pikiran',
+    type: 'ordering',
+    difficulty: 'mudah',
+    instruction: 'Urutkan empat gagasan pokok alinea Pembukaan UUD 1945 sesuai susunan resminya dari Alinea I (#1) hingga Alinea IV (#4).',
+    prompt: 'Susun alur logis Pembukaan UUD 1945 secara berurutan.',
+    items: [
+      'Kemerdekaan ialah hak segala bangsa dan penjajahan bertentangan dengan perikemanusiaan serta perikeadilan',
+      'Perjuangan pergerakan mengantarkan rakyat ke pintu gerbang negara merdeka, bersatu, berdaulat, adil, dan makmur',
+      'Pengakuan bahwa kemerdekaan dinyatakan atas berkat rahmat Allah Yang Maha Kuasa dan keinginan luhur bangsa',
+      'Penetapan tujuan negara, penyusunan UUD, republik berkedaulatan rakyat, serta lima sila Pancasila',
     ],
-    correctIndex: 1,
     explanation:
-      'Suatu sistem memiliki ciri: kesatuan bagian-bagian, fungsi masing-masing bagian, saling hubungan dan ketergantungan, tujuan bersama, serta berada dalam lingkungan kompleks.',
+      'Rangkaian alinea Pembukaan bergerak sistematis dari hak asasi universal (I), realitas perjuangan dan cita-cita negara (II), kesadaran religius (III), hingga pembentukan struktur negara dan dasar Pancasila (IV).',
   },
   {
     id: 'pancasila-072',
     courseId: 'pancasila',
-    topic: 'Pancasila sebagai Sistem Filsafat',
-    type: 'mcq',
+    topic: 'Pembukaan UUD 1945 & Pokok Pikiran',
+    type: 'ordering',
     difficulty: 'sedang',
-    instruction: 'Pilih satu jawaban yang paling tepat mengenai susunan organis Pancasila.',
-    prompt:
-      'Mengapa susunan Pancasila disebut bersifat *organis* atau kesatuan majemuk tunggal?',
-    options: [
-      'Karena kelima sila membentuk satu keutuhan yang tak terpisahkan dan tidak saling bertentangan satu sama lain',
-      'Karena kelima sila dapat dipisahkan dan diterapkan sendiri-sendiri tanpa kehilangan makna dasarnya',
-      'Karena hanya sila pertama dan kelima yang memiliki nilai filosofis kuat',
-      'Karena Pancasila berasal dari ilmu biologi tentang struktur tumbuhan',
+    instruction: 'Urutkan alur penurunan nilai dari kaidah fundamental (#1) hingga kebijakan pelaksana nyata (#4).',
+    prompt: 'Susun keterkaitan hierarkis antara Pembukaan, Pokok Pikiran, Batang Tubuh, dan kebijakan publik.',
+    items: [
+      'Nilai dasar dan tujuan bernegara dalam Pembukaan UUD 1945 (kaidah fundamental negara)',
+      'Empat Pokok Pikiran yang menyarikan jiwa persatuan, keadilan, kedaulatan rakyat, dan ketuhanan-kemanusiaan',
+      'Pasal-pasal operasional dalam Batang Tubuh UUD NRI 1945',
+      'Undang-undang dan kebijakan publik yang dijalankan lembaga negara bagi warga',
     ],
-    correctIndex: 0,
     explanation:
-      'Susunan organis (majemuk tunggal) berarti Pancasila terdiri atas lima sila yang merupakan satu kesatuan utuh: setiap sila tidak dapat berdiri sendiri secara terlepas dan tidak boleh dipertentangkan dengan sila lainnya.',
+      'Setiap kebijakan pemerintah harus dapat ditelusuri kesesuaiannya ke pasal Batang Tubuh, lalu ke empat Pokok Pikiran, hingga bermuara pada kaidah fundamental dalam Pembukaan UUD 1945.',
   },
+
+  // =========================================================================
+  // TOPIK 3: Sistem Pemerintahan, Lembaga Negara & HAM (pancasila-073 .. pancasila-087)
+  // Distribusi: 5 mcq, 3 true-false, 3 multi-select, 3 matching, 1 ordering
+  // =========================================================================
+
+  // --- MCQ (pancasila-073 .. pancasila-077) ---
   {
     id: 'pancasila-073',
     courseId: 'pancasila',
-    topic: 'Pancasila sebagai Sistem Filsafat',
+    topic: 'Sistem Pemerintahan, Lembaga Negara & HAM',
     type: 'mcq',
-    difficulty: 'sulit',
-    instruction: 'Pilih satu jawaban yang paling tepat mengenai kaidah hierarkis-piramidal Pancasila.',
+    difficulty: 'sedang',
+    instruction: 'Pilih satu jawaban yang paling tepat berdasarkan prinsip negara hukum dan *checks and balances*.',
     prompt:
-      'Dalam susunan hierarkis-piramidal Pancasila, bagaimana hubungan antara Sila ke-1 (Ketuhanan Yang Maha Esa) dengan Sila ke-5 (Keadilan Sosial bagi Seluruh Rakyat Indonesia)?',
+      'Pasca-amandemen UUD NRI 1945, MPR tidak lagi berkedudukan sebagai lembaga tertinggi negara yang membawahi Presiden, DPR, maupun lembaga peradilan. Perubahan struktur tersebut bertujuan mewujudkan prinsip *checks and balances*, yaitu...',
     options: [
-      'Sila ke-5 menjadi dasar paling luas yang membatasi makna Sila ke-1',
-      'Sila ke-1 dan Sila ke-5 berdiri terpisah dan tidak memiliki hubungan penjiwaan',
-      'Urutan sila dapat dibalik dari Sila ke-5 ke Sila ke-1 karena kedudukannya setara tanpa hierarki',
-      'Sila ke-1 menjadi dasar yang paling luas meliputi dan menjiwai sila ke-2 hingga ke-5, sedangkan Sila ke-5 merupakan puncak yang didasari dan dijiwai Sila ke-1 hingga ke-4',
+      'Menghapus seluruh batas kewenangan antarlembaga agar semua lembaga dapat membuat undang-undang sendiri',
+      'Menempatkan semua lembaga negara pada posisi sejajar sesuai kewenangan konstitusional untuk saling mengawasi dan mengimbangi',
+      'Memusatkan pengawasan lembaga legislatif dan yudikatif di bawah perintah langsung Presiden',
+      'Mengalihkan kewenangan pemilu lima tahunan dari KPU kepada pemerintah daerah provinsi',
     ],
-    correctIndex: 3,
+    correctIndex: 1,
     explanation:
-      'Pada susunan hierarkis-piramidal, Sila ke-1 berada di basis terluas yang meliputi dan menjiwai sila-sila di atasnya, sementara Sila ke-5 berada di puncak sebagai tujuan yang didasari dan dijiwai Sila ke-1 sampai ke-4.',
+      'Prinsip *checks and balances* menghapus hierarki lembaga tertinggi dan menggantinya dengan kedudukan sejajar antarlembaga negara agar tidak terjadi dominasi satu cabang kekuasaan atas cabang lainnya.',
   },
   {
     id: 'pancasila-074',
     courseId: 'pancasila',
-    topic: 'Pancasila sebagai Sistem Filsafat',
+    topic: 'Sistem Pemerintahan, Lembaga Negara & HAM',
     type: 'mcq',
-    difficulty: 'sedang',
-    instruction: 'Pilih satu jawaban yang paling tepat mengenai dasar ontologis/antropologis.',
+    difficulty: 'sulit',
+    instruction: 'Pilih satu jawaban yang paling tepat berdasarkan pembagian kewenangan pengujian peraturan.',
     prompt:
-      'Dasar ontologis (antropologis) Pancasila memandang manusia sebagai makhluk *monopluralis*. Manakah pasangan yang paling tepat menggambarkan dimensi *sifat kodrat* manusia?',
+      'Sebuah kelompok masyarakat menggugat dua regulasi sekaligus: (1) satu pasal dalam Undang-Undang yang dinilai melanggar kebebasan berekspresi dalam UUD NRI 1945, dan (2) satu Peraturan Menteri yang dinilai bertentangan dengan Undang-Undang di atasnya. Ke lembaga peradilan mana kedua gugatan tersebut harus diajukan secara tepat?',
     options: [
-      'Jasmani dan rohani',
-      'Makhluk individu dan makhluk sosial',
-      'Makhluk pribadi berdiri sendiri dan makhluk Tuhan YME',
-      'Nilai material dan nilai vital',
+      'Keduanya diajukan ke Komisi Yudisial (KY) karena menyangkut integritas aturan hukum',
+      'Gugatan UU diajukan ke Mahkamah Agung (MA), sedangkan gugatan Peraturan Menteri diajukan ke Mahkamah Konstitusi (MK)',
+      'Gugatan UU terhadap UUD diajukan ke Mahkamah Konstitusi (MK), sedangkan gugatan Peraturan Menteri terhadap UU diajukan ke Mahkamah Agung (MA)',
+      'Keduanya diajukan ke Badan Pemeriksa Keuangan (BPK) sebagai lembaga audit independen',
     ],
-    correctIndex: 1,
+    correctIndex: 2,
     explanation:
-      'Hakikat manusia *monopluralis* mencakup tiga aspek: susunan kodrat (jasmani-rohani), sifat kodrat (makhluk individu-sosial), dan kedudukan kodrat (makhluk pribadi berdiri sendiri-makhluk Tuhan YME).',
+      'Berdasarkan Pasal 24C, MK berwenang melakukan *judicial review* atas UU terhadap UUD NRI 1945. Berdasarkan Pasal 24A, MA berwenang menguji peraturan perundang-undangan di bawah UU (seperti PP, Perpres, atau Permen) terhadap UU.',
   },
   {
     id: 'pancasila-075',
     courseId: 'pancasila',
-    topic: 'Pancasila sebagai Sistem Filsafat',
+    topic: 'Sistem Pemerintahan, Lembaga Negara & HAM',
     type: 'mcq',
     difficulty: 'sulit',
-    instruction: 'Pilih satu jawaban yang paling tepat mengenai dasar epistemologis Pancasila.',
+    instruction: 'Pilih satu jawaban yang paling tepat mengenai hak prerogatif Presiden pasca-amandemen.',
     prompt:
-      'Mengapa pengembangan ilmu pengetahuan dan kebijakan dalam perspektif epistemologis Pancasila tidak boleh bersifat bebas nilai semata?',
+      'Seorang terpidana mengajukan permohonan grasi untuk pengurangan hukuman, sementara di kasus terpisah pemerintah dan parlemen mempertimbangkan pemberian amnesti massal. Berdasarkan Pasal 14 UUD NRI 1945, lembaga yang wajib memberikan pertimbangan kepada Presiden untuk kedua tindakan tersebut secara berurutan adalah...',
     options: [
-      'Karena Pancasila melarang penggunaan metode ilmiah dan observasi empiris',
-      'Karena ilmu pengetahuan hanya dianggap benar apabila diputuskan oleh kelompok politik tertentu',
-      'Karena epistemologi Pancasila mengaitkan sumber dan susunan pengetahuan dengan kerangka moralitas kodrat manusia serta moralitas religius',
-      'Karena Pancasila hanya menerima intuisi pribadi tanpa verifikasi akal budi',
+      'Mahkamah Agung (MA) untuk grasi, dan Dewan Perwakilan Rakyat (DPR) untuk amnesti',
+      'Dewan Perwakilan Rakyat (DPR) untuk grasi, dan Mahkamah Konstitusi (MK) untuk amnesti',
+      'Komisi Yudisial (KY) untuk grasi, dan Dewan Perwakilan Daerah (DPD) untuk amnesti',
+      'Mahkamah Konstitusi (MK) untuk grasi, dan Badan Pemeriksa Keuangan (BPK) untuk amnesti',
     ],
-    correctIndex: 2,
+    correctIndex: 0,
     explanation:
-      'Dasar epistemologis Pancasila memadukan pengetahuan tentang realitas sosial-budaya bangsa dengan tanggung jawab etis dalam kerangka moralitas kodrat manusia dan moralitas religius.',
+      'Pasal 14 UUD NRI 1945 mengatur bahwa Presiden memberi grasi dan rehabilitasi dengan memperhatikan pertimbangan Mahkamah Agung (MA), serta memberi amnesti dan abolisi dengan memperhatikan pertimbangan Dewan Perwakilan Rakyat (DPR).',
   },
   {
     id: 'pancasila-076',
     courseId: 'pancasila',
-    topic: 'Pancasila sebagai Sistem Filsafat',
+    topic: 'Sistem Pemerintahan, Lembaga Negara & HAM',
     type: 'mcq',
-    difficulty: 'mudah',
-    instruction: 'Pilih satu jawaban yang paling tepat mengenai klasifikasi nilai aksiologis.',
+    difficulty: 'sedang',
+    instruction: 'Pilih satu jawaban yang paling tepat mengenai kewenangan DPD RI.',
     prompt:
-      'Sebuah laptop berkecepatan tinggi yang digunakan mahasiswa untuk menyusun tugas riset dan mengolah data termasuk ke dalam jenis nilai apa dalam kajian aksiologis Pancasila?',
+      'Dewan Perwakilan Daerah (DPD) memiliki 152 anggota (4 wakil dari masing-masing 38 provinsi) yang bergabung bersama 580 anggota DPR membentuk MPR. Manakah di antara tugas berikut yang benar-benar berada dalam kewenangan DPD menurut Pasal 22D UUD NRI 1945?',
     options: [
-      'Nilai vital, karena berguna untuk menunjang aktivitas dan kegiatan hidup manusia',
-      'Nilai material, karena sekadar memberi rasa kenyang pada jasmani',
-      'Nilai kebenaran, karena otomatis membedakan fakta dari kebohongan tanpa akal manusia',
-      'Nilai keindahan, karena hanya dinikmati sebagai pajangan seni',
+      'Menyetujui pengangkatan hakim konstitusi dari unsur pemerintah',
+      'Memutuskan sengketa hasil pemilihan umum secara final dan mengikat',
+      'Mengajukan dan ikut membahas RUU terkait otonomi daerah, hubungan pusat-daerah, pemekaran, dan pengelolaan SDA, serta memberi pertimbangan soal APBN, pajak, pendidikan, dan agama',
+      'Mengesahkan setiap rancangan undang-undang pidana nasional secara sepihak tanpa persetujuan DPR dan Presiden',
     ],
-    correctIndex: 0,
+    correctIndex: 2,
     explanation:
-      'Nilai vital mencakup segala sesuatu yang berguna bagi manusia untuk menjalankan aktivitas atau kegiatan hidupnya, seperti alat kerja, sarana transportasi, dan perangkat riset.',
+      'Pasal 22D memberi DPD peran representasi daerah untuk mengajukan serta ikut membahas RUU otonomi daerah, pusat-daerah, pemekaran, dan SDA, serta memberi pertimbangan kepada DPR atas RUU APBN, pajak, pendidikan, dan agama.',
   },
   {
     id: 'pancasila-077',
     courseId: 'pancasila',
-    topic: 'Pancasila sebagai Sistem Filsafat',
+    topic: 'Sistem Pemerintahan, Lembaga Negara & HAM',
     type: 'mcq',
-    difficulty: 'sedang',
-    instruction: 'Pilih satu jawaban yang paling tepat menganalisis penerapan nilai kerohanian.',
+    difficulty: 'sulit',
+    instruction: 'Pilih satu jawaban yang paling tepat mengenai *non-derogable rights* dalam Bab XA UUD NRI 1945.',
     prompt:
-      'Sebuah tim ilmuwan menolak manipulasi data uji klinis obat (menjaga kebenaran), mengutamakan keselamatan pasien (kebaikan moral), dan menghargai karya desain edukasi kesehatan yang menarik (keindahan). Ketiganya termasuk dalam rumpun...',
+      'Dalam situasi darurat bencana atau gangguan keamanan berat, negara berwenang membatasi beberapa kebebasan teknis melalui undang-undang sesuai Pasal 28J ayat (2). Namun, Pasal 28I ayat (1) menetapkan hak-hak tertentu yang tetap tidak dapat dikurangi dalam keadaan apa pun (*non-derogable rights*). Prinsip apa yang ditegaskan oleh Pasal 28I secara menyeluruh?',
     options: [
-      'Nilai material',
-      'Nilai kerohanian',
-      'Nilai vital',
-      'Nilai etiket formal',
+      'Negara boleh meniadakan hak hidup warga selama telah disetujui peraturan daerah setempat',
+      'Kebebasan penuh bagi individu untuk melanggar hak asasi orang lain tanpa batas undang-undang',
+      'Pencabutan hak warga negara untuk berkomunikasi ketika terjadi perbedaan pendapat politik',
+      'Jaminan hak asasi dasar yang tidak dapat dikurangi dalam keadaan apa pun serta hak untuk bebas dari perlakuan diskriminatif',
     ],
-    correctIndex: 1,
+    correctIndex: 3,
     explanation:
-      'Nilai kerohanian mencakup segala sesuatu yang berguna bagi rohani/batin manusia, meliputi nilai kebenaran (rasio/akal), kebaikan moral (etis/kehendak), dan keindahan (estetis/rasa), selain nilai religius.',
+      'Pasal 28I menjamin *non-derogable rights* (seperti hak hidup, hak untuk tidak disiksa, kemerdekaan pikiran dan hati nurani, beragama, tidak diperbudak, diakui sebagai pribadi di hadapan hukum, dan tidak dituntut atas hukum berlaku surut) serta perlindungan dari diskriminasi.',
   },
 
-  // --- TRUE/FALSE (pancasila-078 .. pancasila-083) ---
+  // --- TRUE/FALSE (pancasila-078 .. pancasila-080) ---
   {
     id: 'pancasila-078',
     courseId: 'pancasila',
-    topic: 'Pancasila sebagai Sistem Filsafat',
+    topic: 'Sistem Pemerintahan, Lembaga Negara & HAM',
     type: 'true-false',
-    difficulty: 'mudah',
+    difficulty: 'sedang',
     instruction: 'Tentukan apakah pernyataan berikut Benar atau Salah.',
-    prompt: 'Evaluasi pernyataan mengenai dua dimensi filsafat berikut.',
+    prompt: 'Evaluasi pernyataan mengenai prinsip negara hukum pada Pasal 1 ayat (3) UUD NRI 1945.',
     statement:
-      'Filsafat sebagai *produk* merujuk pada kumpulan gagasan, teori, atau sistem nilai hasil perenungan filosofis, sedangkan filsafat sebagai *proses* merujuk pada aktivitas berpikir kritis untuk terus mencari kebenaran.',
+      'Sebagai negara hukum (*law supremacy*), seluruh warga negara termasuk pejabat tinggi negara wajib mematuhi hukum dan memiliki kedudukan yang sama di hadapan hukum (*equality before the law*).',
     correctAnswer: true,
     explanation:
-      'Benar. Keduanya merupakan dua sisi yang tidak terpisahkan dari filsafat: sebagai *proses* (berpikir mendalam) dan sebagai *produk* (sistem pemikiran yang tersusun sistematis).',
+      'Benar. Pasal 1 ayat (3) menegaskan Indonesia sebagai negara hukum sehingga supremasi hukum dan persamaan kedudukan di hadapan hukum berlaku tanpa pengecualian bagi seluruh rakyat maupun penyelenggara negara.',
   },
   {
     id: 'pancasila-079',
     courseId: 'pancasila',
-    topic: 'Pancasila sebagai Sistem Filsafat',
+    topic: 'Sistem Pemerintahan, Lembaga Negara & HAM',
     type: 'true-false',
-    difficulty: 'sedang',
+    difficulty: 'mudah',
     instruction: 'Tentukan apakah pernyataan berikut Benar atau Salah.',
-    prompt: 'Evaluasi pernyataan mengenai sifat kesatuan organis sila-sila Pancasila.',
+    prompt: 'Evaluasi pernyataan mengenai sifat putusan Mahkamah Konstitusi.',
     statement:
-      'Berdasarkan susunan organis, suatu negara tetap dapat disebut mengamalkan Pancasila secara utuh apabila hanya menerapkan sila Keadilan Sosial sambil menghapus sila Ketuhanan Yang Maha Esa.',
+      'Putusan Mahkamah Konstitusi atas sengketa hasil pemilihan umum maupun pengujian undang-undang terhadap UUD NRI 1945 dapat diajukan banding ke Mahkamah Agung apabila salah satu pihak tidak puas.',
     correctAnswer: false,
     explanation:
-      'Salah. Susunan organis (majemuk tunggal) menegaskan kelima sila tidak dapat dipisah-pisahkan; menghilangkan satu sila menghilangkan makna keutuhan Pancasila sebagai sistem.',
+      'Salah. Berdasarkan Pasal 24C ayat (1) UUD NRI 1945, putusan Mahkamah Konstitusi pada tingkat pertama dan terakhir bersifat final dan mengikat sehingga tidak ada upaya banding ke Mahkamah Agung.',
   },
   {
     id: 'pancasila-080',
     courseId: 'pancasila',
-    topic: 'Pancasila sebagai Sistem Filsafat',
+    topic: 'Sistem Pemerintahan, Lembaga Negara & HAM',
     type: 'true-false',
     difficulty: 'sedang',
     instruction: 'Tentukan apakah pernyataan berikut Benar atau Salah.',
-    prompt: 'Evaluasi pernyataan mengenai kaidah hierarkis-piramidal Pancasila.',
+    prompt: 'Evaluasi pernyataan mengenai batas pelaksanaan hak asasi manusia dalam konstitusi.',
     statement:
-      'Dalam susunan hierarkis-piramidal, Sila Persatuan Indonesia (Sila ke-3) didasari dan dijiwai oleh Sila ke-1 dan ke-2, serta mendasari dan menjiwai Sila ke-4 dan ke-5.',
-    correctAnswer: true,
+      'Berdasarkan Pasal 28J ayat (1)-(2), kebebasan berekspresi setiap warga negara bersifat mutlak tanpa batas sehingga tidak wajib menghormati hak asasi orang lain maupun pembatasan yang ditetapkan undang-undang.',
+    correctAnswer: false,
     explanation:
-      'Benar. Kaidah piramidal menempatkan setiap sila secara berjenjang: sila yang lebih awal mendasari/menjiwai sila berikutnya, dan sila berikutnya didasari/dijiwai sila sebelumnya.',
+      'Salah. Pasal 28J ayat (1) mewajibkan setiap orang menghormati HAM orang lain, dan ayat (2) mewajibkan setiap orang tunduk kepada pembatasan yang ditetapkan undang-undang demi menjamin pengakuan serta penghormatan hak orang lain dan ketertiban umum.',
   },
+
+  // --- MULTI-SELECT (pancasila-081 .. pancasila-083) ---
   {
     id: 'pancasila-081',
     courseId: 'pancasila',
-    topic: 'Pancasila sebagai Sistem Filsafat',
-    type: 'true-false',
+    topic: 'Sistem Pemerintahan, Lembaga Negara & HAM',
+    type: 'multi-select',
     difficulty: 'sedang',
-    instruction: 'Tentukan apakah pernyataan berikut Benar atau Salah.',
-    prompt: 'Evaluasi pernyataan mengenai hakikat manusia *monopluralis*.',
-    statement:
-      'Pada aspek kedudukan kodrat manusia *monopluralis*, manusia dipahami sebagai makhluk yang sepenuhnya terlepas dari Tuhan dan hanya tunduk pada dorongan jasmani.',
-    correctAnswer: false,
+    instruction: 'Pilih SEMUA kewenangan yang dimiliki Mahkamah Konstitusi (MK) menurut Pasal 24C UUD NRI 1945.',
+    prompt:
+      'Dari daftar berikut, manakah yang termasuk wewenang dan kewajiban konstitusional Mahkamah Konstitusi yang terdiri atas 9 hakim (3 usulan MA, 3 usulan DPR, 3 usulan Presiden)?',
+    options: [
+      'Menguji undang-undang terhadap UUD NRI 1945 (*judicial review*)',
+      'Memutus sengketa kewenangan lembaga negara yang kewenangannya diberikan UUD',
+      'Memeriksa laporan keuangan pemerintah daerah dan menyerahkan hasil auditnya ke DPRD',
+      'Memutus pembubaran partai politik dan perselisihan hasil pemilihan umum',
+      'Wajib memberi putusan atas pendapat DPR mengenai dugaan pelanggaran oleh Presiden/Wapres',
+    ],
+    correctIndices: [0, 1, 3, 4],
     explanation:
-      'Salah. Kedudukan kodrat manusia *monopluralis* memadukan posisi manusia sebagai makhluk pribadi yang berdiri sendiri sekaligus sebagai makhluk ciptaan Tuhan Yang Maha Esa.',
+      'Empat wewenang dan satu kewajiban MK mencakup uji UU terhadap UUD, sengketa kewenangan lembaga negara, pembubaran parpol, sengketa hasil pemilu, serta memutus pendapat DPR terkait pemakzulan Presiden/Wapres. Memeriksa keuangan negara adalah tugas BPK.',
   },
   {
     id: 'pancasila-082',
     courseId: 'pancasila',
-    topic: 'Pancasila sebagai Sistem Filsafat',
-    type: 'true-false',
+    topic: 'Sistem Pemerintahan, Lembaga Negara & HAM',
+    type: 'multi-select',
     difficulty: 'mudah',
-    instruction: 'Tentukan apakah pernyataan berikut Benar atau Salah.',
-    prompt: 'Evaluasi pernyataan mengenai cabang filsafat epistemologi dan metodologi.',
-    statement:
-      'Epistemologi membahas hakikat dan sumber pengetahuan, sedangkan metodologi membahas cara atau prosedur sistematis untuk memperoleh serta menguji pengetahuan tersebut.',
-    correctAnswer: true,
+    instruction: 'Pilih SEMUA ketentuan yang termasuk kewajiban dasar warga negara dalam UUD NRI 1945.',
+    prompt:
+      'Berbeda dengan hak warga negara, manakah ketentuan konstitusi berikut yang secara tegas merupakan kewajiban warga negara?',
+    options: [
+      'Menjunjung hukum dan pemerintahan tanpa pengecualian (Pasal 27 ayat (1))',
+      'Mendapatkan pekerjaan dan penghidupan yang layak (Pasal 27 ayat (2))',
+      'Ikut serta dalam upaya pembelaan negara (Pasal 27 ayat (3))',
+      'Membayar pajak dan pungutan lain yang bersifat memaksa berdasarkan UU (Pasal 23A)',
+      'Mengikuti pendidikan dasar (Pasal 31 ayat (2)) dan usaha pertahanan-keamanan (Pasal 30 ayat (1))',
+    ],
+    correctIndices: [0, 2, 3, 4],
     explanation:
-      'Benar. Epistemologi menyoroti "apa dan dari mana pengetahuan itu", sedangkan metodologi menyoroti "bagaimana langkah dan prosedur memperoleh pengetahuan secara sahih".',
+      'Pasal 27 ayat (1) kewajiban menjunjung hukum, Pasal 27 ayat (3) bela negara, Pasal 23A pajak, Pasal 30 ayat (1) hankam, dan Pasal 31 ayat (2) pendidikan dasar adalah kewajiban. Sedangkan Pasal 27 ayat (2) merupakan hak warga negara.',
   },
   {
     id: 'pancasila-083',
     courseId: 'pancasila',
-    topic: 'Pancasila sebagai Sistem Filsafat',
-    type: 'true-false',
+    topic: 'Sistem Pemerintahan, Lembaga Negara & HAM',
+    type: 'multi-select',
     difficulty: 'sedang',
-    instruction: 'Tentukan apakah pernyataan berikut Benar atau Salah.',
-    prompt: 'Evaluasi pernyataan mengenai contoh nilai material dalam aksiologi Pancasila.',
-    statement:
-      'Makanan bergizi, air minum bersih, dan tempat tinggal layak dikategorikan sebagai nilai material karena memenuhi kebutuhan jasmani manusia.',
-    correctAnswer: true,
+    instruction: 'Pilih SEMUA pernyataan yang tepat mengenai BPK, KY, KPU, dan Bank Indonesia.',
+    prompt:
+      'Evaluasi pernyataan mengenai kedudukan lembaga-lembaga negara pendukung sistem ketatanegaraan berikut. Manakah yang BENAR?',
+    options: [
+      'DPR memiliki tiga fungsi utama yaitu legislasi, audit keuangan daerah, dan memutus perkara kasasi',
+      'BPK terdiri dari 9 anggota bebas mandiri yang dipilih DPR dengan pertimbangan DPD dan melapor ke DPR, DPD, serta DPRD',
+      'KY bersifat mandiri dengan 7 anggota yang mengusulkan pengangkatan hakim agung serta menjaga kehormatan dan perilaku hakim',
+      'KPU adalah komisi pemilihan umum yang bersifat nasional, tetap, dan mandiri (Pasal 22E ayat (5))',
+      'Bank Indonesia berkedudukan sebagai bank sentral negara menurut Pasal 23D UUD NRI 1945',
+    ],
+    correctIndices: [1, 2, 3, 4],
     explanation:
-      'Benar. Nilai material merujuk pada segala sesuatu yang bermanfaat langsung bagi keberlangsungan unsur jasmani atau fisik manusia.',
+      'Profil BPK, KY, KPU, dan BI sesuai dengan UUD NRI 1945. Adapun tiga fungsi DPR adalah legislasi, anggaran, dan pengawasan (bukan audit keuangan daerah atau memutus kasasi yang merupakan tugas BPK dan MA).',
   },
 
-  // --- MULTI-SELECT (pancasila-084 .. pancasila-090) ---
+  // --- MATCHING (pancasila-084 .. pancasila-086) ---
   {
     id: 'pancasila-084',
     courseId: 'pancasila',
-    topic: 'Pancasila sebagai Sistem Filsafat',
-    type: 'multi-select',
-    difficulty: 'mudah',
-    instruction: 'Pilih SEMUA cabang utama filsafat yang tercantum dalam kajian filsafat.',
-    prompt:
-      'Manakah di antara bidang berikut yang termasuk enam cabang utama filsafat?',
-    options: [
-      'Metafisika dan Epistemologi',
-      'Metodologi dan Logika',
-      'Etika dan Estetika',
-      'Akuntansi Biaya dan Pemasaran Digital',
+    topic: 'Sistem Pemerintahan, Lembaga Negara & HAM',
+    type: 'matching',
+    difficulty: 'sedang',
+    instruction: 'Pasangkan setiap lembaga negara di kolom kiri dengan ciri keanggotaan atau kewenangan utamanya di kolom kanan.',
+    prompt: 'Cocokkan lembaga negara berikut dengan fungsi konstitusionalnya dalam sistem *checks and balances*.',
+    pairs: [
+      {
+        left: 'MPR (732 anggota: 580 DPR + 152 DPD)',
+        right: 'Mengubah dan menetapkan UUD, melantik serta memberhentikan Presiden/Wapres menurut UUD',
+      },
+      {
+        left: 'DPR (580 anggota)',
+        right: 'Fungsi legislasi, anggaran, dan pengawasan dengan hak interpelasi, angket, serta menyatakan pendapat',
+      },
+      {
+        left: 'MA (puncak 4 lingkungan peradilan)',
+        right: 'Mengadili tingkat kasasi serta menguji peraturan di bawah UU terhadap UU',
+      },
+      {
+        left: 'Presiden (kepala negara dan pemerintahan)',
+        right: 'Panglima tertinggi TNI, mengajukan RUU, menetapkan PP, serta menyatakan perang dengan persetujuan DPR',
+      },
     ],
-    correctIndices: [0, 1, 2],
     explanation:
-      'Enam cabang filsafat adalah Metafisika, Epistemologi, Metodologi, Logika, Etika, dan Estetika. Akuntansi biaya dan pemasaran digital adalah disiplin ilmu terapan bisnis, bukan cabang filsafat.',
+      'Setiap lembaga memiliki mandat konstitusional berbeda namun saling terkait: MPR (konstituen dan pelantikan), DPR (legislasi dan pengawasan), MA (puncak peradilan umum, agama, militer, TUN), dan Presiden (eksekutif).',
   },
   {
     id: 'pancasila-085',
     courseId: 'pancasila',
-    topic: 'Pancasila sebagai Sistem Filsafat',
-    type: 'multi-select',
-    difficulty: 'sedang',
-    instruction: 'Pilih SEMUA ciri yang harus dipenuhi agar sesuatu dapat disebut sebagai suatu sistem.',
-    prompt:
-      'Berdasarkan lima ciri sistem dalam kajian filsafat Pancasila, manakah pernyataan yang benar?',
-    options: [
-      'Merupakan suatu kesatuan dari bagian-bagian',
-      'Setiap bagian memiliki fungsi sendiri-sendiri',
-      'Bagian-bagian saling berhubungan dan saling ketergantungan',
-      'Seluruh bagian diarahkan untuk mencapai tujuan bersama dalam lingkungan yang kompleks',
-      'Bagian-bagian bekerja acak tanpa tujuan bersama agar tidak saling memengaruhi',
+    topic: 'Sistem Pemerintahan, Lembaga Negara & HAM',
+    type: 'matching',
+    difficulty: 'mudah',
+    instruction: 'Pasangkan setiap pasal HAM Bab XA UUD NRI 1945 di kolom kiri dengan cakupan hak yang dijaminnya di kolom kanan.',
+    prompt: 'Hubungkan pasal HAM berikut dengan substansi perlindungannya.',
+    pairs: [
+      {
+        left: 'Pasal 28A',
+        right: 'Hak untuk hidup serta mempertahankan hidup dan kehidupannya',
+      },
+      {
+        left: 'Pasal 28B',
+        right: 'Hak membentuk keluarga serta hak anak atas kelangsungan hidup, tumbuh, dan perlindungan dari kekerasan',
+      },
+      {
+        left: 'Pasal 28C',
+        right: 'Hak mengembangkan diri melalui pemenuhan kebutuhan dasar, pendidikan, ilmu pengetahuan, dan seni budaya',
+      },
+      {
+        left: 'Pasal 28D',
+        right: 'Hak atas pengakuan, jaminan, kepastian hukum yang adil, serta perlakuan sama di hadapan hukum',
+      },
     ],
-    correctIndices: [0, 1, 2, 3],
     explanation:
-      'Lima ciri sistem meliputi: kesatuan bagian-bagian, fungsi tiap bagian, saling hubungan dan ketergantungan, orientasi tujuan bersama, serta berlangsung dalam lingkungan yang kompleks.',
+      'Pasal 28A sampai 28D melindungi kebutuhan dasar eksistensi manusia secara berjenjang: hidup (28A), keluarga dan anak (28B), pengembangan diri (28C), serta kepastian dan persamaan hukum (28D).',
   },
   {
     id: 'pancasila-086',
     courseId: 'pancasila',
-    topic: 'Pancasila sebagai Sistem Filsafat',
-    type: 'multi-select',
+    topic: 'Sistem Pemerintahan, Lembaga Negara & HAM',
+    type: 'matching',
     difficulty: 'sedang',
-    instruction: 'Pilih SEMUA dimensi yang menyusun kodrat manusia sebagai makhluk *monopluralis*.',
-    prompt:
-      'Dalam dasar ontologis/antropologis Pancasila, tiga aspek kodrat manusia *monopluralis* terdiri atas...',
-    options: [
-      'Susunan kodrat: jasmani (raga) dan rohani (jiwa)',
-      'Sifat kodrat: makhluk individu dan makhluk sosial',
-      'Kedudukan kodrat: makhluk pribadi berdiri sendiri dan makhluk Tuhan YME',
-      'Status sosial: kelas penguasa tunggal dan kelas pekerja tanpa hak',
+    instruction: 'Pasangkan setiap pasal HAM Bab XA berikut dengan perlindungan spesifiknya.',
+    prompt: 'Hubungkan pasal 28E hingga 28H dengan hak warga negara yang relevan.',
+    pairs: [
+      {
+        left: 'Pasal 28E',
+        right: 'Kebebasan memeluk agama, meyakini kepercayaan, berserikat, berkumpul, dan mengeluarkan pendapat',
+      },
+      {
+        left: 'Pasal 28F',
+        right: 'Hak berkomunikasi serta mencari, memperoleh, memiliki, menyimpan, dan menyampaikan informasi',
+      },
+      {
+        left: 'Pasal 28G',
+        right: 'Hak perlindungan diri pribadi, keluarga, kehormatan, martabat, harta benda, dan rasa aman',
+      },
+      {
+        left: 'Pasal 28H',
+        right: 'Hak hidup sejahtera lahir batin, lingkungan hidup sehat, serta memperoleh pelayanan kesehatan',
+      },
     ],
-    correctIndices: [0, 1, 2],
     explanation:
-      'Manusia *monopluralis* memiliki kesatuan majemuk tunggal pada susunan kodrat (jasmani-rohani), sifat kodrat (individu-sosial), dan kedudukan kodrat (pribadi berdiri sendiri-makhluk Tuhan YME).',
+      'Pengelompokan pasal 28E-28H menjamin kebebasan sipil-agama (28E), akses informasi (28F), rasa aman dan martabat (28G), serta kesejahteraan dan kesehatan (28H).',
   },
+
+  // --- ORDERING (pancasila-087) ---
   {
     id: 'pancasila-087',
     courseId: 'pancasila',
-    topic: 'Pancasila sebagai Sistem Filsafat',
-    type: 'multi-select',
-    difficulty: 'sulit',
-    instruction: 'Pilih SEMUA unsur yang termasuk ke dalam cakupan nilai kerohanian dalam aksiologi Pancasila.',
-    prompt:
-      'Manakah di antara hal-hal berikut yang tergolong bagian dari nilai kerohanian?',
-    options: [
-      'Nilai kebenaran yang bersumber dari akal/rasio manusia',
-      'Nilai keindahan yang bersumber dari rasa dan apresiasi estetis',
-      'Nilai kebaikan atau moral yang bersumber dari kehendak etis manusia',
-      'Kemeja kerja tahan air yang berfungsi menunjang aktivitas kurir di lapangan',
+    topic: 'Sistem Pemerintahan, Lembaga Negara & HAM',
+    type: 'ordering',
+    difficulty: 'sedang',
+    instruction: 'Urutkan empat tonggak sejarah penguatan hukum HAM di Indonesia dari yang paling awal (#1) hingga yang paling akhir (#4).',
+    prompt: 'Susun kronologi kelembagaan dan regulasi HAM Indonesia berikut secara tepat.',
+    items: [
+      'Pembentukan Komnas HAM pada tahun 1993',
+      'Penerbitan TAP MPR No. XVII/MPR/1998 tentang Hak Asasi Manusia',
+      'Pengesahan Undang-Undang No. 39 Tahun 1999 tentang Hak Asasi Manusia',
+      'Perubahan Kedua UUD NRI 1945 tahun 2000 yang menambahkan Bab XA (Pasal 28A-28J)',
     ],
-    correctIndices: [0, 1, 2],
     explanation:
-      'Nilai kerohanian meliputi kebenaran (rasio), keindahan (rasa/estetis), kebaikan (moral/etis), serta religius (ketuhanan). Kemeja kerja tahan air tergolong nilai material/vital, bukan nilai kerohanian.',
+      'Penguatan HAM nasional bergerak berjenjang dari kelembagaan (Komnas HAM 1993), ketetapan politik (TAP MPR XVII/MPR/1998), payung undang-undang (UU No. 39 Tahun 1999), hingga konstitusionalisasi dalam Bab XA UUD NRI 1945 (2000).',
   },
+
+  // =========================================================================
+  // TOPIK 4: Lambang Negara, Amandemen & Aturan Peralihan (pancasila-088 .. pancasila-100)
+  // Distribusi: 4 mcq, 2 true-false, 3 multi-select, 2 matching, 2 ordering
+  // =========================================================================
+
+  // --- MCQ (pancasila-088 .. pancasila-091) ---
   {
     id: 'pancasila-088',
     courseId: 'pancasila',
-    topic: 'Pancasila sebagai Sistem Filsafat',
-    type: 'multi-select',
+    topic: 'Lambang Negara, Amandemen & Aturan Peralihan',
+    type: 'mcq',
     difficulty: 'sedang',
-    instruction: 'Pilih SEMUA implikasi logis dari susunan organis (majemuk tunggal) Pancasila.',
+    instruction: 'Pilih satu jawaban yang paling tepat berdasarkan Bab XV UUD NRI 1945 dan UU No. 24 Tahun 2009.',
     prompt:
-      'Apabila Pancasila dipahami secara organis sebagai kesatuan majemuk tunggal, konsekuensi manakah yang berlaku?',
+      'Sebuah perusahaan ritel mencetak logo Bendera Sang Merah Putih dengan tambahan slogan iklan di bagian tengahnya untuk mempromosikan diskon musiman. Sementara itu, di kota lain seseorang sengaja merusak dan merobek lambang Garuda Pancasila dalam sebuah aksi vandalisme. Bagaimana perbedaan sanksi pidana menurut UU No. 24 Tahun 2009 untuk kedua perbuatan tersebut?',
     options: [
-      'Tidak ada satu sila pun yang boleh dihilangkan dari kesatuan Pancasila',
-      'Pelaksanaan Sila Demokrasi (ke-4) tidak boleh bertentangan dengan nilai Kemanusiaan (ke-2)',
-      'Persatuan Indonesia (ke-3) harus dimaknai selaras dengan Ketuhanan, Kemanusiaan, Demokrasi, dan Keadilan Sosial',
-      'Setiap daerah boleh memilih dua sila favorit dan mengabaikan tiga sila sisanya',
+      'Keduanya sama-sama hanya dikenai sanksi teguran administratif tanpa ancaman pidana',
+      'Memakai bendera untuk iklan atau mencoret-coretnya diancam pidana penjara maks 1 tahun atau denda maks Rp100 juta (Pasal 67), sedangkan menodai atau merusak lambang negara diancam pidana penjara maks 5 tahun atau denda maks Rp500 juta',
+      'Memakai bendera untuk iklan dihukum maks 5 tahun penjara, sedangkan merusak Garuda Pancasila hanya didenda administratif',
+      'Keduanya dibebaskan dari hukum apabila dilakukan untuk tujuan komersial dalam negeri',
     ],
-    correctIndices: [0, 1, 2],
+    correctIndex: 1,
     explanation:
-      'Kesatuan majemuk tunggal menegaskan kelima sila tak terpisahkan dan tak saling bertentangan; memilih sebagian sila dan mengabaikan sisanya merusak hakikat Pancasila.',
+      'UU No. 24 Tahun 2009 membedakan tingkat ancaman pidana: tindakan merusak atau menghina simbol negara secara berat (bendera Pasal 66, Garuda Pancasila) diancam maks 5 tahun atau Rp500 juta, sedangkan penyalahgunaan iklan/coretan bendera (Pasal 67), logo rusak (Pasal 69), atau mengubah nada/komersialisasi lagu kebangsaan (Pasal 70) diancam maks 1 tahun atau Rp100 juta.',
   },
   {
     id: 'pancasila-089',
     courseId: 'pancasila',
-    topic: 'Pancasila sebagai Sistem Filsafat',
-    type: 'multi-select',
+    topic: 'Lambang Negara, Amandemen & Aturan Peralihan',
+    type: 'mcq',
     difficulty: 'sulit',
-    instruction: 'Pilih SEMUA aspek yang dikaji dalam dasar epistemologis Pancasila.',
+    instruction: 'Pilih satu jawaban yang paling tepat berdasarkan ketentuan prosedur Pasal 37 UUD NRI 1945.',
     prompt:
-      'Kajian epistemologi Pancasila menyoroti persoalan-persoalan dasar berikut:',
+      'Dengan jumlah anggota MPR sebanyak 732 orang, sebuah kelompok anggota ingin mengusulkan perubahan satu pasal UUD NRI 1945. Agar usul dapat diagendakan, sidang sah mengambil keputusan, dan perubahan pasal resmi disahkan sesuai Pasal 37 ayat (1), (3), dan (4), syarat berjenjang yang wajib dipenuhi adalah...',
     options: [
-      'Sumber pengetahuan yang digali dari pengalaman sejarah, budaya, dan kehidupan bangsa',
-      'Objek serta susunan sistematis pengetahuan dalam Pancasila',
-      'Keterkaitan pengetahuan dengan kerangka moralitas kodrat manusia dan moralitas religius',
-      'Penghapusan seluruh pertimbangan etis demi mengejar efisiensi semata',
+      'Usul oleh minimal 1/3 anggota MPR, sidang dihadiri minimal 2/3 anggota MPR, dan putusan disetujui oleh sekurang-kurangnya lima puluh persen ditambah satu anggota dari seluruh anggota MPR',
+      'Usul oleh minimal 1/2 anggota MPR, sidang dihadiri minimal 1/2 anggota MPR, dan putusan disetujui oleh 1/3 anggota yang hadir',
+      'Usul oleh Presiden seorang diri, sidang dihadiri seluruh anggota DPR saja, dan putusan disahkan oleh Mahkamah Konstitusi',
+      'Usul oleh 1/4 anggota DPD, sidang dihadiri 2/3 anggota MPR, dan putusan disetujui 50% anggota yang hadir saat itu',
     ],
-    correctIndices: [0, 1, 2],
+    correctIndex: 0,
     explanation:
-      'Epistemologi Pancasila mengkaji sumber, objek, dan susunan pengetahuan Pancasila serta menuntut keselarasan pengetahuan dengan moralitas kodrat manusia dan moralitas religius.',
+      'Sesuai Pasal 37 UUD NRI 1945: usul minimal 1/3 anggota MPR (Ayat 1), tertulis dengan pasal dan alasan (Ayat 2), kuorum sidang minimal 2/3 anggota MPR (Ayat 3), putusan perubahan pasal dilakukan dengan persetujuan sekurang-kurangnya lima puluh persen ditambah satu anggota dari seluruh anggota MPR (Ayat 4), serta bentuk NKRI tidak dapat diubah (Ayat 5).',
   },
   {
     id: 'pancasila-090',
     courseId: 'pancasila',
-    topic: 'Pancasila sebagai Sistem Filsafat',
-    type: 'multi-select',
-    difficulty: 'sedang',
-    instruction: 'Pilih SEMUA contoh benda atau sarana yang tergolong nilai vital.',
+    topic: 'Lambang Negara, Amandemen & Aturan Peralihan',
+    type: 'mcq',
+    difficulty: 'sulit',
+    instruction: 'Pilih satu jawaban yang paling tepat mengenai substansi kronologi Perubahan UUD NRI 1945.',
     prompt:
-      'Di lingkungan perguruan tinggi, manakah yang termasuk contoh *nilai vital* dalam aksiologi Pancasila?',
+      'Lahirnya Dewan Perwakilan Daerah (DPD), Komisi Pemilihan Umum (KPU), Komisi Yudisial (KY), Mahkamah Konstitusi (MK), serta penegasan Indonesia sebagai negara hukum dalam Pasal 1 ayat (3) merupakan bagian dari gelombang amandemen...',
     options: [
-      'Perangkat lunak simulasi teknik untuk menunjang kegiatan praktikum mahasiswa',
-      'Peralatan laboratorium kimia yang digunakan dalam kegiatan penelitian',
-      'Kendaraan operasional kampus untuk mendukung aktivitas pengabdian masyarakat',
-      'Keyakinan batin tentang kejujuran ilmiah dan kebenaran data',
+      'Perubahan Pertama (Oktober 1999)',
+      'Perubahan Kedua (18 Agustus 2000)',
+      'Perubahan Ketiga (9 November 2001)',
+      'Perubahan Keempat (10 Agustus 2002)',
     ],
-    correctIndices: [0, 1, 2],
+    correctIndex: 2,
     explanation:
-      'Nilai vital adalah sarana yang berguna bagi aktivitas atau kegiatan manusia (perangkat lunak, alat lab, kendaraan). Kejujuran ilmiah dan kebenaran data merupakan nilai kerohanian (kebenaran dan moral).',
+      'Perubahan Ketiga (9 November 2001) menata ulang arsitektur lembaga negara secara besar-besaran: negara hukum Pasal 1 ayat (3), pemilihan Presiden langsung dan pemakzulan, DPD (22C-22D), KPU (22E), BPK (23E-23G), serta MA/KY/MK (24-24C).',
   },
-
-  // --- MATCHING (pancasila-091 .. pancasila-096) ---
   {
     id: 'pancasila-091',
     courseId: 'pancasila',
-    topic: 'Pancasila sebagai Sistem Filsafat',
-    type: 'matching',
-    difficulty: 'mudah',
-    instruction: 'Pasangkan setiap cabang filsafat di kolom kiri dengan objek kajian utamanya di kolom kanan.',
-    prompt: 'Hubungkan empat cabang filsafat berikut dengan fokus kajian yang tepat.',
-    pairs: [
-      { left: 'Metafisika', right: 'Hakikat realitas dan keberadaan segala sesuatu di balik gejala fisik' },
-      { left: 'Epistemologi', right: 'Hakikat, sumber, batasan, dan validitas pengetahuan manusia' },
-      { left: 'Logika', right: 'Kaidah berpikir lurus dan penarikan kesimpulan yang sahih' },
-      { left: 'Estetika', right: 'Hakikat keindahan, nilai seni, dan pengalaman apresiasi rasa' },
+    topic: 'Lambang Negara, Amandemen & Aturan Peralihan',
+    type: 'mcq',
+    difficulty: 'sedang',
+    instruction: 'Pilih satu jawaban yang paling tepat mengenai fungsi Aturan Peralihan dan Aturan Tambahan.',
+    prompt:
+      'Ketika UUD NRI 1945 diamandemen pada tahun 2002, lembaga baru seperti Mahkamah Konstitusi belum langsung berdiri pada hari pengesahan. Untuk mencegah timbulnya kekosongan hukum (*rechtsvacuum*) selama masa transisi hingga MK dibentuk paling lambat 17 Agustus 2003, instrumen konstitusi yang berperan langsung adalah...',
+    options: [
+      'Pembukaan UUD 1945 alinea pertama',
+      'Aturan Peralihan sebagai jembatan antara aturan lama dan baru untuk menjamin kepastian hukum masa transisi',
+      'Ketentuan pidana dalam UU No. 24 Tahun 2009 tentang lambang negara',
+      'Konvensi ketatanegaraan tentang pidato tahunan 16 Agustus',
     ],
+    correctIndex: 1,
     explanation:
-      'Metafisika membahas hakikat keberadaan, epistemologi membahas sumber/validitas pengetahuan, logika membahas kesahihan berpikir, dan estetika membahas keindahan serta seni.',
+      'Aturan Peralihan berfungsi menjembatani hukum lama menuju tatanan baru, mencegah kekosongan hukum (*rechtsvacuum*), menjaga kepastian hukum, dan memberikan batas waktu transisi (termasuk tenggat pembentukan MK paling lambat 17 Agustus 2003).',
   },
+
+  // --- TRUE/FALSE (pancasila-092 .. pancasila-093) ---
   {
     id: 'pancasila-092',
     courseId: 'pancasila',
-    topic: 'Pancasila sebagai Sistem Filsafat',
-    type: 'matching',
-    difficulty: 'sedang',
-    instruction: 'Pasangkan setiap dasar kesatuan filsafati Pancasila di kolom kiri dengan pertanyaan utamanya di kolom kanan.',
-    prompt: 'Hubungkan tiga dasar filsafati Pancasila dan konsep pendukungnya secara tepat.',
-    pairs: [
-      { left: 'Dasar Ontologis / Antropologis', right: 'Hakikat manusia sebagai pendukung pokok Pancasila yang bersifat *monopluralis*' },
-      { left: 'Dasar Epistemologis', right: 'Sumber, objek, susunan pengetahuan, dan kerangka moralitas kodrat serta religius' },
-      { left: 'Dasar Aksiologis', right: 'Kajian nilai material, nilai vital, dan nilai kerohanian dalam Pancasila' },
-      { left: 'Susunan Organis', right: 'Kesatuan majemuk tunggal kelima sila yang tak terpisahkan dan tak bertentangan' },
-    ],
+    topic: 'Lambang Negara, Amandemen & Aturan Peralihan',
+    type: 'true-false',
+    difficulty: 'mudah',
+    instruction: 'Tentukan apakah pernyataan berikut Benar atau Salah.',
+    prompt: 'Evaluasi pernyataan mengenai ketentuan Pasal 37 ayat (5) UUD NRI 1945.',
+    statement:
+      'Apabila seluruh anggota MPR menghadiri sidang dan memberikan suara setuju secara bulat, MPR tetap tidak dapat mengubah ketentuan mengenai bentuk Negara Kesatuan Republik Indonesia (NKRI).',
+    correctAnswer: true,
     explanation:
-      'Ontologis/antropologis menyoroti subjek manusia *monopluralis*, epistemologis menyoroti sumber dan susunan pengetahuan bermoral, aksiologis menyoroti sistem nilai, dan organis menegaskan keutuhan kelima sila.',
+      'Benar. Pasal 37 ayat (5) secara mutlak mengunci bahwa khusus mengenai bentuk Negara Kesatuan Republik Indonesia tidak dapat dilakukan perubahan, berapa pun jumlah suara yang mendukung.',
   },
   {
     id: 'pancasila-093',
     courseId: 'pancasila',
-    topic: 'Pancasila sebagai Sistem Filsafat',
-    type: 'matching',
+    topic: 'Lambang Negara, Amandemen & Aturan Peralihan',
+    type: 'true-false',
     difficulty: 'sedang',
-    instruction: 'Pasangkan setiap kategori nilai aksiologis di kolom kiri dengan contoh konkretnya di kolom kanan.',
-    prompt: 'Cocokkan jenis nilai aksiologis Pancasila berikut dengan contoh yang tepat.',
-    pairs: [
-      { left: 'Nilai Material', right: 'Bahan pangan sehat, pakaian layak, dan air bersih bagi kebutuhan fisik' },
-      { left: 'Nilai Vital', right: 'Alat kerja, komputer riset, dan sarana transportasi penunjang kegiatan' },
-      { left: 'Nilai Kebenaran (Kerohanian)', right: 'Hasil penelitian ilmiah yang jujur, objektif, dan teruji rasional' },
-      { left: 'Nilai Keindahan (Kerohanian)', right: 'Karya musik, arsitektur tradisional, dan seni pertunjukan yang harmonis' },
-    ],
+    instruction: 'Tentukan apakah pernyataan berikut Benar atau Salah.',
+    prompt: 'Evaluasi pernyataan mengenai makna simbolik Bendera Negara dan Garuda Pancasila.',
+    statement:
+      'Ukuran resmi Bendera Sang Merah Putih memiliki rasio lebar tiga perempat dari panjangnya, sedangkan jumlah helai bulu pada leher Garuda Pancasila melambangkan tahun kemerdekaan yakni 19 helai.',
+    correctAnswer: false,
     explanation:
-      'Nilai material memenuhi kebutuhan fisik, nilai vital menunjang aktivitas, sedangkan kebenaran (rasio) dan keindahan (estetis) merupakan bagian dari nilai kerohanian.',
+      'Salah. Rasio resmi Bendera Sang Merah Putih adalah lebar dua pertiga (2/3) dari panjangnya. Pada Garuda Pancasila, jumlah bulu melambangkan 17 Agustus 1945: 17 helai sayap, 8 helai ekor, 19 helai pangkal ekor, dan 45 helai di leher.',
   },
+
+  // --- MULTI-SELECT (pancasila-094 .. pancasila-096) ---
   {
     id: 'pancasila-094',
     courseId: 'pancasila',
-    topic: 'Pancasila sebagai Sistem Filsafat',
-    type: 'matching',
+    topic: 'Lambang Negara, Amandemen & Aturan Peralihan',
+    type: 'multi-select',
     difficulty: 'sedang',
-    instruction: 'Pasangkan setiap dimensi manusia *monopluralis* di kolom kiri dengan pasangan unsurnya di kolom kanan.',
-    prompt: 'Hubungkan tiga dimensi kodrat manusia *monopluralis* dengan komponen pembentuknya.',
-    pairs: [
-      { left: 'Susunan kodrat', right: 'Kesatuan unsur jasmani (raga) dan rohani (jiwa)' },
-      { left: 'Sifat kodrat', right: 'Kesatuan makhluk individu dan makhluk sosial' },
-      { left: 'Kedudukan kodrat', right: 'Kesatuan makhluk pribadi berdiri sendiri dan makhluk Tuhan YME' },
-      { left: 'Makna *monopluralis*', right: 'Satu kesatuan utuh yang tersusun dari unsur-unsur majemuk tak terpisah' },
+    instruction: 'Pilih SEMUA faktor yang menjadi alasan utama dilakukannya amandemen UUD 1945.',
+    prompt:
+      'Mengapa MPR memandang perlu melakukan perubahan terhadap Batang Tubuh UUD 1945 pada era reformasi?',
+    options: [
+      'Kurangnya mekanisme saling mengawasi dan mengimbangi (*checks and balances*) antarlembaga negara',
+      'Kekuasaan Presiden yang terlalu besar dan rentan disalahgunakan tanpa pembatasan masa jabatan tegas',
+      'Keinginan mengganti dasar negara Pancasila dan bentuk Negara Kesatuan Republik Indonesia',
+      'Banyak pasal yang terlalu luwes dan multitafsir sehingga mudah ditafsirkan sepihak oleh penguasa',
+      'Terbatasnya jaminan hak asasi manusia secara eksplisit dalam batang tubuh sebelumnya',
     ],
+    correctIndices: [0, 1, 3, 4],
     explanation:
-      'Manusia *monopluralis* bersifat tunggal sekaligus majemuk: jasmani-rohani (susunan), individu-sosial (sifat), serta pribadi berdiri sendiri-makhluk Tuhan YME (kedudukan).',
+      'Empat alasan utama amandemen adalah lemahnya *checks and balances*, dominasi kekuasaan Presiden, sifat pasal yang multitafsir, serta minimnya jaminan HAM. Pancasila dalam Pembukaan dan bentuk NKRI justru disepakati tetap dipertahankan.',
   },
   {
     id: 'pancasila-095',
     courseId: 'pancasila',
-    topic: 'Pancasila sebagai Sistem Filsafat',
-    type: 'matching',
+    topic: 'Lambang Negara, Amandemen & Aturan Peralihan',
+    type: 'multi-select',
     difficulty: 'sulit',
-    instruction: 'Pasangkan setiap konsep filsafat di kolom kiri dengan contoh penerapannya di kolom kanan.',
-    prompt: 'Cocokkan istilah kunci Bab 3 berikut dengan manifestasinya dalam kehidupan berbangsa.',
-    pairs: [
-      { left: 'Filsafat sebagai Produk', right: 'Rumusan sistematis lima sila Pancasila sebagai pandangan hidup bangsa' },
-      { left: 'Filsafat sebagai Proses', right: 'Diskusi kritis warga dalam menguji keadilan suatu rancangan kebijakan publik' },
-      { left: 'Metodologi', right: 'Langkah dan prosedur ilmiah terstruktur saat melakukan penelitian sosial' },
-      { left: 'Etika (cabang filsafat)', right: 'Kajian moral mengenai baik-buruk tindakan manusia dalam kehidupan bersama' },
+    instruction: 'Pilih SEMUA prinsip yang termasuk dalam lima Kesepakatan Dasar MPR saat melakukan amandemen UUD NRI 1945.',
+    prompt:
+      'Agar perubahan konstitusi tetap menjaga jati diri bangsa dan ketertiban naskah hukum, lima kesepakatan dasar apa saja yang disetujui MPR?',
+    options: [
+      'Tidak mengubah Pembukaan UUD 1945 dan tetap mempertahankan bentuk NKRI',
+      'Mempertegas sistem pemerintahan presidensial',
+      'Menghapus seluruh naskah asli UUD 1945 lalu menerbitkan konstitusi baru dari nol',
+      'Memasukkan hal-hal normatif dalam Penjelasan ke dalam pasal-pasal Batang Tubuh',
+      'Melakukan perubahan dengan cara adendum (melampirkan perubahan tanpa menghilangkan naskah asli)',
     ],
+    correctIndices: [0, 1, 3, 4],
     explanation:
-      'Produk menunjuk hasil sistem pemikiran, proses menunjuk aktivitas berpikir kritis, metodologi menunjuk cara/prosedur ilmiah, dan etika mengkaji moralitas tindakan.',
+      'Lima kesepakatan dasar MPR: (1) tidak mengubah Pembukaan, (2) mempertahankan NKRI, (3) mempertegas sistem presidensial, (4) melebur Penjelasan normatif ke pasal-pasal, dan (5) menggunakan sistem adendum sehingga naskah asli tetap utuh secara historis.',
   },
   {
     id: 'pancasila-096',
     courseId: 'pancasila',
-    topic: 'Pancasila sebagai Sistem Filsafat',
-    type: 'matching',
-    difficulty: 'sulit',
-    instruction: 'Pasangkan setiap pernyataan kaidah hierarkis-piramidal di kolom kiri dengan sila yang sesuai di kolom kanan.',
-    prompt: 'Tentukan kedudukan setiap sila dalam struktur hierarkis-piramidal Pancasila.',
-    pairs: [
-      { left: 'Dasar paling luas yang meliputi dan menjiwai seluruh sila lainnya', right: 'Sila ke-1: Ketuhanan Yang Maha Esa' },
-      { left: 'Dijiwai Sila ke-1 serta menjiwai Sila ke-3, ke-4, dan ke-5', right: 'Sila ke-2: Kemanusiaan yang Adil dan Beradab' },
-      { left: 'Dijiwai Sila ke-1 sampai ke-3 serta menjiwai Sila ke-5', right: 'Sila ke-4: Kerakyatan yang Dipimpin oleh Hikmat Kebijaksanaan' },
-      { left: 'Puncak piramida yang didasari dan dijiwai Sila ke-1 sampai ke-4', right: 'Sila ke-5: Keadilan Sosial bagi Seluruh Rakyat Indonesia' },
+    topic: 'Lambang Negara, Amandemen & Aturan Peralihan',
+    type: 'multi-select',
+    difficulty: 'sedang',
+    instruction: 'Pilih SEMUA substansi yang disahkan dalam Perubahan Keempat UUD NRI 1945 (10 Agustus 2002).',
+    prompt:
+      'Manakah di antara pembaruan konstitusional berikut yang merupakan hasil Perubahan Keempat pada tahun 2002?',
+    options: [
+      'Susunan keanggotaan MPR terdiri atas DPR dan DPD (Pasal 2 ayat (1)) serta penghapusan DPA',
+      'Penambahan Bab XA tentang Hak Asasi Manusia (Pasal 28A-28J)',
+      'Keberadaan bank sentral Bank Indonesia dalam Pasal 23D',
+      'Prioritas anggaran pendidikan minimal 20% dan kebudayaan (Pasal 31-32) serta perekonomian/kesejahteraan sosial (Pasal 33-34)',
+      'Penyempurnaan Pasal 37 beserta Aturan Peralihan dan Aturan Tambahan',
     ],
+    correctIndices: [0, 2, 3, 4],
     explanation:
-      'Dalam bentuk piramida, Sila ke-1 menempati basis terluas yang menjiwai sila-sila di atasnya, berlanjut berjenjang hingga Sila ke-5 sebagai puncak tujuan yang dijiwai keempat sila sebelumnya.',
+      'Perubahan Keempat (10 Agustus 2002) menuntaskan reformasi konstitusi terkait komposisi MPR, penghapusan DPA, Bank Indonesia, pendidikan dan kesejahteraan sosial, Pasal 37, serta Aturan Peralihan/Tambahan. Bab XA HAM disahkan pada Perubahan Kedua (18 Agustus 2000).',
   },
 
-  // --- ORDERING (pancasila-097 .. pancasila-100) ---
+  // --- MATCHING (pancasila-097 .. pancasila-098) ---
   {
     id: 'pancasila-097',
     courseId: 'pancasila',
-    topic: 'Pancasila sebagai Sistem Filsafat',
-    type: 'ordering',
+    topic: 'Lambang Negara, Amandemen & Aturan Peralihan',
+    type: 'matching',
     difficulty: 'mudah',
-    instruction: 'Susunlah urutan sila Pancasila dari dasar/basis terluas (#1) hingga puncak piramida (#5) sesuai susunan hierarkis-piramidal.',
-    prompt: 'Urutkan kelima sila berikut berdasarkan kaidah saling mendasari dan menjiwai dari bawah (#1) ke puncak (#5).',
-    items: [
-      'Ketuhanan Yang Maha Esa',
-      'Kemanusiaan yang Adil dan Beradab',
-      'Persatuan Indonesia',
-      'Kerakyatan yang Dipimpin oleh Hikmat Kebijaksanaan dalam Permusyawaratan/Perwakilan',
-      'Keadilan Sosial bagi Seluruh Rakyat Indonesia',
+    instruction: 'Pasangkan setiap pasal Bab XV UUD NRI 1945 di kolom kiri dengan simbol negara dan ketentuannya di kolom kanan.',
+    prompt: 'Cocokkan identitas resmi negara menurut Bab XV UUD NRI 1945 dan UU No. 24 Tahun 2009.',
+    pairs: [
+      {
+        left: 'Pasal 35 (Bendera Sang Merah Putih)',
+        right: 'Merah berarti keberanian/jasmani, putih berarti kesucian/rohani; rasio lebar 2/3 panjang; dikibarkan matahari terbit hingga terbenam',
+      },
+      {
+        left: 'Pasal 36 (Bahasa Indonesia)',
+        right: 'Bahasa resmi negara di tengah lebih dari 700 bahasa daerah; wajib dalam dokumen resmi, pidato kenegaraan, dan pendidikan',
+      },
+      {
+        left: 'Pasal 36A (Garuda Pancasila dan Bhinneka Tunggal Ika)',
+        right: 'Semboyan dari kakawin Sutasoma; bulu 17-8-19-45; perisai 5 sila dengan garis khatulistiwa',
+      },
+      {
+        left: 'Pasal 36B (Lagu Indonesia Raya)',
+        right: 'Wajib dihormati dengan berdiri tegak sikap hormat; mengubah nada atau mengomersialkan terancam pidana maks 1 tahun / Rp100 juta',
+      },
     ],
     explanation:
-      'Urutan hierarkis-piramidal tidak dapat dibalik: Sila ke-1 menjadi basis terluas yang menjiwai sila-sila berikutnya, dan Sila ke-5 menjadi puncak yang didasari serta dijiwai keempat sila sebelumnya.',
+      'Bab XV UUD NRI 1945 (Pasal 35, 36, 36A, 36B, dan 36C yang mendelegasikan pengaturan ke undang-undang) mengukuhkan simbol pemersatu bangsa yang diatur lebih rinci dalam UU No. 24 Tahun 2009.',
   },
   {
     id: 'pancasila-098',
     courseId: 'pancasila',
-    topic: 'Pancasila sebagai Sistem Filsafat',
-    type: 'ordering',
+    topic: 'Lambang Negara, Amandemen & Aturan Peralihan',
+    type: 'matching',
     difficulty: 'sedang',
-    instruction: 'Susunlah tingkatan nilai dalam aksiologi Pancasila dari yang paling menyangkut kebutuhan jasmani dasar (#1) hingga nilai tertinggi yang menyentuh dimensi rohani/batin (#4).',
-    prompt: 'Urutkan kategori nilai berikut dari tingkatan jasmani-praktis ke tingkatan rohani-transendental.',
-    items: [
-      'Nilai material (kebutuhan fisik/jasmani seperti pangan dan papan)',
-      'Nilai vital (sarana dan alat penunjang aktivitas/kegiatan manusia)',
-      'Nilai kerohanian insani (kebenaran akal, keindahan estetis, kebaikan moral)',
-      'Nilai religius (nilai kerohanian tertinggi yang bersumber dari ketuhanan)',
+    instruction: 'Pasangkan setiap tahap Perubahan UUD NRI 1945 di kolom kiri dengan fokus utamanya di kolom kanan.',
+    prompt: 'Hubungkan kronologi empat kali amandemen dengan materi inti yang disahkannya.',
+    pairs: [
+      {
+        left: 'Perubahan Pertama (Oktober 1999)',
+        right: 'Pembatasan kekuasaan Presiden (maks 2 periode @ 5 tahun), pertimbangan DPR/MA, dan penguatan DPR membentuk UU',
+      },
+      {
+        left: 'Perubahan Kedua (18 Agustus 2000)',
+        right: 'Pemda (18), DPR (19/20A), wilayah negara (25A), Bab XA HAM (28A-28J), hankam (30), dan lambang negara (36A-36C)',
+      },
+      {
+        left: 'Perubahan Ketiga (9 November 2001)',
+        right: 'Negara hukum (1(3)), pemilu Presiden langsung, pemakzulan, DPD (22C-22D), KPU, BPK, serta MA/KY/MK',
+      },
+      {
+        left: 'Perubahan Keempat (10 Agustus 2002)',
+        right: 'MPR=DPR+DPD, hapus DPA, BI (23D), pendidikan 20% dan kesos (31-34), Pasal 37, Aturan Peralihan dan Tambahan',
+      },
     ],
     explanation:
-      'Secara aksiologis, pemenuhan nilai berkembang dari jasmani dasar (material), alat aktivitas (vital), pengembangan akal-rasa-moral (kerohanian insani), menuju nilai religius tertinggi.',
+      'Memahami fokus tiap gelombang amandemen (1999, 2000, 2001, 2002) menunjukkan rancangan bertahap dari pembatasan eksekutif, jaminan HAM dan otonomi, restrukturisasi lembaga negara, hingga penyempurnaan akhir.',
   },
+
+  // --- ORDERING (pancasila-099 .. pancasila-100) ---
   {
     id: 'pancasila-099',
     courseId: 'pancasila',
-    topic: 'Pancasila sebagai Sistem Filsafat',
+    topic: 'Lambang Negara, Amandemen & Aturan Peralihan',
     type: 'ordering',
-    difficulty: 'sedang',
-    instruction: 'Susunlah alur logis keterkaitan tiga cabang filsafat berikut dalam membangun pengetahuan yang bertanggung jawab.',
-    prompt: 'Urutkan peran cabang filsafat dari hakikat pengetahuan (#1) hingga penilaian moral penerapannya (#4).',
+    difficulty: 'mudah',
+    instruction: 'Urutkan empat tahapan resmi perubahan pasal-pasal UUD NRI 1945 berdasarkan Pasal 37 ayat (1) hingga ayat (4) dari langkah awal (#1) sampai penetapan putusan (#4).',
+    prompt: 'Susun prosedur konstitusional amandemen UUD NRI 1945 secara berurutan.',
     items: [
-      'Epistemologi: menetapkan sumber, objek, dan batas pengetahuan yang sah',
-      'Metodologi: merancang cara dan prosedur sistematis untuk meneliti objek tersebut',
-      'Logika: menguji konsistensi penalaran dan kesahihan kesimpulan',
-      'Etika: menilai baik-buruk dampak penerapan pengetahuan bagi kehidupan manusia',
+      'Usul perubahan pasal diagendakan apabila diajukan oleh sekurang-kurangnya 1/3 dari jumlah anggota MPR',
+      'Usul perubahan diajukan secara tertulis dan menunjukkan dengan jelas bagian yang diusulkan serta alasannya',
+      'Sidang MPR untuk mengubah pasal-pasal dihadiri oleh sekurang-kurangnya 2/3 dari jumlah anggota MPR',
+      'Putusan perubahan pasal dilakukan dengan persetujuan sekurang-kurangnya lima puluh persen ditambah satu anggota dari seluruh anggota MPR',
     ],
     explanation:
-      'Pengetahuan berawal dari pertanyaan sumber/validitas (epistemologi), diteliti melalui prosedur sistematis (metodologi), diuji ketepatan penalarannya (logika), lalu diarahkan manfaat moralnya (etika).',
+      'Urutan ketat pada Pasal 37 ayat (1)-(4) menjamin amandemen dilakukan secara matang, transparan, dan didukung representasi luas. Ayat (5) melengkapi dengan larangan mutlak mengubah bentuk NKRI.',
   },
   {
     id: 'pancasila-100',
     courseId: 'pancasila',
-    topic: 'Pancasila sebagai Sistem Filsafat',
+    topic: 'Lambang Negara, Amandemen & Aturan Peralihan',
     type: 'ordering',
-    difficulty: 'sulit',
-    instruction: 'Susunlah alur keterpaduan tiga dasar kesatuan filsafati Pancasila dari subjek manusia hingga perwujudan sistem nilai di masyarakat.',
-    prompt: 'Urutkan urutan logis kajian filsafat Pancasila dimulai dari dasar keberadaan subjek pendukungnya (#1 ke #3).',
+    difficulty: 'sedang',
+    instruction: 'Urutkan empat gelombang amandemen UUD NRI 1945 dari yang paling awal (#1) hingga yang paling akhir (#4) sesuai waktu pengesahannya.',
+    prompt: 'Susun kronologi keempat perubahan UUD NRI 1945 beserta fokus kuncinya.',
     items: [
-      'Dasar Ontologis / Antropologis: memahami manusia *monopluralis* sebagai pendukung pokok Pancasila',
-      'Dasar Epistemologis: merumuskan sumber, susunan pengetahuan, serta kerangka moralitas kodrat dan religius',
-      'Dasar Aksiologis: mewujudkan nilai material, vital, dan kerohanian dalam kehidupan nyata bangsa',
+      'Oktober 1999: membatasi masa jabatan Presiden maksimal 2 periode dan memperkuat peran DPR membentuk UU',
+      '18 Agustus 2000: menambahkan Bab XA HAM, otonomi daerah, wilayah negara, hankam, dan identitas nasional',
+      '9 November 2001: menegaskan negara hukum, pemilu Presiden langsung, serta membentuk DPD, KPU, KY, dan MK',
+      '10 Agustus 2002: menyatukan MPR (DPR+DPD), menghapus DPA, mengatur BI, anggaran pendidikan 20%, serta Aturan Peralihan dan Tambahan',
     ],
     explanation:
-      'Filsafat Pancasila dimulai dari hakikat keberadaan manusia sebagai subjek pendukung (ontologis/antropologis), dilanjutkan pada cara dan dasar pengetahuannya (epistemologis), lalu bermuara pada penerapan sistem nilainya (aksiologis).',
+      'Kronologi 1999 hingga 2002 mencerminkan transformasi konstitusional Indonesia secara bertahap dan terukur menuju sistem demokrasi presidensial yang menjamin negara hukum serta hak asasi manusia.',
   },
 ];

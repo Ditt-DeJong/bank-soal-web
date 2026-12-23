@@ -2,11 +2,11 @@ import type { Question } from '../../types/quiz';
 
 export const pancasilaQuestionsPart1: Question[] = [
   // =========================================================================
-  // BAB 1: Landasan & Tujuan Pendidikan Pancasila (pancasila-001 .. pancasila-033)
-  // Distribution: 10 mcq, 7 true-false, 6 multi-select, 7 matching, 3 ordering
+  // BAB 1: Landasan & Tujuan Pendidikan Pancasila (pancasila-001 .. pancasila-014)
+  // Distribution: 4 mcq, 3 true-false, 3 multi-select, 3 matching, 1 ordering
   // =========================================================================
 
-  // --- MCQ (pancasila-001 .. pancasila-010) ---
+  // --- MCQ (pancasila-001 .. pancasila-004) ---
   {
     id: 'pancasila-001',
     courseId: 'pancasila',
@@ -50,44 +50,6 @@ export const pancasilaQuestionsPart1: Question[] = [
     courseId: 'pancasila',
     topic: 'Landasan & Tujuan Pendidikan Pancasila',
     type: 'mcq',
-    difficulty: 'mudah',
-    instruction: 'Pilih satu jawaban yang paling tepat terkait landasan kultural.',
-    prompt:
-      'Mengapa landasan kultural menegaskan bahwa Pancasila bukan merupakan hasil karya filsafat perseorangan?',
-    options: [
-      'Perumusan Pancasila dilakukan tanpa melibatkan diskusi dan pemikiran mendalam',
-      'Setiap warga negara bebas menulis rumusan Pancasila sendiri sesuai kepentingan daerahnya',
-      'Nilai-nilai Pancasila merupakan refleksi filosofis kolektif yang tumbuh dari pandangan hidup dan budaya bersama bangsa Indonesia',
-      'Kebudayaan Nusantara seluruhnya seragam tanpa adanya keragaman adat dan bahasa',
-    ],
-    correctIndex: 2,
-    explanation:
-      'Berbeda dengan ideologi ciptaan individu tertentu, Pancasila berdasarkan landasan kultural adalah kristalisasi refleksi filosofis kolektif yang berakar pada nilai luhur, adat, dan budaya bangsa Indonesia.',
-  },
-  {
-    id: 'pancasila-004',
-    courseId: 'pancasila',
-    topic: 'Landasan & Tujuan Pendidikan Pancasila',
-    type: 'mcq',
-    difficulty: 'sedang',
-    instruction: 'Pilih satu jawaban yang paling tepat mengenai landasan filosofis.',
-    prompt:
-      'Ketika parlemen dan pemerintah merancang undang-undang tentang perlindungan data pribadi maupun pemerataan akses pendidikan, sila-sila Pancasila dijadikan tolok ukur tertinggi agar aturan tidak menyimpang dari hakikat kemanusiaan dan keadilan. Fungsi ini mencerminkan landasan...',
-    options: [
-      'Historis, karena hanya mengutip catatan kerajaan masa lalu',
-      'Kultural, karena membatasi aturan pada upacara adat tertentu',
-      'Teknis, karena Pancasila menetapkan sanksi denda dan masa hukuman secara rinci',
-      'Filosofis, karena Pancasila menjadi dasar seluruh sistem ketatanegaraan dan kehidupan bermasyarakat',
-    ],
-    correctIndex: 3,
-    explanation:
-      'Landasan filosofis menempatkan Pancasila sebagai fondasi nilai dan dasar pemikiran bagi seluruh sistem ketatanegaraan, perundang-undangan, serta kehidupan bermasyarakat, berbangsa, dan bernegara.',
-  },
-  {
-    id: 'pancasila-005',
-    courseId: 'pancasila',
-    topic: 'Landasan & Tujuan Pendidikan Pancasila',
-    type: 'mcq',
     difficulty: 'sedang',
     instruction: 'Pilih satu jawaban yang paling tepat mengenai empat pilar tujuan nasional.',
     prompt:
@@ -103,83 +65,7 @@ export const pancasilaQuestionsPart1: Question[] = [
       'Program beasiswa, pembangunan sekolah, dan peningkatan literasi secara langsung merealisasikan pilar ketiga tujuan nasional dalam Pembukaan UUD 1945 alinea IV, yaitu mencerdaskan kehidupan bangsa.',
   },
   {
-    id: 'pancasila-006',
-    courseId: 'pancasila',
-    topic: 'Landasan & Tujuan Pendidikan Pancasila',
-    type: 'mcq',
-    difficulty: 'sulit',
-    instruction: 'Pilih satu jawaban yang paling tepat berdasarkan penalaran hierarkis tujuan pendidikan.',
-    prompt:
-      'Mengapa Tujuan Pendidikan Pancasila harus ditempatkan secara selaras di bawah Tujuan Pendidikan Nasional dan Tujuan Nasional?',
-    options: [
-      'Agar setiap lulusan memiliki kompetensi akademik yang sekaligus terarah pada cita-cita negara melindungi, menyejahterakan, mencerdaskan, dan mendamaikan dunia',
-      'Agar Pendidikan Pancasila cukup mengajarkan hafalan pasal undang-undang tanpa pengembangan sikap',
-      'Agar kurikulum pendidikan tinggi terbebas dari nilai ketuhanan dan kebudayaan bangsa',
-      'Agar negara dapat menyeragamkan seluruh profesi lulusan menjadi pegawai pemerintahan',
-    ],
-    correctIndex: 0,
-    explanation:
-      'Secara hierarkis, Tujuan Nasional menurunkan Tujuan Pendidikan Nasional, yang kemudian diterjemahkan ke Tujuan Pendidikan Pancasila agar lulusan tidak hanya cerdas secara teknis, tetapi juga berkontribusi pada cita-cita luhur bangsa.',
-  },
-  {
-    id: 'pancasila-007',
-    courseId: 'pancasila',
-    topic: 'Landasan & Tujuan Pendidikan Pancasila',
-    type: 'mcq',
-    difficulty: 'sedang',
-    instruction: 'Pilih satu jawaban yang paling tepat berdasarkan studi kasus kampus berikut.',
-    prompt:
-      'Seorang mahasiswa farmasi mengembangkan inovasi pengolahan limbah obat ramah lingkungan setelah mengamati pencemaran sungai di sekitar permukiman warga. Sikap tersebut paling tepat mencerminkan tujuan Pendidikan Pancasila dalam hal...',
-    options: [
-      'Menghafal naskah sejarah tanpa menerapkannya pada realitas sosial',
-      'Mampu mengenali masalah hidup dan kesejahteraan serta cara-cara pemecahannya',
-      'Menolak seluruh perubahan ilmu pengetahuan dan teknologi modern',
-      'Mengutamakan keuntungan komersial di atas keselamatan lingkungan',
-    ],
-    correctIndex: 1,
-    explanation:
-      'Salah satu tujuan Pendidikan Pancasila adalah membekali peserta didik kemampuan mengenali masalah kehidupan dan kesejahteraan masyarakat sekaligus merumuskan solusi yang tepat dan bertanggung jawab.',
-  },
-  {
-    id: 'pancasila-008',
-    courseId: 'pancasila',
-    topic: 'Landasan & Tujuan Pendidikan Pancasila',
-    type: 'mcq',
-    difficulty: 'sedang',
-    instruction: 'Pilih satu jawaban yang paling tepat terkait empat sikap/kemampuan tujuan Pendidikan Pancasila.',
-    prompt:
-      'Pesatnya perkembangan kecerdasan buatan (AI) menimbulkan tantangan etis berupa plagiarisme dan penyebaran disinformasi di lingkungan akademik. Kemampuan apa dalam tujuan Pendidikan Pancasila yang paling relevan untuk menyikapi fenomena tersebut?',
-    options: [
-      'Menutup akses internet di seluruh kampus agar mahasiswa kembali ke sistem manual',
-      'Mengabaikan dampak sosial teknologi karena perkembangan iptek sepenuhnya netral',
-      'Memisahkan kajian teknologi dari hati nurani dan tanggung jawab moral',
-      'Mampu mengenali perubahan dan perkembangan ilmu pengetahuan, teknologi, dan seni secara kritis serta bijak',
-    ],
-    correctIndex: 3,
-    explanation:
-      'Tujuan Pendidikan Pancasila mendorong lulusan agar mampu mengenali perubahan dan perkembangan iptek serta seni secara kritis sehingga pemanfaatannya tetap berlandaskan nilai kemanusiaan dan tanggung jawab moral.',
-  },
-  {
-    id: 'pancasila-009',
-    courseId: 'pancasila',
-    topic: 'Landasan & Tujuan Pendidikan Pancasila',
-    type: 'mcq',
-    difficulty: 'mudah',
-    instruction: 'Pilih satu jawaban yang paling tepat mengenai tujuan memaknai sejarah dan budaya.',
-    prompt:
-      'Dalam tujuan Pendidikan Pancasila, mahasiswa diharapkan mampu memaknai peristiwa sejarah dan nilai-nilai budaya bangsa. Apa orientasi akhir dari kemampuan tersebut?',
-    options: [
-      'Menggalang persatuan Indonesia di tengah keberagaman',
-      'Menumbuhkan rasa superioritas satu suku terhadap suku lainnya',
-      'Membekukan kebudayaan lokal agar tidak pernah berinteraksi dengan dunia luar',
-      'Menggantikan identitas nasional dengan identitas kelompok daerah tertentu',
-    ],
-    correctIndex: 0,
-    explanation:
-      'Pemaknaan peristiwa sejarah dan nilai budaya bangsa diarahkan untuk memperkuat kesadaran kolektif dan menggalang persatuan Indonesia, bukan untuk memicu fanatisme kedaerahan atau eksklusivisme.',
-  },
-  {
-    id: 'pancasila-010',
+    id: 'pancasila-004',
     courseId: 'pancasila',
     topic: 'Landasan & Tujuan Pendidikan Pancasila',
     type: 'mcq',
@@ -198,23 +84,9 @@ export const pancasilaQuestionsPart1: Question[] = [
       'Keduanya saling melengkapi: landasan historis menyoroti pembentukan nilai dalam dinamika sejarah bangsa (*kausa materialis*), sedangkan landasan kultural menegaskan bahwa nilai itu merupakan refleksi filosofis kolektif yang hidup di tengah kebudayaan masyarakat.',
   },
 
-  // --- TRUE/FALSE (pancasila-011 .. pancasila-017) ---
+  // --- TRUE/FALSE (pancasila-005 .. pancasila-007) ---
   {
-    id: 'pancasila-011',
-    courseId: 'pancasila',
-    topic: 'Landasan & Tujuan Pendidikan Pancasila',
-    type: 'true-false',
-    difficulty: 'mudah',
-    instruction: 'Tentukan apakah pernyataan berikut Benar atau Salah.',
-    prompt: 'Evaluasi pernyataan mengenai kedudukan *kausa materialis* Pancasila berikut.',
-    statement:
-      'Landasan historis disebut *kausa materialis* karena materi atau bahan nilai Pancasila bersumber dari pengalaman sejarah, tradisi, dan perjuangan bangsa Indonesia sendiri.',
-    correctAnswer: true,
-    explanation:
-      'Benar. *Kausa materialis* menunjuk pada asal bahan pembentuk Pancasila, yaitu nilai-nilai yang telah berkembang dalam lintasan sejarah dan kehidupan bangsa Indonesia.',
-  },
-  {
-    id: 'pancasila-012',
+    id: 'pancasila-005',
     courseId: 'pancasila',
     topic: 'Landasan & Tujuan Pendidikan Pancasila',
     type: 'true-false',
@@ -228,35 +100,7 @@ export const pancasilaQuestionsPart1: Question[] = [
       'Salah. Landasan yuridis mewajibkan Pendidikan Pancasila lintas jenjang dan lintas program studi di perguruan tinggi, termasuk rumpun sains, teknik, dan kesehatan.',
   },
   {
-    id: 'pancasila-013',
-    courseId: 'pancasila',
-    topic: 'Landasan & Tujuan Pendidikan Pancasila',
-    type: 'true-false',
-    difficulty: 'sedang',
-    instruction: 'Tentukan apakah pernyataan berikut Benar atau Salah.',
-    prompt: 'Evaluasi pernyataan mengenai sifat kolektif landasan kultural berikut.',
-    statement:
-      'Sesuai landasan kultural, Pancasila lahir sebagai gagasan orisinal seorang pemikir tunggal yang kemudian dipaksakan kepada seluruh masyarakat Nusantara.',
-    correctAnswer: false,
-    explanation:
-      'Salah. Landasan kultural menegaskan bahwa Pancasila bukan karya perseorangan, melainkan refleksi filosofis kolektif yang berakar dari pandangan hidup, adat, dan budaya bangsa Indonesia.',
-  },
-  {
-    id: 'pancasila-014',
-    courseId: 'pancasila',
-    topic: 'Landasan & Tujuan Pendidikan Pancasila',
-    type: 'true-false',
-    difficulty: 'sedang',
-    instruction: 'Tentukan apakah pernyataan berikut Benar atau Salah.',
-    prompt: 'Evaluasi pernyataan mengenai peran landasan filosofis dalam negara berikut.',
-    statement:
-      'Landasan filosofis menempatkan Pancasila sebagai dasar pemikiran bagi seluruh penyelenggaraan ketatanegaraan maupun tata kehidupan bermasyarakat di Indonesia.',
-    correctAnswer: true,
-    explanation:
-      'Benar. Secara filosofis, Pancasila menjadi acuan dasar bagi sistem hukum, politik, ekonomi, serta interaksi sosial dalam kehidupan berbangsa dan bernegara.',
-  },
-  {
-    id: 'pancasila-015',
+    id: 'pancasila-006',
     courseId: 'pancasila',
     topic: 'Landasan & Tujuan Pendidikan Pancasila',
     type: 'true-false',
@@ -270,21 +114,7 @@ export const pancasilaQuestionsPart1: Question[] = [
       'Benar. Salah satu dari empat pilar tujuan nasional dalam Pembukaan UUD 1945 alinea IV adalah berpartisipasi aktif menjaga ketertiban dunia yang merdeka, damai, dan adil.',
   },
   {
-    id: 'pancasila-016',
-    courseId: 'pancasila',
-    topic: 'Landasan & Tujuan Pendidikan Pancasila',
-    type: 'true-false',
-    difficulty: 'sulit',
-    instruction: 'Tentukan apakah pernyataan berikut Benar atau Salah.',
-    prompt: 'Evaluasi pernyataan mengenai ruang lingkup Tujuan Pendidikan Pancasila berikut.',
-    statement:
-      'Tujuan Pendidikan Pancasila cukup menghasilkan lulusan yang terampil menyelesaikan masalah ekonomi secara pragmatis tanpa harus beriman, bertakwa, atau bersikap sesuai hati nurani.',
-    correctAnswer: false,
-    explanation:
-      'Salah. Tujuan Pendidikan Pancasila secara tegas memadukan fondasi iman dan takwa kepada Tuhan YME dengan sikap bertanggung jawab sesuai hati nurani serta kecakapan memecahkan masalah, menyikapi iptek, dan memaknai sejarah/budaya.',
-  },
-  {
-    id: 'pancasila-017',
+    id: 'pancasila-007',
     courseId: 'pancasila',
     topic: 'Landasan & Tujuan Pendidikan Pancasila',
     type: 'true-false',
@@ -298,9 +128,9 @@ export const pancasilaQuestionsPart1: Question[] = [
       'Benar. Keberanian mengambil keputusan profesional yang jujur meskipun menghadapi tekanan merupakan wujud nyata sikap bertanggung jawab sesuai hati nurani.',
   },
 
-  // --- MULTI-SELECT (pancasila-018 .. pancasila-023) ---
+  // --- MULTI-SELECT (pancasila-008 .. pancasila-010) ---
   {
-    id: 'pancasila-018',
+    id: 'pancasila-008',
     courseId: 'pancasila',
     topic: 'Landasan & Tujuan Pendidikan Pancasila',
     type: 'multi-select',
@@ -320,7 +150,7 @@ export const pancasilaQuestionsPart1: Question[] = [
       'Empat landasan Pendidikan Pancasila adalah landasan historis, yuridis, kultural, dan filosofis. Landasan komersial bukan termasuk dasar penyelenggaraan Pendidikan Pancasila.',
   },
   {
-    id: 'pancasila-019',
+    id: 'pancasila-009',
     courseId: 'pancasila',
     topic: 'Landasan & Tujuan Pendidikan Pancasila',
     type: 'multi-select',
@@ -340,7 +170,7 @@ export const pancasilaQuestionsPart1: Question[] = [
       'Pembukaan UUD 1945 alinea IV menetapkan empat tujuan nasional: melindungi bangsa dan tumpah darah, memajukan kesejahteraan umum, mencerdaskan kehidupan bangsa, serta ikut melaksanakan ketertiban dunia. Ekspansi wilayah justru bertentangan dengan prinsip kemerdekaan dan perdamaian abadi.',
   },
   {
-    id: 'pancasila-020',
+    id: 'pancasila-010',
     courseId: 'pancasila',
     topic: 'Landasan & Tujuan Pendidikan Pancasila',
     type: 'multi-select',
@@ -359,84 +189,10 @@ export const pancasilaQuestionsPart1: Question[] = [
     explanation:
       'Tujuan Pendidikan Pancasila mencakup iman-takwa serta empat kompetensi utama tersebut. Mengabaikan perbedaan budaya justru bertentangan dengan upaya menggalang persatuan Indonesia yang menghargai kemajemukan.',
   },
-  {
-    id: 'pancasila-021',
-    courseId: 'pancasila',
-    topic: 'Landasan & Tujuan Pendidikan Pancasila',
-    type: 'multi-select',
-    difficulty: 'sulit',
-    instruction: 'Pilih SEMUA contoh penerapan nyata landasan kultural Pendidikan Pancasila di lingkungan kampus.',
-    prompt:
-      'Kegiatan kampus manakah yang secara tepat mencerminkan pengamalan landasan kultural Pancasila?',
-    options: [
-      'Menyelenggarakan dialog lintas budaya untuk menggali kearifan lokal Nusantara sebagai sumber etika bersama',
-      'Mewajibkan seluruh organisasi mahasiswa meniru sistem budaya asing dan melarang tradisi lokal',
-      'Mengangkat praktik gotong royong dan musyawarah dari adat daerah sebagai metode kerja bakti dan pengambilan keputusan organisasi',
-      'Mengakui bahwa nilai persatuan dan kemanusiaan tumbuh dari pengalaman hidup kolektif masyarakat Indonesia',
-    ],
-    correctIndices: [0, 2, 3],
-    explanation:
-      'Landasan kultural menekankan penggalian kearifan lokal, gotong royong, musyawarah, serta pemahaman atas refleksi kolektif bangsa. Melarang tradisi lokal demi budaya asing bertentangan dengan landasan kultural.',
-  },
-  {
-    id: 'pancasila-022',
-    courseId: 'pancasila',
-    topic: 'Landasan & Tujuan Pendidikan Pancasila',
-    type: 'multi-select',
-    difficulty: 'sedang',
-    instruction: 'Pilih SEMUA alasan mengapa Pendidikan Pancasila penting dikuasai mahasiswa di era perubahan iptek.',
-    prompt:
-      'Berdasarkan tujuan Pendidikan Pancasila terkait perkembangan iptek dan seni, mengapa integrasi nilai Pancasila dengan keahlian profesional sangat diperlukan?',
-    options: [
-      'Agar inovasi teknologi tetap mengutamakan keselamatan, martabat, dan kesejahteraan manusia',
-      'Agar mahasiswa dapat menilai secara kritis dampak sosial dan etis dari perubahan iptek serta seni',
-      'Agar perkembangan seni dan budaya modern tetap selaras dengan persatuan bangsa',
-      'Agar perkembangan teknologi dapat berjalan bebas tanpa kendali moral dan tanggung jawab sosial',
-    ],
-    correctIndices: [0, 1, 2],
-    explanation:
-      'Kemampuan mengenali perkembangan iptek dan seni dalam Pendidikan Pancasila bertujuan menjaga agar kemajuan tersebut tetap bermakna bagi kesejahteraan manusia, kritis terhadap dampak etisnya, dan memperkuat persatuan bangsa.',
-  },
-  {
-    id: 'pancasila-023',
-    courseId: 'pancasila',
-    topic: 'Landasan & Tujuan Pendidikan Pancasila',
-    type: 'multi-select',
-    difficulty: 'sulit',
-    instruction: 'Pilih SEMUA pernyataan yang tepat mengenai hubungan antara empat landasan Pendidikan Pancasila.',
-    prompt:
-      'Bagaimana keempat landasan (historis, yuridis, kultural, filosofis) saling berkaitan dalam menopang Pendidikan Pancasila?',
-    options: [
-      'Keempat landasan bersifat terpisah sehingga cukup memilih satu landasan dan mengabaikan yang lain',
-      'Landasan historis dan kultural menjelaskan akar asal-usul serta sifat kolektif nilai Pancasila',
-      'Landasan filosofis memberikan rasionalitas mendalam bagi Pancasila sebagai dasar negara dan kehidupan bermasyarakat',
-      'Landasan yuridis memastikan Pendidikan Pancasila memiliki kekuatan hukum untuk diajarkan secara wajib lintas jenjang',
-    ],
-    correctIndices: [1, 2, 3],
-    explanation:
-      'Keempat landasan saling melengkapi secara utuh: historis dan kultural menjelaskan sumber serta sifat kolektifnya, filosofis memberi fondasi rasional-ketatanegaraan, dan yuridis memberi payung hukum pelaksanaan pendidikan wajib.',
-  },
 
-  // --- MATCHING (pancasila-024 .. pancasila-030) ---
+  // --- MATCHING (pancasila-011 .. pancasila-013) ---
   {
-    id: 'pancasila-024',
-    courseId: 'pancasila',
-    topic: 'Landasan & Tujuan Pendidikan Pancasila',
-    type: 'matching',
-    difficulty: 'mudah',
-    instruction: 'Pasangkan setiap landasan Pendidikan Pancasila di kolom kiri dengan karakteristik intinya di kolom kanan.',
-    prompt: 'Hubungkan empat landasan Pendidikan Pancasila berikut dengan penjelasan yang paling tepat.',
-    pairs: [
-      { left: 'Landasan Historis', right: 'Menempatkan sejarah dan perjuangan bangsa sebagai *kausa materialis* nilai Pancasila' },
-      { left: 'Landasan Yuridis', right: 'Dasar hukum yang mewajibkan MKPK Pancasila dilaksanakan lintas jenjang pendidikan' },
-      { left: 'Landasan Kultural', right: 'Refleksi filosofis kolektif yang berakar dari budaya dan adat bangsa, bukan karya individu' },
-      { left: 'Landasan Filosofis', right: 'Pijakan dasar bagi seluruh penyelenggaraan ketatanegaraan dan kehidupan bermasyarakat' },
-    ],
-    explanation:
-      'Historis berkaitan dengan asal-usul sejarah (*kausa materialis*), yuridis dengan kewajiban hukum MKPK lintas jenjang, kultural dengan refleksi kolektif budaya bangsa, dan filosofis dengan dasar ketatanegaraan serta masyarakat.',
-  },
-  {
-    id: 'pancasila-025',
+    id: 'pancasila-011',
     courseId: 'pancasila',
     topic: 'Landasan & Tujuan Pendidikan Pancasila',
     type: 'matching',
@@ -453,7 +209,7 @@ export const pancasilaQuestionsPart1: Question[] = [
       'Keempat kebijakan tersebut secara berurutan mencerminkan perlindungan rakyat dan wilayah, peningkatan kesejahteraan umum, pencerdasan kehidupan bangsa, serta partisipasi dalam ketertiban dunia.',
   },
   {
-    id: 'pancasila-026',
+    id: 'pancasila-012',
     courseId: 'pancasila',
     topic: 'Landasan & Tujuan Pendidikan Pancasila',
     type: 'matching',
@@ -470,24 +226,7 @@ export const pancasilaQuestionsPart1: Question[] = [
       'Keempat perilaku tersebut mewakili keempat sikap/kemampuan utama tujuan Pendidikan Pancasila di samping landasan keimanan dan ketakwaan kepada Tuhan YME.',
   },
   {
-    id: 'pancasila-027',
-    courseId: 'pancasila',
-    topic: 'Landasan & Tujuan Pendidikan Pancasila',
-    type: 'matching',
-    difficulty: 'sedang',
-    instruction: 'Pasangkan setiap tingkat tujuan di kolom kiri dengan cakupannya di kolom kanan.',
-    prompt: 'Cocokkan jenjang hierarki tujuan berikut dengan fungsi utamanya.',
-    pairs: [
-      { left: 'Tujuan Nasional', right: 'Cita-cita tertinggi negara dalam Pembukaan UUD 1945 alinea IV' },
-      { left: 'Tujuan Pendidikan Nasional', right: 'Pengembangan potensi peserta didik menjadi warga negara beriman, cakap, dan bertanggung jawab' },
-      { left: 'Tujuan Pendidikan Pancasila', right: 'Membentuk insan berimtaq yang peka masalah sosial, kritis terhadap iptek, dan cinta persatuan' },
-      { left: 'Praktik Pembelajaran Kampus', right: 'Diskusi kasus, pengabdian masyarakat, dan refleksi nilai kebangsaan secara nyata' },
-    ],
-    explanation:
-      'Tujuan yang lebih tinggi menjadi arah normatif bagi tujuan di bawahnya, mulai dari Tujuan Nasional hingga implementasi konkret di ruang kuliah dan pengabdian masyarakat.',
-  },
-  {
-    id: 'pancasila-028',
+    id: 'pancasila-013',
     courseId: 'pancasila',
     topic: 'Landasan & Tujuan Pendidikan Pancasila',
     type: 'matching',
@@ -503,44 +242,10 @@ export const pancasilaQuestionsPart1: Question[] = [
     explanation:
       'Pengabaian masing-masing landasan menimbulkan masalah spesifik: keterputusan sejarah (historis), ketiadaan kewajiban legal (yuridis), penyempitan milik kolektif (kultural), dan hilangnya fondasi nilai hukum/negara (filosofis).',
   },
-  {
-    id: 'pancasila-029',
-    courseId: 'pancasila',
-    topic: 'Landasan & Tujuan Pendidikan Pancasila',
-    type: 'matching',
-    difficulty: 'sedang',
-    instruction: 'Pasangkan setiap istilah atau frasa kunci di kolom kiri dengan penjelasannya di kolom kanan.',
-    prompt: 'Hubungkan konsep-konsep dasar Bab 1 berikut secara tepat.',
-    pairs: [
-      { left: 'Kausa materialis', right: 'Asal bahan pembentuk Pancasila yang digali dari kehidupan bangsa sendiri' },
-      { left: 'MKPK', right: 'Kelompok mata kuliah pembentuk kepribadian dan kesadaran kebangsaan mahasiswa' },
-      { left: 'Refleksi filosofis kolektif', right: 'Hasil perenungan bersama masyarakat yang mengendap dalam budaya dan adat' },
-      { left: 'Beriman dan bertakwa', right: 'Fondasi spiritual utama yang mendasari keempat sikap lulusan Pendidikan Pancasila' },
-    ],
-    explanation:
-      'Istilah *kausa materialis* merujuk pada asal bahan historis, MKPK pada kategori hukum mata kuliah, refleksi filosofis kolektif pada aspek kultural, dan imtaq pada fondasi tujuan Pendidikan Pancasila.',
-  },
-  {
-    id: 'pancasila-030',
-    courseId: 'pancasila',
-    topic: 'Landasan & Tujuan Pendidikan Pancasila',
-    type: 'matching',
-    difficulty: 'sulit',
-    instruction: 'Pasangkan setiap bentuk tantangan zaman di kolom kiri dengan respons tujuan Pendidikan Pancasila yang tepat di kolom kanan.',
-    prompt: 'Hubungkan tantangan kontemporer berikut dengan respons berbasis tujuan Pendidikan Pancasila.',
-    pairs: [
-      { left: 'Penyebaran ujaran kebencian berbasis suku dan golongan', right: 'Memaknai sejarah dan budaya untuk menggalang persatuan' },
-      { left: 'Tawaran suap dan manipulasi data dalam proyek kerja', right: 'Bersikap bertanggung jawab sesuai hati nurani' },
-      { left: 'Ketimpangan akses layanan dasar di daerah pinggiran', right: 'Mengenali masalah kesejahteraan serta merumuskan solusinya' },
-      { left: 'Disinformasi akibat penyalahgunaan teknologi rekayasa digital', right: 'Mengenali perkembangan iptek dan seni secara kritis dan etis' },
-    ],
-    explanation:
-      'Keempat kemampuan dalam Tujuan Pendidikan Pancasila dirancang langsung untuk menjawab tantangan persatuan, integritas moral, kesejahteraan sosial, dan literasi etis iptek.',
-  },
 
-  // --- ORDERING (pancasila-031 .. pancasila-033) ---
+  // --- ORDERING (pancasila-014) ---
   {
-    id: 'pancasila-031',
+    id: 'pancasila-014',
     courseId: 'pancasila',
     topic: 'Landasan & Tujuan Pendidikan Pancasila',
     type: 'ordering',
@@ -556,49 +261,15 @@ export const pancasilaQuestionsPart1: Question[] = [
     explanation:
       'Arah pendidikan mengalir dari Tujuan Nasional sebagai cita-cita negara, diturunkan menjadi Tujuan Pendidikan Nasional, diperjelas dalam Tujuan Pendidikan Pancasila, dan diwujudkan melalui sikap nyata mahasiswa.',
   },
-  {
-    id: 'pancasila-032',
-    courseId: 'pancasila',
-    topic: 'Landasan & Tujuan Pendidikan Pancasila',
-    type: 'ordering',
-    difficulty: 'sedang',
-    instruction: 'Susunlah keempat pilar Tujuan Nasional sesuai urutan penulisannya dalam Pembukaan UUD 1945 alinea IV.',
-    prompt: 'Urutkan pilar tujuan negara berikut dari yang pertama (#1) hingga keempat (#4) sesuai teks Pembukaan UUD 1945 alinea IV.',
-    items: [
-      'Melindungi segenap bangsa Indonesia dan seluruh tumpah darah Indonesia',
-      'Memajukan kesejahteraan umum',
-      'Mencerdaskan kehidupan bangsa',
-      'Ikut melaksanakan ketertiban dunia berdasarkan kemerdekaan, perdamaian abadi, dan keadilan sosial',
-    ],
-    explanation:
-      'Pembukaan UUD 1945 alinea IV secara berurutan merumuskan: melindungi bangsa dan tumpah darah, memajukan kesejahteraan umum, mencerdaskan kehidupan bangsa, dan ikut melaksanakan ketertiban dunia.',
-  },
-  {
-    id: 'pancasila-033',
-    courseId: 'pancasila',
-    topic: 'Landasan & Tujuan Pendidikan Pancasila',
-    type: 'ordering',
-    difficulty: 'sulit',
-    instruction: 'Susunlah alur pembentukan dan pelembagaan nilai Pancasila hingga menjadi pembelajaran kampus.',
-    prompt: 'Urutkan tahapan logis dari asal-usul nilai hingga kewajiban pengajaran di perguruan tinggi (#1 ke #4).',
-    items: [
-      'Nilai hidup dalam sejarah, adat, dan budaya kolektif bangsa (historis-kultural)',
-      'Nilai dirumuskan secara rasional sebagai dasar ketatanegaraan dan masyarakat (filosofis)',
-      'Penetapan kewajiban hukum pembelajaran MKPK lintas jenjang (yuridis)',
-      'Lulusan berimtaq yang bertanggung jawab, solutif, kritis terhadap iptek, dan menjaga persatuan (tujuan)',
-    ],
-    explanation:
-      'Nilai terlebih dahulu tumbuh secara historis-kultural, diabstraksikan secara filosofis sebagai dasar negara, dilembagakan secara yuridis dalam pendidikan wajib, lalu diarahkan pada pencapaian tujuan Pendidikan Pancasila.',
-  },
 
   // =========================================================================
-  // BAB 2 (Part A): Pancasila sebagai Sistem Etika & Politik (pancasila-034 .. pancasila-050)
-  // In part1: 10 mcq, 7 true-false
+  // BAB 2: Pancasila sebagai Sistem Etika & Politik (pancasila-015 .. pancasila-029)
+  // Distribution: 5 mcq, 3 true-false, 3 multi-select, 3 matching, 1 ordering
   // =========================================================================
 
-  // --- MCQ (pancasila-034 .. pancasila-043) ---
+  // --- MCQ (pancasila-015 .. pancasila-019) ---
   {
-    id: 'pancasila-034',
+    id: 'pancasila-015',
     courseId: 'pancasila',
     topic: 'Pancasila sebagai Sistem Etika & Politik',
     type: 'mcq',
@@ -617,26 +288,7 @@ export const pancasilaQuestionsPart1: Question[] = [
       'Sila-sila Pancasila merupakan nilai dasar yang bersifat umum dan fundamental. Agar dapat diterapkan pada kasus teknis sehari-hari, nilai tersebut ditransformasikan menjadi norma moral dan dikonkretkan menjadi norma hukum.',
   },
   {
-    id: 'pancasila-035',
-    courseId: 'pancasila',
-    topic: 'Pancasila sebagai Sistem Etika & Politik',
-    type: 'mcq',
-    difficulty: 'mudah',
-    instruction: 'Pilih satu jawaban yang paling tepat membedakan etika dan etiket.',
-    prompt:
-      'Seorang pejabat publik berbicara sangat halus, berpakaian rapi, dan selalu tersenyum di depan kamera, tetapi diam-diam memanipulasi anggaran bantuan bencana untuk kepentingan pribadi. Ditinjau dari perbedaan etika dan etiket, bagaimana perilaku tersebut dinilai?',
-    options: [
-      'Memenuhi etika secara penuh tetapi melanggar etiket pergaulan',
-      'Melanggar etiket berpakaian sekaligus tidak memiliki kaitan dengan etika',
-      'Memenuhi etiket lahiriah tetapi melanggar substansi etika moral',
-      'Dibenarkan secara etis karena tetap menjaga sopan santun di depan publik',
-    ],
-    correctIndex: 2,
-    explanation:
-      'Etiket (*etiquette*) menyangkut tata krama dan kesopanan lahiriah saat berinteraksi, sedangkan etika (*ethos*) menyangkut substansi baik-buruk perbuatan secara utuh. Seseorang bisa tampak sopan secara etiket namun tetap tidak beretika.',
-  },
-  {
-    id: 'pancasila-036',
+    id: 'pancasila-016',
     courseId: 'pancasila',
     topic: 'Pancasila sebagai Sistem Etika & Politik',
     type: 'mcq',
@@ -655,26 +307,7 @@ export const pancasilaQuestionsPart1: Question[] = [
       'Moral (*mos/morale*) berpusat pada penghayatan dan keyakinan batin internal seseorang, sedangkan etika (*ethos*) tampak pada refleksi kritis serta perilaku nyata dalam interaksi manusia dengan lingkungannya.',
   },
   {
-    id: 'pancasila-037',
-    courseId: 'pancasila',
-    topic: 'Pancasila sebagai Sistem Etika & Politik',
-    type: 'mcq',
-    difficulty: 'mudah',
-    instruction: 'Pilih satu jawaban yang paling tepat terkait pengertian nilai.',
-    prompt:
-      'Secara etimologis, istilah nilai (*value*) berasal dari kata Latin *valere* yang bermakna berguna, mampu, atau berdaya. Dalam sistem etika, apa fungsi utama sebuah nilai?',
-    options: [
-      'Menjadi sanksi penjara langsung bagi pelanggar lalu lintas',
-      'Menggantikan seluruh aturan sopan santun dalam pergaulan sehari-hari',
-      'Membatasi kebebasan berpikir kritis di ruang akademik',
-      'Menjadi ukuran kualitas yang berharga dan dijunjung tinggi sebagai landasan penentuan sikap serta norma',
-    ],
-    correctIndex: 3,
-    explanation:
-      'Nilai adalah sesuatu yang dianggap baik, berharga, dan berguna sehingga menjadi dasar orientasi dalam bersikap, bertindak, serta membentuk norma yang lebih operasional.',
-  },
-  {
-    id: 'pancasila-038',
+    id: 'pancasila-017',
     courseId: 'pancasila',
     topic: 'Pancasila sebagai Sistem Etika & Politik',
     type: 'mcq',
@@ -693,45 +326,7 @@ export const pancasilaQuestionsPart1: Question[] = [
       'Etika Khusus terbagi menjadi Etika Individual (kewajiban terhadap diri sendiri) dan Etika Sosial (kewajiban sebagai anggota masyarakat, termasuk profesi, keluarga, politik, dan lingkungan).',
   },
   {
-    id: 'pancasila-039',
-    courseId: 'pancasila',
-    topic: 'Pancasila sebagai Sistem Etika & Politik',
-    type: 'mcq',
-    difficulty: 'mudah',
-    instruction: 'Pilih satu jawaban yang paling tepat mengenai jenis norma dan sanksinya.',
-    prompt:
-      'Seorang warga menyebarkan fitnah yang merugikan nama baik tetangganya dan dijatuhi putusan pengadilan berupa denda serta hukuman penjara. Jenis norma apa yang memiliki karakteristik sanksi tegas, nyata, dan memaksa seperti kasus tersebut?',
-    options: [
-      'Norma Agama',
-      'Norma Kesusilaan',
-      'Norma Kemasyarakatan',
-      'Norma Hukum',
-    ],
-    correctIndex: 3,
-    explanation:
-      'Norma hukum bersumber dari lembaga negara yang berwenang dan memiliki sanksi tegas, nyata, serta bersifat memaksa (seperti denda atau penjara) untuk menjamin ketertiban dan keadilan.',
-  },
-  {
-    id: 'pancasila-040',
-    courseId: 'pancasila',
-    topic: 'Pancasila sebagai Sistem Etika & Politik',
-    type: 'mcq',
-    difficulty: 'sedang',
-    instruction: 'Pilih satu jawaban yang paling tepat mengenai definisi etika politik Pancasila.',
-    prompt:
-      'Apa fokus kajian utama dari etika politik Pancasila dalam kehidupan bernegara?',
-    options: [
-      'Dimensi moral dan nilai-nilai Pancasila dalam penyelenggaraan kekuasaan, kebijakan publik, serta perilaku aktor politik demi martabat manusia dan kesejahteraan bersama',
-      'Strategi memenangkan pemilu dengan memanfaatkan isu identitas tanpa batas moral',
-      'Upaya memusatkan seluruh kekuasaan politik pada satu kelompok agar bebas dari kritik rakyat',
-      'Pengaturan tata cara protokoler seremonial di gedung parlemen',
-    ],
-    correctIndex: 0,
-    explanation:
-      'Etika politik Pancasila menilai legitimasi dan kualitas tindakan politik serta kebijakan publik berdasarkan norma moral yang bersumber dari nilai-nilai Pancasila, bukan sekadar efektivitas meraih kekuasaan.',
-  },
-  {
-    id: 'pancasila-041',
+    id: 'pancasila-018',
     courseId: 'pancasila',
     topic: 'Pancasila sebagai Sistem Etika & Politik',
     type: 'mcq',
@@ -750,7 +345,7 @@ export const pancasilaQuestionsPart1: Question[] = [
       'Enam nilai pokok etika berbangsa mencakup jujur, amanah, keteladanan, toleransi, rasa malu, dan tanggung jawab menjaga kehormatan bangsa. Menolak suap mencerminkan sifat amanah sekaligus memiliki rasa malu berbuat curang.',
   },
   {
-    id: 'pancasila-042',
+    id: 'pancasila-019',
     courseId: 'pancasila',
     topic: 'Pancasila sebagai Sistem Etika & Politik',
     type: 'mcq',
@@ -768,29 +363,10 @@ export const pancasilaQuestionsPart1: Question[] = [
     explanation:
       'Dua amanat pokok penyelenggara negara dalam etika politik Pancasila adalah memberikan pelayanan publik yang terbaik bagi masyarakat dan siap mundur dari jabatan apabila terbukti bersalah atau tidak mampu menjaga amanat.',
   },
-  {
-    id: 'pancasila-043',
-    courseId: 'pancasila',
-    topic: 'Pancasila sebagai Sistem Etika & Politik',
-    type: 'mcq',
-    difficulty: 'sulit',
-    instruction: 'Pilih satu jawaban yang paling tepat mengenai faktor domestik kemunduran etika berbangsa.',
-    prompt:
-      'Di sebuah wilayah, muncul ketegangan antarwarga karena kesenjangan ekonomi yang tajam sekaligus pemahaman keagamaan yang sempit dan eksklusif, sementara tokoh setempat gagal memberi contoh toleransi. Faktor domestik kemunduran etika berbangsa apa saja yang tampak pada kasus tersebut?',
-    options: [
-      'Hanya faktor cuaca ekstrem dan rendahnya jumlah penduduk',
-      'Terlalu kuatnya pemahaman kebhinekaan dan keterbukaan informasi',
-      'Desentralisasi penuh dan tingginya tingkat pendidikan politik warga',
-      'Ketidakadilan ekonomi, pemahaman agama yang sempit, dan kurangnya keteladanan pemimpin',
-    ],
-    correctIndex: 3,
-    explanation:
-      'Kasus tersebut memuat tiga dari lima faktor domestik kemunduran etika berbangsa: ketidakadilan ekonomi, pemahaman agama yang sempit, dan kurangnya keteladanan pemimpin (dua faktor lainnya adalah sentralisasi yang memicu fanatisme daerah dan lemahnya pemahaman kebhinekaan).',
-  },
 
-  // --- TRUE/FALSE (pancasila-044 .. pancasila-050) ---
+  // --- TRUE/FALSE (pancasila-020 .. pancasila-022) ---
   {
-    id: 'pancasila-044',
+    id: 'pancasila-020',
     courseId: 'pancasila',
     topic: 'Pancasila sebagai Sistem Etika & Politik',
     type: 'true-false',
@@ -804,7 +380,7 @@ export const pancasilaQuestionsPart1: Question[] = [
       'Benar. Etiket mengatur bentuk kesopanan lahiriah dalam situasi sosial tertentu, sedangkan etika menguji baik-buruk dan boleh-tidaknya suatu tindakan secara moral.',
   },
   {
-    id: 'pancasila-045',
+    id: 'pancasila-021',
     courseId: 'pancasila',
     topic: 'Pancasila sebagai Sistem Etika & Politik',
     type: 'true-false',
@@ -818,49 +394,7 @@ export const pancasilaQuestionsPart1: Question[] = [
       'Salah. Sila Pancasila adalah nilai dasar yang masih umum sehingga harus ditransformasikan terlebih dahulu melalui norma moral dan dijabarkan menjadi norma hukum positif berupa undang-undang serta aturan pelaksana.',
   },
   {
-    id: 'pancasila-046',
-    courseId: 'pancasila',
-    topic: 'Pancasila sebagai Sistem Etika & Politik',
-    type: 'true-false',
-    difficulty: 'mudah',
-    instruction: 'Tentukan apakah pernyataan berikut Benar atau Salah.',
-    prompt: 'Evaluasi pernyataan mengenai asal istilah etika dan moral berikut.',
-    statement:
-      'Secara etimologis, istilah etika berasal dari kata Yunani *ethos*, sedangkan istilah moral berakar dari kata Latin *mos* atau *morale*.',
-    correctAnswer: true,
-    explanation:
-      'Benar. Etika berasal dari *ethos* (Yunani), etiket dari *etiquette* (Prancis), moral dari *mos*/*morale* (Latin), dan nilai dari *value*/*valere* (Latin).',
-  },
-  {
-    id: 'pancasila-047',
-    courseId: 'pancasila',
-    topic: 'Pancasila sebagai Sistem Etika & Politik',
-    type: 'true-false',
-    difficulty: 'sedang',
-    instruction: 'Tentukan apakah pernyataan berikut Benar atau Salah.',
-    prompt: 'Evaluasi pernyataan mengenai sanksi norma kesusilaan berikut.',
-    statement:
-      'Sanksi utama pelanggaran norma kesusilaan berupa rasa penyesalan batin dan gejolak hati nurani pelakunya, meskipun tidak ada orang lain yang menyaksikan perbuatan tersebut.',
-    correctAnswer: true,
-    explanation:
-      'Benar. Norma kesusilaan bersumber dari hati nurani manusia sehingga sanksinya bersifat internal, yaitu perasaan bersalah, menyesal, dan malu dalam batin.',
-  },
-  {
-    id: 'pancasila-048',
-    courseId: 'pancasila',
-    topic: 'Pancasila sebagai Sistem Etika & Politik',
-    type: 'true-false',
-    difficulty: 'sedang',
-    instruction: 'Tentukan apakah pernyataan berikut Benar atau Salah.',
-    prompt: 'Evaluasi pernyataan mengenai sifat persaingan dalam pemerintahan demokratis.',
-    statement:
-      'Dalam iklim politik demokratis yang beretika, kompetisi meraih dukungan rakyat harus dilakukan secara jujur dan menghargai perbedaan pendapat tanpa memusuhi kelompok oposisi.',
-    correctAnswer: true,
-    explanation:
-      'Benar. Salah satu target etika politik dan pemerintahan adalah menciptakan suasana politik demokratis yang terbuka, jujur dalam persaingan, bertanggung jawab, dan menghargai perbedaan.',
-  },
-  {
-    id: 'pancasila-049',
+    id: 'pancasila-022',
     courseId: 'pancasila',
     topic: 'Pancasila sebagai Sistem Etika & Politik',
     type: 'true-false',
@@ -873,18 +407,397 @@ export const pancasilaQuestionsPart1: Question[] = [
     explanation:
       'Salah. Dalam analisis faktor domestik kemunduran etika berbangsa, sentralisasi justru dapat memicu rasa ketidakpuasan lokal dan membangkitkan fanatisme daerah yang berlebihan.',
   },
+
+  // --- MULTI-SELECT (pancasila-023 .. pancasila-025) ---
   {
-    id: 'pancasila-050',
+    id: 'pancasila-023',
     courseId: 'pancasila',
     topic: 'Pancasila sebagai Sistem Etika & Politik',
+    type: 'multi-select',
+    difficulty: 'mudah',
+    instruction: 'Pilih SEMUA nilai yang termasuk dalam enam nilai pokok etika berbangsa (substansi TAP MPR No. VI/MPR/2001).',
+    prompt:
+      'Manakah di antara nilai-nilai berikut yang menjadi nilai pokok etika kehidupan berbangsa di Indonesia?',
+    options: [
+      'Jujur dan amanah dalam mengemban kepercayaan',
+      'Keteladanan dan toleransi terhadap sesama',
+      'Rasa malu untuk berbuat tercela',
+      'Tanggung jawab dalam menjaga kehormatan bangsa',
+      'Mengutamakan kepentingan kelompok pribadi di atas keadilan umum',
+    ],
+    correctIndices: [0, 1, 2, 3],
+    explanation:
+      'Enam nilai pokok etika berbangsa meliputi: jujur, amanah, keteladanan, toleransi, rasa malu, dan tanggung jawab menjaga kehormatan bangsa. Sikap mementingkan kelompok pribadi bertentangan dengan nilai etika publik.',
+  },
+  {
+    id: 'pancasila-024',
+    courseId: 'pancasila',
+    topic: 'Pancasila sebagai Sistem Etika & Politik',
+    type: 'multi-select',
+    difficulty: 'sedang',
+    instruction: 'Pilih SEMUA target utama dari penerapan etika politik dan pemerintahan.',
+    prompt:
+      'Manakah di antara pernyataan berikut yang merupakan tiga target pokok etika politik dan pemerintahan?',
+    options: [
+      'Mewujudkan pemerintahan yang bersih, efisien, dan efektif',
+      'Menumbuhkan suasana politik yang demokratis, terbuka, dan menghargai perbedaan',
+      'Menjunjung tinggi hak asasi manusia serta kehidupan politik yang bermartabat dan taat hukum',
+      'Menjamin satu partai politik memegang kekuasaan permanen tanpa evaluasi publik',
+    ],
+    correctIndices: [0, 1, 2],
+    explanation:
+      'Tiga target etika politik dan pemerintahan berpusat pada pemerintahan yang bersih-efisien-efektif, iklim politik yang demokratis, serta penghormatan terhadap martabat kemanusiaan, HAM, dan kepastian hukum.',
+  },
+  {
+    id: 'pancasila-025',
+    courseId: 'pancasila',
+    topic: 'Pancasila sebagai Sistem Etika & Politik',
+    type: 'multi-select',
+    difficulty: 'sedang',
+    instruction: 'Pilih SEMUA faktor domestik yang memicu kemunduran etika berbangsa.',
+    prompt:
+      'Manakah di antara hal-hal berikut yang tergolong faktor domestik penyebab menurunnya etika berbangsa?',
+    options: [
+      'Pemahaman ajaran agama yang sempit dan eksklusif',
+      'Sentralisasi kekuasaan yang memicu fanatisme daerah berlebihan',
+      'Lemahnya pemahaman terhadap kebhinekaan bangsa',
+      'Ketidakadilan ekonomi dan kurangnya keteladanan para pemimpin',
+      'Tingginya partisipasi masyarakat dalam mengawasi anggaran publik secara transparan',
+    ],
+    correctIndices: [0, 1, 2, 3],
+    explanation:
+      'Lima faktor domestik kemunduran etika berbangsa adalah pemahaman agama sempit, sentralisasi yang memicu fanatisme daerah, lemahnya pemahaman kebhinekaan, ketidakadilan ekonomi, dan kurangnya keteladanan pemimpin.',
+  },
+
+  // --- MATCHING (pancasila-026 .. pancasila-028) ---
+  {
+    id: 'pancasila-026',
+    courseId: 'pancasila',
+    topic: 'Pancasila sebagai Sistem Etika & Politik',
+    type: 'matching',
+    difficulty: 'mudah',
+    instruction: 'Pasangkan setiap istilah dasar etika di kolom kiri dengan asal kata atau definisi intinya di kolom kanan.',
+    prompt: 'Hubungkan empat istilah kunci dalam kajian sistem etika berikut secara tepat.',
+    pairs: [
+      { left: 'Etika (*ethos*)', right: 'Refleksi kritis dan perilaku baik-buruk manusia dalam interaksi dengan lingkungan' },
+      { left: 'Etiket (*etiquette*)', right: 'Tata krama dan sopan santun lahiriah yang berlaku dalam pergaulan sosial' },
+      { left: 'Moral (*mos* / *morale*)', right: 'Keyakinan batin internal seseorang mengenai ajaran baik dan buruk' },
+      { left: 'Nilai (*value* / *valere*)', right: 'Kualitas berguna dan berharga yang mendasari penentuan sikap dan norma' },
+    ],
+    explanation:
+      'Etika (*ethos*) fokus pada perilaku interaktif dan refleksi kritis, etiket (*etiquette*) pada kesopanan lahiriah, moral (*mos*) pada kesadaran batin internal, dan nilai (*valere*) pada kualitas berharga penentu arah sikap.',
+  },
+  {
+    id: 'pancasila-027',
+    courseId: 'pancasila',
+    topic: 'Pancasila sebagai Sistem Etika & Politik',
+    type: 'matching',
+    difficulty: 'mudah',
+    instruction: 'Pasangkan setiap jenis norma di kolom kiri dengan contoh bentuk sanksinya di kolom kanan.',
+    prompt: 'Cocokkan empat macam norma dengan karakteristik sanksi utamanya.',
+    pairs: [
+      { left: 'Norma Agama', right: 'Rasa berdosa dan pertanggungjawaban di hadapan Tuhan YME' },
+      { left: 'Norma Kesusilaan', right: 'Rasa bersalah, menyesal, dan malu dalam hati nurani sendiri' },
+      { left: 'Norma Kemasyarakatan', right: 'Teguran, cibiran, atau pengucilan dari lingkungan pergaulan' },
+      { left: 'Norma Hukum', right: 'Denda, pencabutan hak, atau hukuman penjara oleh aparat negara' },
+    ],
+    explanation:
+      'Masing-masing norma ditegakkan dengan jenis sanksi berbeda: spiritual (agama), internal batin (kesusilaan), tekanan sosial (kemasyarakatan), dan paksaan negara yang tegas (hukum).',
+  },
+  {
+    id: 'pancasila-028',
+    courseId: 'pancasila',
+    topic: 'Pancasila sebagai Sistem Etika & Politik',
+    type: 'matching',
+    difficulty: 'sedang',
+    instruction: 'Pasangkan setiap cabang klasifikasi etika di kolom kiri dengan fokus kajian atau contohnya di kolom kanan.',
+    prompt: 'Hubungkan pembagian etika berikut dengan ruang lingkup penerapannya.',
+    pairs: [
+      { left: 'Etika Umum', right: 'Prinsip dasar dan syarat umum manusia bertindak secara etis' },
+      { left: 'Etika Khusus', right: 'Penerapan prinsip etis pada bidang atau peran kehidupan tertentu' },
+      { left: 'Etika Individual', right: 'Kewajiban moral manusia terhadap dirinya sendiri, seperti disiplin dan menjaga kesehatan' },
+      { left: 'Etika Sosial', right: 'Kewajiban manusia sebagai anggota masyarakat, termasuk etika profesi dan politik' },
+    ],
+    explanation:
+      'Etika terbagi atas Etika Umum (prinsip dasar) dan Etika Khusus (penerapan spesifik). Etika Khusus kemudian terbagi menjadi Etika Individual dan Etika Sosial.',
+  },
+
+  // --- ORDERING (pancasila-029) ---
+  {
+    id: 'pancasila-029',
+    courseId: 'pancasila',
+    topic: 'Pancasila sebagai Sistem Etika & Politik',
+    type: 'ordering',
+    difficulty: 'sedang',
+    instruction: 'Susunlah tahapan transformasi nilai Pancasila menjadi aturan yang mengikat secara operasional di masyarakat.',
+    prompt: 'Urutkan proses operasionalisasi Pancasila dari tingkat paling abstrak (#1) hingga penerapan konkret (#4).',
+    items: [
+      'Nilai dasar Pancasila (bersifat umum, abstrak, dan fundamental)',
+      'Norma moral / etika publik (pedoman baik-buruk sikap dan interaksi sosial)',
+      'Norma hukum positif (undang-undang dan peraturan pelaksana teknis)',
+      'Penegakan sanksi tegas dan evaluasi perilaku nyata di ruang publik',
+    ],
+    explanation:
+      'Sila Pancasila tidak langsung menjadi aturan teknis, melainkan ditransformasikan dari nilai dasar menuju norma moral/etika, dikonkretkan menjadi norma hukum positif, lalu ditegakkan dalam praktik nyata.',
+  },
+
+  // =========================================================================
+  // BAB 3: Pancasila sebagai Sistem Filsafat (pancasila-030 .. pancasila-043)
+  // Distribution: 4 mcq, 3 true-false, 3 multi-select, 3 matching, 1 ordering
+  // =========================================================================
+
+  // --- MCQ (pancasila-030 .. pancasila-033) ---
+  {
+    id: 'pancasila-030',
+    courseId: 'pancasila',
+    topic: 'Pancasila sebagai Sistem Filsafat',
+    type: 'mcq',
+    difficulty: 'sedang',
+    instruction: 'Pilih satu jawaban yang paling tepat membedakan filsafat sebagai produk dan proses.',
+    prompt:
+      'Sekelompok mahasiswa berdiskusi secara kritis, mendalam, dan sistematis untuk menguji apakah suatu kebijakan subsidi benar-benar memenuhi asas keadilan sosial. Aktivitas berpikir tersebut mencerminkan filsafat sebagai...',
+    options: [
+      'Produk, karena menghasilkan aturan hukum tertulis',
+      'Etiket, karena berlangsung dalam forum diskusi formal kampus',
+      'Proses, karena berupa kegiatan berpikir kritis dan reflektif untuk mencari kebenaran hakiki',
+      'Ideologi tertutup, karena melarang peserta mengajukan pertanyaan balik',
+    ],
+    correctIndex: 2,
+    explanation:
+      'Filsafat sebagai *proses* adalah aktivitas berfilsafat (berpikir kritis, radikal, sistematis, dan universal), sedangkan filsafat sebagai *produk* adalah hasil pemikiran berupa konsep, ajaran, atau sistem nilai seperti rumusan Pancasila.',
+  },
+  {
+    id: 'pancasila-031',
+    courseId: 'pancasila',
+    topic: 'Pancasila sebagai Sistem Filsafat',
+    type: 'mcq',
+    difficulty: 'mudah',
+    instruction: 'Pilih satu jawaban yang paling tepat mengenai enam cabang filsafat.',
+    prompt:
+      'Cabang filsafat yang secara khusus mengkaji kaidah dan prinsip berpikir lurus agar penarikan kesimpulan terhindar dari sesat pikir disebut...',
+    options: [
+      'Estetika',
+      'Metafisika',
+      'Etika',
+      'Logika',
+    ],
+    correctIndex: 3,
+    explanation:
+      'Logika membahas prinsip berpikir lurus dan penarikan kesimpulan yang sahih. Estetika mengkaji keindahan, metafisika mengkaji hakikat realitas, dan etika mengkaji baik-buruk moral.',
+  },
+  {
+    id: 'pancasila-032',
+    courseId: 'pancasila',
+    topic: 'Pancasila sebagai Sistem Filsafat',
+    type: 'mcq',
+    difficulty: 'sedang',
+    instruction: 'Pilih satu jawaban yang paling tepat mengenai susunan organis Pancasila.',
+    prompt:
+      'Mengapa susunan Pancasila disebut bersifat *organis* atau kesatuan majemuk tunggal?',
+    options: [
+      'Karena kelima sila membentuk satu keutuhan yang tak terpisahkan dan tidak saling bertentangan satu sama lain',
+      'Karena kelima sila dapat dipisahkan dan diterapkan sendiri-sendiri tanpa kehilangan makna dasarnya',
+      'Karena hanya sila pertama dan kelima yang memiliki nilai filosofis kuat',
+      'Karena Pancasila berasal dari ilmu biologi tentang struktur tumbuhan',
+    ],
+    correctIndex: 0,
+    explanation:
+      'Susunan organis (majemuk tunggal) berarti Pancasila terdiri atas lima sila yang merupakan satu kesatuan utuh: setiap sila tidak dapat berdiri sendiri secara terlepas dan tidak boleh dipertentangkan dengan sila lainnya.',
+  },
+  {
+    id: 'pancasila-033',
+    courseId: 'pancasila',
+    topic: 'Pancasila sebagai Sistem Filsafat',
+    type: 'mcq',
+    difficulty: 'sulit',
+    instruction: 'Pilih satu jawaban yang paling tepat mengenai dasar epistemologis Pancasila.',
+    prompt:
+      'Mengapa pengembangan ilmu pengetahuan dan kebijakan dalam perspektif epistemologis Pancasila tidak boleh bersifat bebas nilai semata?',
+    options: [
+      'Karena Pancasila melarang penggunaan metode ilmiah dan observasi empiris',
+      'Karena ilmu pengetahuan hanya dianggap benar apabila diputuskan oleh kelompok politik tertentu',
+      'Karena epistemologi Pancasila mengaitkan sumber dan susunan pengetahuan dengan kerangka moralitas kodrat manusia serta moralitas religius',
+      'Karena Pancasila hanya menerima intuisi pribadi tanpa verifikasi akal budi',
+    ],
+    correctIndex: 2,
+    explanation:
+      'Dasar epistemologis Pancasila memadukan pengetahuan tentang realitas sosial-budaya bangsa dengan tanggung jawab etis dalam kerangka moralitas kodrat manusia dan moralitas religius.',
+  },
+
+  // --- TRUE/FALSE (pancasila-034 .. pancasila-036) ---
+  {
+    id: 'pancasila-034',
+    courseId: 'pancasila',
+    topic: 'Pancasila sebagai Sistem Filsafat',
+    type: 'true-false',
+    difficulty: 'mudah',
+    instruction: 'Tentukan apakah pernyataan berikut Benar atau Salah.',
+    prompt: 'Evaluasi pernyataan mengenai dua dimensi filsafat berikut.',
+    statement:
+      'Filsafat sebagai *produk* merujuk pada kumpulan gagasan, teori, atau sistem nilai hasil perenungan filosofis, sedangkan filsafat sebagai *proses* merujuk pada aktivitas berpikir kritis untuk terus mencari kebenaran.',
+    correctAnswer: true,
+    explanation:
+      'Benar. Keduanya merupakan dua sisi yang tidak terpisahkan dari filsafat: sebagai *proses* (berpikir mendalam) dan sebagai *produk* (sistem pemikiran yang tersusun sistematis).',
+  },
+  {
+    id: 'pancasila-035',
+    courseId: 'pancasila',
+    topic: 'Pancasila sebagai Sistem Filsafat',
     type: 'true-false',
     difficulty: 'sedang',
     instruction: 'Tentukan apakah pernyataan berikut Benar atau Salah.',
-    prompt: 'Evaluasi pernyataan mengenai hubungan Etika Umum dan Etika Khusus.',
+    prompt: 'Evaluasi pernyataan mengenai sifat kesatuan organis sila-sila Pancasila.',
     statement:
-      'Etika Individual merupakan cabang dari Etika Umum yang sama sekali tidak berkaitan dengan prinsip-prinsip moral dasar manusia.',
+      'Berdasarkan susunan organis, suatu negara tetap dapat disebut mengamalkan Pancasila secara utuh apabila hanya menerapkan sila Keadilan Sosial sambil menghapus sila Ketuhanan Yang Maha Esa.',
     correctAnswer: false,
     explanation:
-      'Salah. Etika Individual bersama Etika Sosial merupakan cabang dari Etika Khusus, yaitu penerapan langsung prinsip-prinsip moral dasar yang dipelajari dalam Etika Umum ke ranah diri sendiri dan kehidupan bermasyarakat.',
+      'Salah. Susunan organis (majemuk tunggal) menegaskan kelima sila tidak dapat dipisah-pisahkan; menghilangkan satu sila menghilangkan makna keutuhan Pancasila sebagai sistem.',
+  },
+  {
+    id: 'pancasila-036',
+    courseId: 'pancasila',
+    topic: 'Pancasila sebagai Sistem Filsafat',
+    type: 'true-false',
+    difficulty: 'sedang',
+    instruction: 'Tentukan apakah pernyataan berikut Benar atau Salah.',
+    prompt: 'Evaluasi pernyataan mengenai kaidah hierarkis-piramidal Pancasila.',
+    statement:
+      'Dalam susunan hierarkis-piramidal, Sila Persatuan Indonesia (Sila ke-3) didasari dan dijiwai oleh Sila ke-1 dan ke-2, serta mendasari dan menjiwai Sila ke-4 dan ke-5.',
+    correctAnswer: true,
+    explanation:
+      'Benar. Kaidah piramidal menempatkan setiap sila secara berjenjang: sila yang lebih awal mendasari/menjiwai sila berikutnya, dan sila berikutnya didasari/dijiwai sila sebelumnya.',
+  },
+
+  // --- MULTI-SELECT (pancasila-037 .. pancasila-039) ---
+  {
+    id: 'pancasila-037',
+    courseId: 'pancasila',
+    topic: 'Pancasila sebagai Sistem Filsafat',
+    type: 'multi-select',
+    difficulty: 'mudah',
+    instruction: 'Pilih SEMUA cabang utama filsafat yang tercantum dalam kajian filsafat.',
+    prompt:
+      'Manakah di antara bidang berikut yang termasuk enam cabang utama filsafat?',
+    options: [
+      'Metafisika dan Epistemologi',
+      'Metodologi dan Logika',
+      'Etika dan Estetika',
+      'Akuntansi Biaya dan Pemasaran Digital',
+    ],
+    correctIndices: [0, 1, 2],
+    explanation:
+      'Enam cabang filsafat adalah Metafisika, Epistemologi, Metodologi, Logika, Etika, dan Estetika. Akuntansi biaya dan pemasaran digital adalah disiplin ilmu terapan bisnis, bukan cabang filsafat.',
+  },
+  {
+    id: 'pancasila-038',
+    courseId: 'pancasila',
+    topic: 'Pancasila sebagai Sistem Filsafat',
+    type: 'multi-select',
+    difficulty: 'sedang',
+    instruction: 'Pilih SEMUA ciri yang harus dipenuhi agar sesuatu dapat disebut sebagai suatu sistem.',
+    prompt:
+      'Berdasarkan lima ciri sistem dalam kajian filsafat Pancasila, manakah pernyataan yang benar?',
+    options: [
+      'Merupakan suatu kesatuan dari bagian-bagian',
+      'Setiap bagian memiliki fungsi sendiri-sendiri',
+      'Bagian-bagian saling berhubungan dan saling ketergantungan',
+      'Seluruh bagian diarahkan untuk mencapai tujuan bersama dalam lingkungan yang kompleks',
+      'Bagian-bagian bekerja acak tanpa tujuan bersama agar tidak saling memengaruhi',
+    ],
+    correctIndices: [0, 1, 2, 3],
+    explanation:
+      'Lima ciri sistem meliputi: kesatuan bagian-bagian, fungsi tiap bagian, saling hubungan dan ketergantungan, orientasi tujuan bersama, serta berlangsung dalam lingkungan yang kompleks.',
+  },
+  {
+    id: 'pancasila-039',
+    courseId: 'pancasila',
+    topic: 'Pancasila sebagai Sistem Filsafat',
+    type: 'multi-select',
+    difficulty: 'sulit',
+    instruction: 'Pilih SEMUA unsur yang termasuk ke dalam cakupan nilai kerohanian dalam aksiologi Pancasila.',
+    prompt:
+      'Manakah di antara hal-hal berikut yang tergolong bagian dari nilai kerohanian?',
+    options: [
+      'Nilai kebenaran yang bersumber dari akal/rasio manusia',
+      'Nilai keindahan yang bersumber dari rasa dan apresiasi estetis',
+      'Nilai kebaikan atau moral yang bersumber dari kehendak etis manusia',
+      'Kemeja kerja tahan air yang berfungsi menunjang aktivitas kurir di lapangan',
+    ],
+    correctIndices: [0, 1, 2],
+    explanation:
+      'Nilai kerohanian meliputi kebenaran (rasio), keindahan (rasa/estetis), kebaikan (moral/etis), serta religius (ketuhanan). Kemeja kerja tahan air tergolong nilai material/vital, bukan nilai kerohanian.',
+  },
+
+  // --- MATCHING (pancasila-040 .. pancasila-042) ---
+  {
+    id: 'pancasila-040',
+    courseId: 'pancasila',
+    topic: 'Pancasila sebagai Sistem Filsafat',
+    type: 'matching',
+    difficulty: 'mudah',
+    instruction: 'Pasangkan setiap cabang filsafat di kolom kiri dengan objek kajian utamanya di kolom kanan.',
+    prompt: 'Hubungkan empat cabang filsafat berikut dengan fokus kajian yang tepat.',
+    pairs: [
+      { left: 'Metafisika', right: 'Hakikat realitas dan keberadaan segala sesuatu di balik gejala fisik' },
+      { left: 'Epistemologi', right: 'Hakikat, sumber, batasan, dan validitas pengetahuan manusia' },
+      { left: 'Logika', right: 'Kaidah berpikir lurus dan penarikan kesimpulan yang sahih' },
+      { left: 'Estetika', right: 'Hakikat keindahan, nilai seni, dan pengalaman apresiasi rasa' },
+    ],
+    explanation:
+      'Metafisika membahas hakikat keberadaan, epistemologi membahas sumber/validitas pengetahuan, logika membahas kesahihan berpikir, dan estetika membahas keindahan serta seni.',
+  },
+  {
+    id: 'pancasila-041',
+    courseId: 'pancasila',
+    topic: 'Pancasila sebagai Sistem Filsafat',
+    type: 'matching',
+    difficulty: 'sedang',
+    instruction: 'Pasangkan setiap dasar kesatuan filsafati Pancasila di kolom kiri dengan pertanyaan utamanya di kolom kanan.',
+    prompt: 'Hubungkan tiga dasar filsafati Pancasila dan konsep pendukungnya secara tepat.',
+    pairs: [
+      { left: 'Dasar Ontologis / Antropologis', right: 'Hakikat manusia sebagai pendukung pokok Pancasila yang bersifat *monopluralis*' },
+      { left: 'Dasar Epistemologis', right: 'Sumber, objek, susunan pengetahuan, dan kerangka moralitas kodrat serta religius' },
+      { left: 'Dasar Aksiologis', right: 'Kajian nilai material, nilai vital, dan nilai kerohanian dalam Pancasila' },
+      { left: 'Susunan Organis', right: 'Kesatuan majemuk tunggal kelima sila yang tak terpisahkan dan tak bertentangan' },
+    ],
+    explanation:
+      'Ontologis/antropologis menyoroti subjek manusia *monopluralis*, epistemologis menyoroti sumber dan susunan pengetahuan bermoral, aksiologis menyoroti sistem nilai, dan organis menegaskan keutuhan kelima sila.',
+  },
+  {
+    id: 'pancasila-042',
+    courseId: 'pancasila',
+    topic: 'Pancasila sebagai Sistem Filsafat',
+    type: 'matching',
+    difficulty: 'sedang',
+    instruction: 'Pasangkan setiap kategori nilai aksiologis di kolom kiri dengan contoh konkretnya di kolom kanan.',
+    prompt: 'Cocokkan jenis nilai aksiologis Pancasila berikut dengan contoh yang tepat.',
+    pairs: [
+      { left: 'Nilai Material', right: 'Bahan pangan sehat, pakaian layak, dan air bersih bagi kebutuhan fisik' },
+      { left: 'Nilai Vital', right: 'Alat kerja, komputer riset, dan sarana transportasi penunjang kegiatan' },
+      { left: 'Nilai Kebenaran (Kerohanian)', right: 'Hasil penelitian ilmiah yang jujur, objektif, dan teruji rasional' },
+      { left: 'Nilai Keindahan (Kerohanian)', right: 'Karya musik, arsitektur tradisional, dan seni pertunjukan yang harmonis' },
+    ],
+    explanation:
+      'Nilai material memenuhi kebutuhan fisik, nilai vital menunjang aktivitas, sedangkan kebenaran (rasio) dan keindahan (estetis) merupakan bagian dari nilai kerohanian.',
+  },
+
+  // --- ORDERING (pancasila-043) ---
+  {
+    id: 'pancasila-043',
+    courseId: 'pancasila',
+    topic: 'Pancasila sebagai Sistem Filsafat',
+    type: 'ordering',
+    difficulty: 'mudah',
+    instruction: 'Susunlah urutan sila Pancasila dari dasar/basis terluas (#1) hingga puncak piramida (#5) sesuai susunan hierarkis-piramidal.',
+    prompt: 'Urutkan kelima sila berikut berdasarkan kaidah saling mendasari dan menjiwai dari bawah (#1) ke puncak (#5).',
+    items: [
+      'Ketuhanan Yang Maha Esa',
+      'Kemanusiaan yang Adil dan Beradab',
+      'Persatuan Indonesia',
+      'Kerakyatan yang Dipimpin oleh Hikmat Kebijaksanaan dalam Permusyawaratan/Perwakilan',
+      'Keadilan Sosial bagi Seluruh Rakyat Indonesia',
+    ],
+    explanation:
+      'Urutan hierarkis-piramidal tidak dapat dibalik: Sila ke-1 menjadi basis terluas yang menjiwai sila-sila berikutnya, dan Sila ke-5 menjadi puncak yang didasari serta dijiwai keempat sila sebelumnya.',
   },
 ];

@@ -10,6 +10,7 @@ import {
 } from '@phosphor-icons/react';
 import type { AllProgressState, CourseDefinition, CourseId, QuizMode } from '../types/quiz';
 import { COURSE_THEMES, DECK_ORDER } from '../utils/courseThemes';
+import { getTotalFormulaCount } from '../data/formulas';
 import { getCourseStats } from '../utils/storage';
 import { CourseCard3D } from '../components/CourseCard3D';
 
@@ -40,6 +41,7 @@ export function HomePage({
   const totalQuestions = courses.reduce((s, c) => s + c.questions.length, 0);
   const totalExamples = courses.reduce((s, c) => s + c.solvedExamples.length, 0);
   const totalTopics = courses.reduce((s, c) => s + c.topics.length, 0);
+  const totalFormulas = getTotalFormulaCount();
   const totalAnswered = courses.reduce(
     (s, c) => s + getCourseStats(progress[c.id], c.questions).answeredCount,
     0,
@@ -86,7 +88,7 @@ export function HomePage({
 
             <p className="mt-3.5 max-w-xl text-sm sm:text-base leading-relaxed text-[#334E68] font-medium">
               {courses.length} mata kuliah, {totalTopics} bab materi, {totalQuestions} soal
-              interaktif, dan 106 rumus siap pakai langsung di browser Anda.
+              interaktif, dan {totalFormulas} rumus siap pakai langsung di browser Anda.
             </p>
 
             <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
@@ -150,7 +152,7 @@ export function HomePage({
                 <FunctionIcon className="w-4 h-4 text-[#B45309]" weight="duotone" aria-hidden="true" />
               </span>
               <span className="text-xs font-bold text-[#102A43] leading-tight">
-                106 Rumus Gratis
+                {totalFormulas} Rumus Gratis
               </span>
             </div>
 

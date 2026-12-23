@@ -40,120 +40,6 @@ export const pancasilaEssayQuestions: EssayQuestion[] = [
   {
     id: 'pancasila-e-02',
     courseId: 'pancasila',
-    topic: 'Landasan & Tujuan Pendidikan Pancasila',
-    type: 'essay',
-    difficulty: 'sedang',
-    instruction: 'Susunlah penjelasan hierarkis beserta contoh kebijakan publik dalam 3 sampai 4 kalimat akademik.',
-    prompt:
-      'Uraikan hubungan hierarkis antara empat pilar Tujuan Nasional (Pembukaan UUD 1945 alinea IV), Tujuan Pendidikan Nasional, dan Tujuan Pendidikan Pancasila. Berikan dua contoh kebijakan pemerintah yang mewujudkan pilar Tujuan Nasional yang berbeda.',
-    modelAnswer:
-      'Secara hierarkis, empat pilar Tujuan Nasional dalam Pembukaan UUD 1945 alinea IV (melindungi segenap bangsa dan tumpah darah, memajukan kesejahteraan umum, mencerdaskan kehidupan bangsa, serta ikut melaksanakan ketertiban dunia) menjadi arah normatif tertinggi bagi Tujuan Pendidikan Nasional. Tujuan Pendidikan Nasional selanjutnya diterjemahkan ke dalam Tujuan Pendidikan Pancasila agar lulusan tidak hanya cakap secara akademik, tetapi juga beriman, bertakwa, bermoral, dan berkontribusi pada cita-cita negara. Contoh nyatanya adalah program beasiswa serta pembangunan sekolah di daerah terpencil untuk mencerdaskan kehidupan bangsa, serta misi kemanusiaan atau pasukan perdamaian internasional untuk melaksanakan ketertiban dunia.',
-    explanation:
-      'Pendidikan Pancasila tidak berdiri terpisah dari agenda kebangsaan; seluruh capaian sikap dan kompetensi lulusan diarahkan agar selaras dengan Tujuan Pendidikan Nasional dan empat pilar Tujuan Nasional.',
-    minWords: 30,
-    placeholder: 'Jelaskan hierarki tujuan dan berikan dua contoh kebijakan untuk pilar berbeda...',
-    rubric: [
-      {
-        id: 'r1',
-        label: 'Menyebutkan empat pilar Tujuan Nasional dalam Pembukaan UUD 1945 alinea IV',
-        weight: 35,
-        keywords: ['melindungi', 'kesejahteraan', 'mencerdaskan', 'ketertiban dunia', 'pembukaan', 'alinea'],
-      },
-      {
-        id: 'r2',
-        label: 'Menjelaskan hubungan hierarkis menuju Tujuan Pendidikan Nasional dan Pancasila',
-        weight: 35,
-        keywords: ['hierarki', 'pendidikan nasional', 'pendidikan pancasila', 'lulusan', 'cita-cita', 'selaras'],
-      },
-      {
-        id: 'r3',
-        label: 'Memberikan dua contoh kebijakan publik untuk pilar berbeda',
-        weight: 30,
-        keywords: ['beasiswa', 'sekolah', 'kesehatan', 'pertahanan', 'bencana', 'perdamaian', 'kemanusiaan', 'infrastruktur'],
-      },
-    ],
-  },
-  {
-    id: 'pancasila-e-03',
-    courseId: 'pancasila',
-    topic: 'Landasan & Tujuan Pendidikan Pancasila',
-    type: 'essay',
-    difficulty: 'sedang',
-    instruction: 'Analisis kasus kampus menggunakan keempat sikap atau kemampuan tujuan Pendidikan Pancasila.',
-    prompt:
-      'Di lingkungan kampus, mahasiswa menghadapi tantangan plagiarisme akibat kecerdasan buatan (AI), isu ketimpangan akses belajar, dan gesekan antar kelompok daerah. Jelaskan bagaimana keempat sikap atau kemampuan dalam Tujuan Pendidikan Pancasila diterapkan untuk menyikapi tantangan tersebut.',
-    modelAnswer:
-      'Pertama, sikap bertanggung jawab sesuai hati nurani mendorong mahasiswa menolak plagiarisme dan memanipulasi tugas meskipun tidak diawasi langsung. Kedua, kemampuan mengenali masalah hidup dan kesejahteraan serta cara pemecahannya mendorong lahirnya program solidaritas atau solusi bagi mahasiswa yang kesulitan akses belajar. Ketiga, kemampuan mengenali perubahan iptek dan seni secara kritis memungkinkan mahasiswa memanfaatkan AI secara etis tanpa menyebarkan disinformasi. Keempat, kemampuan memaknai peristiwa sejarah dan nilai budaya bangsa mengarahkan keberagaman asal daerah untuk menggalang persatuan Indonesia.',
-    explanation:
-      'Di samping landasan iman dan takwa kepada Tuhan YME, keempat sikap dan kemampuan tersebut dirancang langsung untuk menjawab tantangan integritas, kesejahteraan sosial, literasi iptek, dan persatuan bangsa.',
-    minWords: 30,
-    placeholder: 'Hubungkan kasus AI, ketimpangan belajar, dan gesekan daerah dengan keempat tujuan...',
-    rubric: [
-      {
-        id: 'r1',
-        label: 'Sikap bertanggung jawab sesuai hati nurani (menolak plagiarisme)',
-        weight: 25,
-        keywords: ['hati nurani', 'tanggung jawab', 'plagiarisme', 'jujur', 'integritas'],
-      },
-      {
-        id: 'r2',
-        label: 'Mengenali masalah hidup dan kesejahteraan serta solusinya',
-        weight: 25,
-        keywords: ['masalah hidup', 'kesejahteraan', 'solusi', 'pemecahan', 'ketimpangan', 'akses'],
-      },
-      {
-        id: 'r3',
-        label: 'Mengenali perkembangan iptek dan seni secara kritis dan etis',
-        weight: 25,
-        keywords: ['iptek', 'teknologi', 'seni', 'kritis', 'etis', 'disinformasi', 'ai'],
-      },
-      {
-        id: 'r4',
-        label: 'Memaknai sejarah dan budaya bangsa untuk menggalang persatuan',
-        weight: 25,
-        keywords: ['sejarah', 'budaya', 'persatuan', 'keberagaman', 'daerah', 'suku'],
-      },
-    ],
-  },
-  {
-    id: 'pancasila-e-04',
-    courseId: 'pancasila',
-    topic: 'Pancasila sebagai Sistem Etika & Politik',
-    type: 'essay',
-    difficulty: 'mudah',
-    instruction: 'Bandingkan ketiga konsep secara tepat beserta penerapannya pada kasus dalam 2 sampai 4 kalimat.',
-    prompt:
-      'Seorang pejabat publik selalu berbicara lembut, tersenyum, dan berpakaian rapi di hadapan warga, tetapi diam-diam memanipulasi nota anggaran bantuan sosial. Bedakan pengertian *etika*, *etiket*, dan *moral*, lalu nilai tindakan pejabat tersebut berdasarkan ketiganya.',
-    modelAnswer:
-      'Etiket (*etiquette*) menyangkut tata krama dan kesopanan lahiriah dalam interaksi sosial, moral (*mos* atau *morale*) berkaitan dengan keyakinan batin internal seseorang tentang baik dan buruk, sedangkan etika (*ethos*) merupakan refleksi kritis serta wujud perilaku substansial manusia dalam lingkungannya. Dalam kasus tersebut, pejabat itu memenuhi etiket lahiriah karena tampil sopan dan rapi di depan publik. Namun, tindakannya tetap melanggar substansi etika sekaligus mencerminkan kerusakan kesadaran moral internal karena manipulasi anggaran merugikan hak masyarakat.',
-    explanation:
-      'Kesopanan lahiriah (etiket) tidak dapat membenarkan kecurangan substansial. Evaluasi menyeluruh atas perilaku publik selalu menuntut keselarasan antara moral batin, etika tindakan, dan etiket pergaulan.',
-    minWords: 25,
-    placeholder: 'Bedakan etika, etiket, dan moral lalu nilai perilaku pejabat tersebut...',
-    rubric: [
-      {
-        id: 'r1',
-        label: 'Menjelaskan pengertian etiket sebagai tata krama lahiriah',
-        weight: 30,
-        keywords: ['etiket', 'etiquette', 'lahiriah', 'sopan', 'tata krama', 'rapi'],
-      },
-      {
-        id: 'r2',
-        label: 'Menjelaskan perbedaan moral (batin internal) dan etika (refleksi kritis/substansi)',
-        weight: 40,
-        keywords: ['moral', 'batin', 'internal', 'etika', 'ethos', 'substansi', 'kritis'],
-      },
-      {
-        id: 'r3',
-        label: 'Menilai kasus dengan tepat (memenuhi etiket namun melanggar etika dan moral)',
-        weight: 30,
-        keywords: ['memenuhi etiket', 'melanggar', 'manipulasi', 'tidak beretika', 'curang', 'anggaran'],
-      },
-    ],
-  },
-  {
-    id: 'pancasila-e-05',
-    courseId: 'pancasila',
     topic: 'Pancasila sebagai Sistem Etika & Politik',
     type: 'essay',
     difficulty: 'sedang',
@@ -188,151 +74,7 @@ export const pancasilaEssayQuestions: EssayQuestion[] = [
     ],
   },
   {
-    id: 'pancasila-e-06',
-    courseId: 'pancasila',
-    topic: 'Pancasila sebagai Sistem Etika & Politik',
-    type: 'essay',
-    difficulty: 'sedang',
-    instruction: 'Evaluasi kasus jabatan publik menggunakan nilai etika berbangsa dan amanat penyelenggara negara.',
-    prompt:
-      'Sebuah fasilitas umum roboh akibat kelalaian pengawasan pejabat yang berwenang. Jelaskan bagaimana enam nilai pokok etika berbangsa dan dua amanat pokok penyelenggara negara seharusnya membimbing sikap pejabat tersebut dalam mempertanggungjawabkan kejadian ini.',
-    modelAnswer:
-      'Enam nilai pokok etika berbangsa mencakup jujur, amanah, keteladanan, toleransi, rasa malu untuk berbuat tercela, serta tanggung jawab menjaga kehormatan bangsa. Sejalan dengan nilai tersebut, pejabat yang lalai wajib bersikap jujur membuka fakta anggaran dan pengawasan, tidak mengintervensi audit hukum, serta menanggung kesalahan secara ksatria. Hal ini sesuai dengan dua amanat pokok penyelenggara negara dalam etika politik Pancasila, yaitu memberikan pelayanan publik terbaik bagi masyarakat dan berjiwa besar siap mengundurkan diri apabila terbukti bersalah atau gagal mengemban amanat.',
-    explanation:
-      'Jabatan publik bukan hak milik pribadi melainkan kepercayaan rakyat. Kejujuran, rasa malu, keterbukaan audit, dan kesiapan mundur merupakan wujud nyata tanggung jawab etis penyelenggara negara.',
-    minWords: 30,
-    placeholder: 'Sebutkan nilai pokok etika berbangsa dan dua amanat penyelenggara negara dalam kasus ini...',
-    rubric: [
-      {
-        id: 'r1',
-        label: 'Menyebutkan nilai pokok etika berbangsa (jujur, amanah, keteladanan, toleransi, rasa malu, tanggung jawab)',
-        weight: 35,
-        keywords: ['jujur', 'amanah', 'keteladanan', 'toleransi', 'rasa malu', 'tanggung jawab', 'kehormatan'],
-      },
-      {
-        id: 'r2',
-        label: 'Menjelaskan amanat pelayanan publik yang baik serta transparansi fakta',
-        weight: 30,
-        keywords: ['pelayanan publik', 'transparan', 'audit', 'fakta', 'hukum', 'akuntabel'],
-      },
-      {
-        id: 'r3',
-        label: 'Menjelaskan amanat siap mengundurkan diri bila melanggar etika atau gagal',
-        weight: 35,
-        keywords: ['mundur', 'mengundurkan diri', 'berjiwa besar', 'melanggar', 'gagal', 'jabatan'],
-      },
-    ],
-  },
-  {
-    id: 'pancasila-e-07',
-    courseId: 'pancasila',
-    topic: 'Pancasila sebagai Sistem Etika & Politik',
-    type: 'essay',
-    difficulty: 'sulit',
-    instruction: 'Analisis penyebab kemunduran etika berbangsa dan kaitannya dengan target etika politik dalam 3 sampai 4 kalimat.',
-    prompt:
-      'Uraikan minimal empat faktor domestik penyebab kemunduran etika kehidupan berbangsa di Indonesia, lalu jelaskan mengapa pembenahan faktor-faktor tersebut penting untuk mencapai tiga target etika politik dan pemerintahan.',
-    modelAnswer:
-      'Faktor domestik kemunduran etika berbangsa meliputi pemahaman ajaran agama yang sempit dan eksklusif, praktik sentralisasi kekuasaan yang memicu fanatisme daerah, lemahnya pemahaman terhadap kebhinekaan, ketidakadilan ekonomi yang memperlebar kesenjangan sosial, serta kurangnya keteladanan para pemimpin. Jika tidak dibenahi, faktor-faktor ini merusak kepercayaan publik, memicu konflik horizontal, dan melemahkan supremasi hukum. Oleh karena itu, perbaikan etika berbangsa sangat menentukan tercapainya tiga target etika politik dan pemerintahan, yakni pemerintahan yang bersih, efisien, dan efektif; suasana politik yang demokratis dan menghargai perbedaan; serta kehidupan politik yang bermartabat, menjunjung HAM, dan taat hukum.',
-    explanation:
-      'Tiga target etika politik tidak dapat tercapai hanya lewat aturan formal apabila akar masalah domestik seperti ketidakadilan ekonomi, pemahaman sempit, dan krisis keteladanan tidak diperbaiki.',
-    minWords: 30,
-    placeholder: 'Sebutkan faktor domestik kemunduran etika berbangsa dan tiga target etika politik...',
-    rubric: [
-      {
-        id: 'r1',
-        label: 'Menyebutkan minimal empat faktor domestik kemunduran etika berbangsa',
-        weight: 35,
-        keywords: ['agama', 'sempit', 'sentralisasi', 'fanatisme', 'kebhinekaan', 'ketidakadilan', 'keteladanan'],
-      },
-      {
-        id: 'r2',
-        label: 'Menjelaskan dampak negatif faktor tersebut terhadap kepercayaan atau persatuan',
-        weight: 30,
-        keywords: ['konflik', 'kesenjangan', 'kepercayaan', 'eksklusif', 'persaudaraan', 'merusak'],
-      },
-      {
-        id: 'r3',
-        label: 'Mengaitkan dengan tiga target etika politik dan pemerintahan',
-        weight: 35,
-        keywords: ['bersih', 'efisien', 'efektif', 'demokratis', 'ham', 'taat hukum', 'bermartabat'],
-      },
-    ],
-  },
-  {
-    id: 'pancasila-e-08',
-    courseId: 'pancasila',
-    topic: 'Pancasila sebagai Sistem Filsafat',
-    type: 'essay',
-    difficulty: 'mudah',
-    instruction: 'Jawablah dengan membedakan dua dimensi filsafat dan sifat keutuhan Pancasila dalam 2 sampai 4 kalimat.',
-    prompt:
-      'Jelaskan perbedaan antara filsafat sebagai *proses* dan filsafat sebagai *produk*, lalu uraikan makna susunan *organis* (majemuk tunggal) Pancasila beserta konsekuensinya apabila salah satu sila dihilangkan dari praktik bernegara.',
-    modelAnswer:
-      'Filsafat sebagai *proses* adalah aktivitas berfilsafat berupa kegiatan berpikir kritis, mendalam, radikal, dan sistematis untuk mencari kebenaran hakiki, sedangkan filsafat sebagai *produk* adalah hasil perenungan berupa konsep, ajaran, atau sistem nilai seperti rumusan Pancasila. Sebagai suatu sistem, susunan Pancasila bersifat *organis* atau majemuk tunggal, artinya kelima sila merupakan satu kesatuan utuh yang saling bergantung dan tidak boleh saling bertentangan. Konsekuensinya, tidak ada satu sila pun yang dapat dipisahkan atau dihilangkan karena tindakan tersebut akan merusak makna keseluruhan Pancasila.',
-    explanation:
-      'Dalam kajian filsafat, berpikir kritis (proses) melahirkan sistem pemikiran utuh (produk). Susunan organis Pancasila menolak upaya memilih sila tertentu sambil mengabaikan sila lainnya.',
-    minWords: 25,
-    placeholder: 'Bedakan filsafat proses vs produk dan jelaskan akibat jika satu sila dihilangkan...',
-    rubric: [
-      {
-        id: 'r1',
-        label: 'Membedakan filsafat sebagai proses (aktivitas berpikir) dan produk (sistem nilai)',
-        weight: 35,
-        keywords: ['proses', 'produk', 'berpikir kritis', 'aktivitas', 'sistem nilai', 'hasil'],
-      },
-      {
-        id: 'r2',
-        label: 'Menjelaskan susunan organis / majemuk tunggal Pancasila',
-        weight: 35,
-        keywords: ['organis', 'majemuk tunggal', 'kesatuan', 'utuh', 'bergantung', 'bertentangan'],
-      },
-      {
-        id: 'r3',
-        label: 'Menjelaskan konsekuensi bila satu sila dihilangkan',
-        weight: 30,
-        keywords: ['dihilangkan', 'dipisahkan', 'merusak', 'makna', 'tidak utuh'],
-      },
-    ],
-  },
-  {
-    id: 'pancasila-e-09',
-    courseId: 'pancasila',
-    topic: 'Pancasila sebagai Sistem Filsafat',
-    type: 'essay',
-    difficulty: 'sedang',
-    instruction: 'Uraikan kaidah piramidal Pancasila dan contoh penerapannya dalam 3 sampai 4 kalimat akademik.',
-    prompt:
-      'Jelaskan kaidah hubungan sila-sila Pancasila dalam susunan hierarkis-piramidal, khususnya posisi Sila ke-1, Sila ke-3, dan Sila ke-5. Berikan satu contoh kebijakan publik yang memperlihatkan bagaimana kelima sila saling menjiwai.',
-    modelAnswer:
-      'Dalam susunan hierarkis-piramidal, urutan sila tidak dapat dibalik karena setiap sila sebelumnya mendasari dan menjiwai sila sesudahnya. Sila ke-1 (Ketuhanan Yang Maha Esa) menempati basis terluas yang meliputi dan menjiwai sila ke-2 hingga ke-5; Sila ke-3 (Persatuan Indonesia) didasari dan dijiwai sila ke-1 serta ke-2 sekaligus mendasari sila ke-4 dan ke-5; sedangkan Sila ke-5 (Keadilan Sosial) menjadi puncak tujuan yang didasari dan dijiwai sila ke-1 hingga ke-4. Sebagai contoh, kebijakan layanan kesehatan merata di daerah terpencil lahir dari nilai moral ketuhanan dan penghormatan kemanusiaan, memperkokoh persatuan nasional, diputuskan lewat musyawarah perwakilan, dan bertujuan mewujudkan keadilan sosial.',
-    explanation:
-      'Struktur hierarkis-piramidal memastikan keadilan sosial di Indonesia bukan keadilan materialistis yang terlepas dari ketuhanan, kemanusiaan, persatuan, dan demokrasi permusyawaratan.',
-    minWords: 30,
-    placeholder: 'Jelaskan posisi Sila ke-1, ke-3, ke-5 dan berikan satu contoh kebijakan publik...',
-    rubric: [
-      {
-        id: 'r1',
-        label: 'Menjelaskan prinsip saling mendasari dan menjiwai (urutan tidak dapat dibalik)',
-        weight: 30,
-        keywords: ['hierarkis', 'piramidal', 'mendasari', 'menjiwai', 'dibalik', 'berjenjang'],
-      },
-      {
-        id: 'r2',
-        label: 'Menjelaskan posisi Sila ke-1 (basis), Sila ke-3 (tengah), dan Sila ke-5 (puncak)',
-        weight: 40,
-        keywords: ['basis', 'puncak', 'ketuhanan', 'persatuan', 'keadilan sosial', 'dijiwai'],
-      },
-      {
-        id: 'r3',
-        label: 'Memberikan contoh kebijakan publik yang mencerminkan keterkaitan antarsila',
-        weight: 30,
-        keywords: ['kebijakan', 'kesehatan', 'pendidikan', 'musyawarah', 'merata', 'kemanusiaan'],
-      },
-    ],
-  },
-  {
-    id: 'pancasila-e-10',
+    id: 'pancasila-e-03',
     courseId: 'pancasila',
     topic: 'Pancasila sebagai Sistem Filsafat',
     type: 'essay',
@@ -367,44 +109,302 @@ export const pancasilaEssayQuestions: EssayQuestion[] = [
       },
     ],
   },
+  {
+    id: 'pancasila-e-04',
+    courseId: 'pancasila',
+    topic: 'Hukum Dasar & Kedudukan UUD 1945',
+    type: 'essay',
+    difficulty: 'mudah',
+    instruction: 'Jawablah secara terstruktur dalam 2 sampai 4 kalimat akademik mengenai hukum dasar tertulis dan konvensi.',
+    prompt:
+      'Jelaskan perbedaan antara hukum dasar tertulis dan hukum dasar tidak tertulis (konvensi ketatanegaraan), syarat agar suatu konvensi sah diterapkan dalam negara hukum Indonesia, serta berikan dua contoh praktiknya dalam ketatanegaraan Indonesia.',
+    modelAnswer:
+      'Hukum dasar tertulis (UUD 1945) adalah aturan dasar negara yang dituangkan secara resmi dalam naskah tertulis dan disahkan melalui prosedur formal, sedangkan hukum dasar tidak tertulis atau konvensi ketatanegaraan merupakan kebiasaan yang hidup serta terpelihara dalam praktik penyelenggaraan negara. Agar sah diterapkan, konvensi tidak boleh bertentangan dengan UUD 1945, bersifat melengkapi atau mengisi kekosongan aturan praktis, serta diterima dan ditaati secara berulang. Contoh konvensi di Indonesia adalah Pidato Kenegaraan Presiden setiap tanggal 16 Agustus di hadapan DPR/MPR dan penyampaian keterangan pemerintah mengenai Rancangan Anggaran Pendapatan dan Belanja Negara (RAPBN).',
+    explanation:
+      'UUD 1945 sebagai hukum dasar tertulis hanya memuat garis besar; konvensi ketatanegaraan membantu melengkapi praktik penyelenggaraan negara selama tetap sejalan dengan konstitusi tertulis.',
+    minWords: 25,
+    placeholder: 'Bedakan hukum dasar tertulis vs konvensi, syaratnya, dan dua contoh di Indonesia...',
+    rubric: [
+      {
+        id: 'r1',
+        label: 'Membedakan hukum dasar tertulis (UUD 1945) dan tidak tertulis (konvensi ketatanegaraan)',
+        weight: 35,
+        keywords: ['tertulis', 'tidak tertulis', 'konvensi', 'ketatanegaraan', 'uud 1945', 'kebiasaan'],
+      },
+      {
+        id: 'r2',
+        label: 'Menjelaskan syarat konvensi tidak bertentangan dengan UUD 1945 dan melengkapi praktik',
+        weight: 35,
+        keywords: ['tidak bertentangan', 'melengkapi', 'kekosongan', 'berulang', 'ditaati', 'sah'],
+      },
+      {
+        id: 'r3',
+        label: 'Memberikan dua contoh praktik konvensi ketatanegaraan Indonesia',
+        weight: 30,
+        keywords: ['pidato kenegaraan', '16 agustus', 'rapbn', 'presiden', 'dpr', 'keterangan pemerintah'],
+      },
+    ],
+  },
+  {
+    id: 'pancasila-e-05',
+    courseId: 'pancasila',
+    topic: 'Hukum Dasar & Kedudukan UUD 1945',
+    type: 'essay',
+    difficulty: 'sedang',
+    instruction: 'Analisis sifat UUD 1945 dan konsekuensi asas *lex superior derogat legi inferiori* dalam 3 sampai 4 kalimat akademik.',
+    prompt:
+      'Mengapa UUD 1945 dapat disebut sekaligus bersifat supel (fleksibel) dan kaku (*rigid*)? Jelaskan pula bagaimana asas *lex superior derogat legi inferiori* bekerja dalam hierarki UU No. 12 Tahun 2011 Pasal 7 apabila suatu Perda atau Undang-Undang bertentangan dengan UUD 1945.',
+    modelAnswer:
+      'UUD 1945 bersifat supel atau fleksibel karena hanya memuat aturan pokok dan garis besar sehingga mudah mengikuti perkembangan zaman melalui peraturan pelaksana di bawahnya, sekaligus bersifat kaku (*rigid*) karena prosedur perubahannya lebih ketat dibanding undang-undang biasa sebagaimana diatur Pasal 37. Dalam hierarki UU No. 12 Tahun 2011 Pasal 7 (UUD NRI 1945, TAP MPR, UU/Perppu, PP, Perpres, Perda Provinsi, dan Perda Kabupaten/Kota), asas *lex superior derogat legi inferiori* menegaskan bahwa peraturan yang lebih tinggi mengesampingkan peraturan yang lebih rendah. Oleh sebab itu, jika suatu UU atau Perda bertentangan dengan UUD 1945, aturan tersebut tidak sah secara konstitusional dan dapat dibatalkan melalui mekanisme uji materiil di Mahkamah Konstitusi (untuk UU terhadap UUD 1945) atau Mahkamah Agung (untuk peraturan di bawah UU terhadap UU).',
+    explanation:
+      'Kombinasi sifat supel dan kaku menjaga stabilitas nilai dasar negara sekaligus memberi ruang adaptasi. Asas *lex superior* memastikan kesatuan tata hukum dari puncak konstitusi hingga tingkat daerah.',
+    minWords: 30,
+    placeholder: 'Jelaskan sifat supel vs kaku UUD 1945 dan penerapan asas lex superior pada UU/Perda...',
+    rubric: [
+      {
+        id: 'r1',
+        label: 'Menjelaskan mengapa UUD 1945 sekaligus supel/fleksibel dan kaku/rigid',
+        weight: 35,
+        keywords: ['supel', 'fleksibel', 'kaku', 'rigid', 'aturan pokok', 'pasal 37', 'perkembangan zaman'],
+      },
+      {
+        id: 'r2',
+        label: 'Menguraikan asas lex superior dalam hierarki UU No. 12 Tahun 2011 Pasal 7',
+        weight: 35,
+        keywords: ['lex superior', 'uu no. 12 tahun 2011', 'pasal 7', 'hierarki', 'tap mpr', 'perppu', 'perpres', 'perda'],
+      },
+      {
+        id: 'r3',
+        label: 'Menjelaskan konsekuensi bila UU atau Perda bertentangan dengan UUD 1945',
+        weight: 30,
+        keywords: ['bertentangan', 'dibatalkan', 'uji materiil', 'mahkamah konstitusi', 'mahkamah agung', 'konstitusional'],
+      },
+    ],
+  },
+  {
+    id: 'pancasila-e-06',
+    courseId: 'pancasila',
+    topic: 'Pembukaan UUD 1945 & Pokok Pikiran',
+    type: 'essay',
+    difficulty: 'sedang',
+    instruction: 'Uraikan kedudukan Pembukaan dan keterkaitan keempat Pokok Pikiran dengan pasal Batang Tubuh dalam 3 sampai 4 kalimat.',
+    prompt:
+      'Meskipun Batang Tubuh UUD 1945 telah diamandemen empat kali, mengapa Pembukaan UUD 1945 bersifat tetap dan tidak dapat diubah? Jelaskan pula hubungan keempat Pokok Pikiran dalam Pembukaan UUD 1945 dengan pasal-pasal konkret pada Batang Tubuh.',
+    modelAnswer:
+      'Pembukaan UUD 1945 bersifat tetap dan tidak dapat diubah karena berfungsi sebagai kaidah fundamental negara (*staatsfundamentalnorm*) yang memuat dasar negara Pancasila, cita-cita kemerdekaan, serta tujuan negara yang melekat pada Proklamasi 17 Agustus 1945, sehingga mengubahnya berarti membubarkan Negara Kesatuan Republik Indonesia yang diproklamasikan. Keempat Pokok Pikiran Pembukaan selanjutnya dijabarkan ke dalam Batang Tubuh: Pokok Pikiran pertama (Persatuan) tampak pada Pasal 1 ayat (1) mengenai negara kesatuan serta Pasal 35 sampai 36B tentang identitas nasional. Pokok Pikiran kedua (Keadilan Sosial) diwujudkan pada Pasal 33 dan Pasal 34 mengenai perekonomian dan kesejahteraan sosial, Pokok Pikiran ketiga (Kedaulatan Rakyat) tampak pada Pasal 1 ayat (2), Pasal 2 sampai 3, serta Pasal 22E tentang pemilu, dan Pokok Pikiran keempat (Ketuhanan YME menurut dasar kemanusiaan yang adil dan beradab) dijabarkan dalam Pasal 29 serta Pasal 28E.',
+    explanation:
+      'Batang Tubuh dapat disesuaikan dengan perkembangan ketatanegaraan selama tetap bersumber pada empat Pokok Pikiran dan dasar filosofis Pancasila di dalam Pembukaan UUD 1945.',
+    minWords: 30,
+    placeholder: 'Jelaskan alasan Pembukaan tidak dapat diubah dan hubungkan 4 Pokok Pikiran dengan pasal UUD 1945...',
+    rubric: [
+      {
+        id: 'r1',
+        label: 'Menjelaskan kedudukan Pembukaan yang tetap dan alasan tidak dapat diubah',
+        weight: 35,
+        keywords: ['tetap', 'tidak dapat diubah', 'staatsfundamentalnorm', 'proklamasi', 'membubarkan', 'dasar negara', 'pancasila'],
+      },
+      {
+        id: 'r2',
+        label: 'Menyebutkan keempat Pokok Pikiran Pembukaan UUD 1945 secara tepat',
+        weight: 35,
+        keywords: ['persatuan', 'keadilan sosial', 'kedaulatan rakyat', 'ketuhanan', 'kemanusiaan', 'pokok pikiran'],
+      },
+      {
+        id: 'r3',
+        label: 'Mengaitkan keempat Pokok Pikiran dengan pasal konkret Batang Tubuh',
+        weight: 30,
+        keywords: ['pasal 1', 'pasal 29', 'pasal 33', 'pasal 34', 'pasal 22e', 'batang tubuh', 'pasal 35'],
+      },
+    ],
+  },
+  {
+    id: 'pancasila-e-07',
+    courseId: 'pancasila',
+    topic: 'Sistem Pemerintahan, Lembaga Negara & HAM',
+    type: 'essay',
+    difficulty: 'sedang',
+    instruction: 'Analisis mekanisme saling mengawasi dan mengimbangi antarlembaga negara dalam 3 sampai 4 kalimat akademik.',
+    prompt:
+      'Pasca-amandemen UUD 1945, Indonesia menghapus kedudukan MPR sebagai lembaga tertinggi negara dan menerapkan prinsip *checks and balances*. Jelaskan bagaimana prinsip tersebut bekerja dalam hubungan antara Presiden, DPR, Mahkamah Agung (MA), dan Mahkamah Konstitusi (MK) sehingga mencegah kekuasaan absolut.',
+    modelAnswer:
+      'Prinsip *checks and balances* menempatkan seluruh lembaga negara pada kedudukan sejajar sehingga tidak ada satu lembaga pun yang memegang kekuasaan absolut atau membawahi lembaga lainnya. Presiden dan DPR saling mengimbangi dalam pembentukan undang-undang serta penyusunan APBN; DPR menjalankan fungsi pengawasan melalui hak interpelasi, angket, dan menyatakan pendapat, tetapi Presiden tidak dapat membubarkan DPR (Pasal 7C) dan tidak bertanggung jawab kepada DPR karena dipilih langsung oleh rakyat. Di ranah yudikatif yang independen, MK mengimbangi DPR dan Presiden melalui pengujian UU terhadap UUD 1945 (*judicial review*), penyelesaian sengketa kewenangan lembaga negara, serta putusan atas pendapat DPR dalam proses pemakzulan. Sementara itu, MA menjaga supremasi hukum di puncak empat lingkungan peradilan dan menguji peraturan di bawah UU terhadap UU agar kebijakan eksekutif tetap patuh pada undang-undang.',
+    explanation:
+      'Keseimbangan kekuasaan pasca-amandemen menuntut pembagian fungsi yang jelas sekaligus mekanisme kontrol timbal balik antar cabang eksekutif, legislatif, dan yudikatif.',
+    minWords: 30,
+    placeholder: 'Jelaskan cara kerja checks and balances antara Presiden, DPR, MA, dan MK...',
+    rubric: [
+      {
+        id: 'r1',
+        label: 'Menjelaskan makna checks and balances dan penghapusan lembaga tertinggi negara',
+        weight: 25,
+        keywords: ['checks and balances', 'lembaga tertinggi', 'sejajar', 'absolut', 'saling mengimbangi', 'mpr'],
+      },
+      {
+        id: 'r2',
+        label: 'Menjelaskan keseimbangan dan pengawasan antara Presiden dan DPR',
+        weight: 25,
+        keywords: ['presiden', 'dpr', 'legislasi', 'apbn', 'pengawasan', 'membubarkan', 'pasal 7c'],
+      },
+      {
+        id: 'r3',
+        label: 'Menjelaskan peran MK dalam mengimbangi kekuasaan legislatif dan eksekutif',
+        weight: 25,
+        keywords: ['mk', 'mahkamah konstitusi', 'uu terhadap uud', 'judicial review', 'sengketa', 'pemakzulan'],
+      },
+      {
+        id: 'r4',
+        label: 'Menjelaskan peran MA sebagai kekuasaan kehakiman independen dan penguji aturan di bawah UU',
+        weight: 25,
+        keywords: ['ma', 'mahkamah agung', 'di bawah uu', 'kasasi', 'independen', 'peradilan'],
+      },
+    ],
+  },
+  {
+    id: 'pancasila-e-08',
+    courseId: 'pancasila',
+    topic: 'Sistem Pemerintahan, Lembaga Negara & HAM',
+    type: 'essay',
+    difficulty: 'sulit',
+    instruction: 'Analisis keseimbangan jaminan HAM dan pembatasan konstitusionalnya pada kasus ruang digital.',
+    prompt:
+      'Seorang pengguna media sosial menyebarkan hoaks yang memicu kebencian antar kelompok dengan dalih kebebasan berekspresi. Analisislah kasus tersebut dengan membedakan jaminan HAM pada Pasal 28A sampai 28I (termasuk *non-derogable rights* pada Pasal 28I ayat (1)) serta kewajiban menghormati hak orang lain dan pembatasan oleh undang-undang pada Pasal 28J.',
+    modelAnswer:
+      'UUD 1945 menjamin spektrum luas hak asasi manusia dalam Pasal 28A sampai 28I, termasuk kebebasan berkomunikasi dan menyampaikan pendapat (Pasal 28E ayat (3) dan 28F), serta menetapkan *non-derogable rights* pada Pasal 28I ayat (1) yakni hak yang tidak dapat dikurangi dalam keadaan apa pun seperti hak untuk hidup, tidak disiksa, kemerdekaan pikiran dan hati nurani, beragama, tidak diperbudak, diakui sebagai pribadi di hadapan hukum, dan tidak dituntut atas dasar hukum yang berlaku surut. Namun, hak berekspresi tidak bersifat mutlak tanpa batas karena Pasal 28J ayat (1) mewajibkan setiap orang menghormati hak asasi orang lain dalam tertib kehidupan bermasyarakat, berbangsa, dan bernegara. Sejalan dengan Pasal 28J ayat (2), dalam menjalankan hak dan kebebasannya setiap orang wajib tunduk pada pembatasan yang ditetapkan dengan undang-undang untuk menjamin pengakuan serta penghormatan atas hak orang lain, pertimbangan moral, nilai-nilai agama, keamanan, dan ketertiban umum. Oleh karena itu, penyebaran hoaks dan ujaran kebencian tidak dilindungi sebagai kebebasan berekspresi yang sah dan dapat diproses secara hukum.',
+    explanation:
+      'Konstitusi Indonesia melindungi hak dasar secara tegas termasuk hak yang tidak dapat dikurangi (*non-derogable*), namun pelaksanaan kebebasan di ruang publik tetap dibingkai oleh kewajiban asasi dan pembatasan proporsional berbasis undang-undang.',
+    minWords: 30,
+    placeholder: 'Hubungkan Pasal 28A-28I (non-derogable rights) dengan Pasal 28J pada kasus hoaks/ujaran kebencian...',
+    rubric: [
+      {
+        id: 'r1',
+        label: 'Menjelaskan jaminan HAM Pasal 28A-28I termasuk non-derogable rights Pasal 28I ayat (1)',
+        weight: 35,
+        keywords: ['pasal 28a', 'pasal 28i', 'non-derogable rights', 'hak hidup', 'beragama', 'surut', 'tidak dapat dikurangi'],
+      },
+      {
+        id: 'r2',
+        label: 'Menjelaskan kewajiban menghormati hak orang lain dan pembatasan UU pada Pasal 28J',
+        weight: 35,
+        keywords: ['pasal 28j', 'menghormati', 'pembatasan', 'undang-undang', 'ketertiban umum', 'moral', 'nilai-nilai agama'],
+      },
+      {
+        id: 'r3',
+        label: 'Menerapkan analisis keseimbangan hak dan batas pada kasus ujaran kebencian atau hoaks',
+        weight: 30,
+        keywords: ['ujaran kebencian', 'hoaks', 'media sosial', 'kebebasan berekspresi', 'hukum', 'merugikan', 'mutlak'],
+      },
+    ],
+  },
+  {
+    id: 'pancasila-e-09',
+    courseId: 'pancasila',
+    topic: 'Lambang Negara, Amandemen & Aturan Peralihan',
+    type: 'essay',
+    difficulty: 'mudah',
+    instruction: 'Jawablah secara runtut dalam 2 sampai 4 kalimat mengenai Bab XV UUD 1945 dan UU No. 24 Tahun 2009.',
+    prompt:
+      'Uraikan keempat identitas nasional yang diatur dalam Bab XV UUD 1945 (Pasal 35, 36, 36A, dan 36B) beserta fungsinya bagi bangsa Indonesia, lalu jelaskan tanggung jawab warga negara dan adanya sanksi hukum menurut UU No. 24 Tahun 2009.',
+    modelAnswer:
+      'Bab XV UUD 1945 menetapkan empat identitas nasional negara: Bendera Negara Sang Merah Putih (Pasal 35), Bahasa Negara Bahasa Indonesia (Pasal 36), Lambang Negara Garuda Pancasila dengan semboyan Bhinneka Tunggal Ika (Pasal 36A), dan Lagu Kebangsaan Indonesia Raya (Pasal 36B). Keempatnya berfungsi sebagai pemersatu bangsa yang majemuk, penanda jati diri nasional, serta simbol kedaulatan dan kehormatan Negara Kesatuan Republik Indonesia. Oleh karena itu, setiap warga negara bertanggung jawab menjaga, memelihara, dan menggunakannya secara patut sesuai tata cara resmi, sebab UU No. 24 Tahun 2009 mengatur larangan perbuatan merendahkan kehormatan simbol negara beserta ancaman sanksi pidana penjara maupun denda.',
+    explanation:
+      'Pengaturan simbol negara pada tingkat konstitusi dan UU No. 24 Tahun 2009 menegaskan bahwa bendera, bahasa, lambang negara, dan lagu kebangsaan bukan sekadar hiasan seremonial, melainkan penopang persatuan dan wibawa hukum negara.',
+    minWords: 25,
+    placeholder: 'Sebutkan Pasal 35-36B, fungsi identitas nasional, tanggung jawab warga, dan UU No. 24 Tahun 2009...',
+    rubric: [
+      {
+        id: 'r1',
+        label: 'Menyebutkan empat identitas nasional Bab XV UUD 1945 beserta pasalnya',
+        weight: 40,
+        keywords: ['pasal 35', 'pasal 36', 'pasal 36a', 'pasal 36b', 'merah putih', 'bahasa indonesia', 'garuda pancasila', 'indonesia raya'],
+      },
+      {
+        id: 'r2',
+        label: 'Menjelaskan fungsi identitas nasional sebagai pemersatu, jati diri, dan simbol kedaulatan',
+        weight: 30,
+        keywords: ['identitas nasional', 'pemersatu', 'kedaulatan', 'bhinneka tunggal ika', 'jati diri', 'kehormatan'],
+      },
+      {
+        id: 'r3',
+        label: 'Menjelaskan tanggung jawab warga negara dan sanksi dalam UU No. 24 Tahun 2009',
+        weight: 30,
+        keywords: ['uu no. 24 tahun 2009', 'tanggung jawab', 'menghormati', 'sanksi', 'pidana', 'denda', 'merendahkan'],
+      },
+    ],
+  },
+  {
+    id: 'pancasila-e-10',
+    courseId: 'pancasila',
+    topic: 'Lambang Negara, Amandemen & Aturan Peralihan',
+    type: 'essay',
+    difficulty: 'sulit',
+    instruction: 'Susunlah penjelasan lengkap mengenai Pasal 37, lima Kesepakatan Dasar MPR, serta Aturan Peralihan dan Tambahan.',
+    prompt:
+      'Jelaskan prosedur perubahan pasal UUD 1945 menurut Pasal 37 beserta lima Kesepakatan Dasar MPR dalam amandemen. Kemudian, uraikan peran Aturan Peralihan dalam mencegah *rechtsvacuum* (kekosongan hukum) serta fungsi Aturan Tambahan pasca-amandemen keempat.',
+    modelAnswer:
+      'Menurut Pasal 37 UUD 1945, usul perubahan pasal dapat diagendakan bila diajukan oleh sekurang-kurangnya 1/3 dari jumlah anggota MPR secara tertulis dengan menyebutkan bagian yang diusulkan dan alasannya; sidang MPR harus dihadiri sekurang-kurangnya 2/3 anggota; putusan perubahan wajib disetujui sekurang-kurangnya 50% ditambah 1 dari seluruh anggota MPR; serta khusus bentuk Negara Kesatuan Republik Indonesia tidak dapat dilakukan perubahan. Dalam pelaksanaannya, MPR berpegang pada lima Kesepakatan Dasar: tidak mengubah Pembukaan UUD 1945, tetap mempertahankan NKRI, mempertegas sistem pemerintahan presidensial, memindahkan materi penjelasan yang normatif ke dalam pasal-pasal, dan melakukan perubahan secara adendum. Sementara itu, Aturan Peralihan berperan mencegah *rechtsvacuum* (kekosongan hukum) dengan mempertahankan keberlakuan peraturan dan lembaga negara yang ada selama masa transisi hingga terbentuk yang baru sesuai UUD. Adapun Aturan Tambahan pasca-amandemen menugaskan MPR melakukan peninjauan terhadap materi dan status hukum Ketetapan MPRS dan MPR serta menetapkan bahwa dengan diundangkannya perubahan, UUD NRI 1945 terdiri atas Pembukaan dan pasal-pasal.',
+    explanation:
+      'Kombinasi syarat ketat Pasal 37, lima Kesepakatan Dasar MPR, Aturan Peralihan, dan Aturan Tambahan menjamin perubahan konstitusi berlangsung sah, terjaga jati dirinya, dan tidak melumpuhkan sistem hukum nasional.',
+    minWords: 30,
+    placeholder: 'Uraikan prosedur Pasal 37, 5 Kesepakatan Dasar MPR, Aturan Peralihan, dan Aturan Tambahan...',
+    rubric: [
+      {
+        id: 'r1',
+        label: 'Menjelaskan syarat dan prosedur amandemen Pasal 37 (1/3, tertulis, kuorum 2/3, 50%+1, NKRI tetap)',
+        weight: 35,
+        keywords: ['pasal 37', '1/3', 'tertulis', '2/3', '50%', 'seluruh anggota', 'nkri', 'tidak dapat diubah'],
+      },
+      {
+        id: 'r2',
+        label: 'Menyebutkan lima Kesepakatan Dasar MPR dalam amandemen UUD 1945',
+        weight: 35,
+        keywords: ['kesepakatan dasar', 'pembukaan', 'nkri', 'presidensial', 'penjelasan', 'normatif', 'adendum'],
+      },
+      {
+        id: 'r3',
+        label: 'Menjelaskan fungsi Aturan Peralihan (mencegah rechtsvacuum) dan Aturan Tambahan pasca-amandemen',
+        weight: 30,
+        keywords: ['aturan peralihan', 'rechtsvacuum', 'kekosongan hukum', 'transisi', 'aturan tambahan', 'tap mpr', 'pembukaan dan pasal'],
+      },
+    ],
+  },
 ];
 
 export const pancasilaEssayExample: SolvedExample = {
   type: 'essay',
-  note: 'Awali jawaban dengan definisi singkat masing-masing konsep, lalu terapkan langsung pada dua sisi perilaku dalam studi kasus agar penalaran terlihat runtut.',
+  note: 'Pecah perbandingan berdasarkan kewenangan utama, komposisi atau posisi kelembagaan, serta mekanisme pengawasan timbal balik agar jawaban tajam dan mudah dinilai.',
   question: {
     id: 'pancasila-ex-06',
     courseId: 'pancasila',
-    topic: 'Pancasila sebagai Sistem Etika & Politik',
+    topic: 'Sistem Pemerintahan, Lembaga Negara & HAM',
     type: 'essay',
     difficulty: 'sedang',
-    instruction: 'Uraikan klasifikasi etika khusus berdasarkan studi kasus profesional muda dalam 2 sampai 4 kalimat.',
+    instruction: 'Bandingkan kewenangan MK dan MA serta jelaskan fungsi pengawasan DPR terhadap Presiden dalam 2 sampai 4 kalimat.',
     prompt:
-      'Seorang analis data sangat disiplin menjaga kesehatan dan integritas belajarnya secara pribadi, tetapi ia menjual data pribadi nasabah kepada pihak luar demi komisi tambahan. Jelaskan perbedaan *Etika Umum* dengan *Etika Khusus*, lalu klasifikasikan perilaku analis data tersebut ke dalam *Etika Individual* dan *Etika Sosial*.',
+      'Dalam sistem ketatanegaraan Indonesia pasca-amandemen, bandingkan kewenangan serta susunan hakim Mahkamah Konstitusi (MK) dengan Mahkamah Agung (MA). Jelaskan pula tiga fungsi utama DPR dalam mengimbangi jalannya pemerintahan oleh Presiden.',
     modelAnswer:
-      'Etika Umum membahas prinsip dasar dan syarat manusia bertindak secara etis, sedangkan Etika Khusus menerapkan prinsip dasar tersebut pada peran atau bidang kehidupan tertentu. Etika Khusus terbagi menjadi Etika Individual (kewajiban moral terhadap diri sendiri) dan Etika Sosial (kewajiban sebagai anggota masyarakat, termasuk etika profesi). Pada kasus tersebut, kedisiplinan menjaga kesehatan dan pengembangan diri menunjukkan pemenuhan Etika Individual, namun penjualan data pribadi nasabah merupakan pelanggaran berat terhadap Etika Sosial karena merugikan hak dan kepercayaan masyarakat.',
+      'Mahkamah Konstitusi (MK) berwenang menguji undang-undang terhadap UUD 1945 (*judicial review*) dengan putusan bersifat final dan mengikat, serta terdiri atas sembilan hakim konstitusi yang masing-masing tiga orang diajukan oleh MA, DPR, dan Presiden. Sebaliknya, Mahkamah Agung (MA) berada di puncak empat lingkungan peradilan, berwenang mengadili pada tingkat kasasi, dan menguji peraturan perundang-undangan di bawah undang-undang terhadap undang-undang. Di luar ranah yudikatif, DPR mengimbangi kekuasaan Presiden melalui tiga fungsi konstitusional, yaitu fungsi legislasi (membentuk undang-undang bersama Presiden), fungsi anggaran (membahas dan menetapkan APBN), serta fungsi pengawasan terhadap pelaksanaan pemerintahan.',
     explanation:
-      'Contoh jawaban ini menunjukkan cara yang tepat memisahkan dimensi personal dan sosial dari sebuah kasus etika profesi menggunakan klasifikasi resmi materi kuliah.',
+      'Contoh jawaban ini membedakan secara presisi objek uji materiil MK dan MA, komposisi hakim MK, sifat putusannya, serta tiga fungsi utama DPR dalam kerangka *checks and balances*.',
     minWords: 25,
-    placeholder: 'Bedakan Etika Umum dan Khusus, lalu analisis dimensi Individual dan Sosial pada kasus...',
+    placeholder: 'Bandingkan MK (judicial review, 9 hakim, final) vs MA (kasasi, di bawah UU) dan fungsi DPR...',
     rubric: [
       {
         id: 'r1',
-        label: 'Membedakan Etika Umum (prinsip dasar) dan Etika Khusus (penerapan peran)',
-        weight: 30,
-        keywords: ['etika umum', 'etika khusus', 'prinsip dasar', 'penerapan', 'bidang', 'peran'],
+        label: 'Menjelaskan kewenangan, komposisi 9 hakim (3 MA, 3 DPR, 3 Presiden), dan sifat putusan MK',
+        weight: 35,
+        keywords: ['mk', 'mahkamah konstitusi', 'uu terhadap uud', '9 hakim', '3 ma', '3 dpr', '3 presiden', 'final'],
       },
       {
         id: 'r2',
-        label: 'Mengaitkan disiplin diri dengan Etika Individual',
+        label: 'Menjelaskan kewenangan MA (kasasi, uji aturan di bawah UU, puncak empat peradilan)',
         weight: 35,
-        keywords: ['individual', 'diri sendiri', 'kesehatan', 'disiplin', 'kewajiban'],
+        keywords: ['ma', 'mahkamah agung', 'kasasi', 'di bawah uu', 'empat peradilan', 'lingkungan peradilan'],
       },
       {
         id: 'r3',
-        label: 'Mengaitkan penjualan data nasabah sebagai pelanggaran Etika Sosial/profesi',
-        weight: 35,
-        keywords: ['sosial', 'profesi', 'masyarakat', 'nasabah', 'melanggar', 'data pribadi'],
+        label: 'Menjelaskan tiga fungsi utama DPR dalam mengimbangi Presiden (legislasi, anggaran, pengawasan)',
+        weight: 30,
+        keywords: ['dpr', 'presiden', 'legislasi', 'anggaran', 'apbn', 'pengawasan'],
       },
     ],
   },

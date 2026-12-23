@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { MotionConfig } from 'framer-motion';
 import { COURSES, getCourseById } from './data/courses';
+import { getTotalFormulaCount } from './data/formulas';
 import type {
   AllProgressState,
   CourseId,
@@ -124,6 +125,7 @@ export function App() {
 
   const totalBankQuestions = COURSES.reduce((s, c) => s + c.questions.length, 0);
   const totalBankExamples = COURSES.reduce((s, c) => s + c.solvedExamples.length, 0);
+  const totalBankFormulas = getTotalFormulaCount();
   const orderedCourses = DECK_ORDER.map((id) => COURSES.find((c) => c.id === id)!).filter(Boolean);
 
   return (
@@ -270,7 +272,7 @@ export function App() {
                 </div>
                 <p className="text-sm text-[#E6FFFA] leading-relaxed max-w-sm">
                   {COURSES.length} mata kuliah, {totalBankQuestions} soal latihan, {totalBankExamples}{' '}
-                  contoh terjawab, dan 106 rumus materi. Semua progres tersimpan otomatis di browser Anda.
+                  contoh terjawab, dan {totalBankFormulas} rumus materi. Semua progres tersimpan otomatis di browser Anda.
                 </p>
               </div>
 

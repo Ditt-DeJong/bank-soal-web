@@ -77,8 +77,8 @@ export const COURSE_THEMES: Record<CourseId, CourseThemeMeta> = {
   pancasila: {
     courseId: 'pancasila',
     cardTitle: 'Pancasila',
-    cardSubtitle: 'Etika dan Filsafat',
-    tagline: 'Landasan & Tujuan Pendidikan, Sistem Etika & Politik, serta Sistem Filsafat',
+    cardSubtitle: 'Pancasila & UUD 1945',
+    tagline: 'Etika, Filsafat, Hukum Dasar, Pembukaan & Batang Tubuh UUD 1945, HAM, serta Amandemen',
     accentHex: '#C2410C',
     pastelBg: '#FFF4EC',
     pastelBorder: '#FED7AA',
