@@ -57,119 +57,117 @@ export function HomePage({
 
   return (
     <div className="w-full">
-      {/* Band 1: Sunlit 3D Storybook Hero */}
-      <section className="relative bg-[#DDF2FF] overflow-hidden">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-5 pb-14 sm:pb-16">
-          <div className="relative rounded-[32px] overflow-hidden border border-[#C2E3FA] bg-[#D9F1FF] shadow-[0_24px_48px_-24px_rgba(16,42,67,0.22)] min-h-[420px] sm:min-h-[480px] md:min-h-[520px] flex flex-col items-center justify-start">
-            <img
-              src="/art/hero-world.jpg"
-              alt="Pulau belajar 3D dengan buku, kalkulator, kompas, dan bola dunia"
-              width={1200}
-              height={675}
-              fetchPriority="high"
-              className="absolute inset-0 w-full h-full object-cover object-bottom pointer-events-none select-none"
-            />
+      {/* Band 1: Full-Bleed Sunlit 3D Storybook Hero */}
+      <section className="relative w-full bg-[#F4FAFF] overflow-x-clip">
+        <div className="relative w-full min-h-[470px] sm:min-h-[540px] md:min-h-[600px] lg:min-h-[650px] bg-[#D9F1FF] overflow-hidden flex flex-col items-center justify-start">
+          <img
+            src="/art/hero-world.jpg"
+            alt="Pulau belajar 3D dengan buku, kalkulator, kompas, dan bola dunia"
+            width={1200}
+            height={675}
+            fetchPriority="high"
+            className="absolute inset-0 w-full h-full object-cover object-bottom pointer-events-none select-none"
+          />
 
-            {/* Soft sky scrim so navy headline reads sharply above 9:1 */}
-            <div
-              aria-hidden="true"
-              className="absolute inset-0 bg-gradient-to-b from-[#E7F6FF]/92 via-[#E7F6FF]/72 via-[48%] to-transparent pointer-events-none"
-            />
+          {/* Soft sky scrim so navy headline reads sharply above WCAG AA */}
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 bg-gradient-to-b from-[#E7F6FF]/92 via-[#E7F6FF]/68 via-[46%] to-transparent pointer-events-none"
+          />
 
-            <div className="relative z-10 w-full max-w-2xl px-5 sm:px-8 pt-10 sm:pt-12 pb-28 sm:pb-36 text-center flex flex-col items-center">
-              <span className="inline-flex items-center px-3.5 py-1 rounded-full bg-white/90 border border-[#BFDFF5] text-xs font-semibold text-[#145399] shadow-sm">
-                Gratis dipakai tanpa perlu login
-              </span>
+          <div className="relative z-10 w-full max-w-3xl mx-auto px-4 sm:px-6 pt-10 sm:pt-14 md:pt-16 pb-40 sm:pb-52 md:pb-60 text-center flex flex-col items-center">
+            <span className="inline-flex items-center px-3.5 py-1 rounded-full bg-white/90 border border-[#BFDFF5] text-xs font-semibold text-[#145399] shadow-sm">
+              Gratis dipakai tanpa perlu login
+            </span>
 
-              <h1 className="mt-4 font-display text-3xl sm:text-5xl md:text-[54px] font-bold tracking-[-0.02em] leading-[1.08] text-[#102A43]">
-                Belajar Seru, Taklukkan Soal Kuliah
-              </h1>
+            <h1 className="mt-4 font-display text-3xl sm:text-5xl md:text-[54px] font-bold tracking-[-0.02em] leading-[1.08] text-[#102A43]">
+              Belajar Seru, Taklukkan Soal Kuliah
+            </h1>
 
-              <p className="mt-3.5 max-w-xl text-sm sm:text-base leading-relaxed text-[#334E68] font-medium">
-                {courses.length} mata kuliah, {totalTopics} bab materi, {totalQuestions} soal
-                interaktif, dan 106 rumus siap pakai langsung di browser Anda.
-              </p>
+            <p className="mt-3.5 max-w-xl text-sm sm:text-base leading-relaxed text-[#334E68] font-medium">
+              {courses.length} mata kuliah, {totalTopics} bab materi, {totalQuestions} soal
+              interaktif, dan 106 rumus siap pakai langsung di browser Anda.
+            </p>
 
-              <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
-                <button
-                  type="button"
-                  onClick={scrollToCourses}
-                  className="btn-3d-sun min-h-[48px] inline-flex items-center gap-2 rounded-full px-7 py-3 text-sm font-bold"
-                >
-                  <Play className="w-4 h-4" weight="fill" aria-hidden="true" />
-                  <span>Mulai Latihan Sekarang</span>
-                </button>
+            <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+              <button
+                type="button"
+                onClick={scrollToCourses}
+                className="btn-3d-sun min-h-[48px] inline-flex items-center gap-2 rounded-full px-7 py-3 text-sm font-bold"
+              >
+                <Play className="w-4 h-4" weight="fill" aria-hidden="true" />
+                <span>Mulai Latihan Sekarang</span>
+              </button>
 
-                <button
-                  type="button"
-                  onClick={() => onOpenCourse('matpem', 'formulas')}
-                  className="min-h-[48px] inline-flex items-center gap-2 rounded-full bg-white/95 hover:bg-white border border-[#8EB3D1] px-5 py-3 text-sm font-semibold text-[#102A43] shadow-sm transition-colors"
-                >
-                  <FunctionIcon className="w-4 h-4 text-[#145399]" weight="duotone" aria-hidden="true" />
-                  <span>Lihat Rumus</span>
-                </button>
-              </div>
+              <button
+                type="button"
+                onClick={() => onOpenCourse('matpem', 'formulas')}
+                className="min-h-[48px] inline-flex items-center gap-2 rounded-full bg-white/95 hover:bg-white border border-[#8EB3D1] px-5 py-3 text-sm font-semibold text-[#102A43] shadow-sm transition-colors"
+              >
+                <FunctionIcon className="w-4 h-4 text-[#145399]" weight="duotone" aria-hidden="true" />
+                <span>Lihat Rumus</span>
+              </button>
             </div>
           </div>
 
-          {/* Floating Capability Strip overlapping hero bottom */}
-          <div className="relative z-20 -mt-9 mx-auto max-w-4xl">
-            <div className="rounded-2xl sm:rounded-full bg-white border border-[#D5E6F3] shadow-[0_14px_30px_-14px_rgba(16,42,67,0.18)] px-4 sm:px-6 py-3.5 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-              <div className="flex items-center gap-2.5 justify-center sm:justify-start">
-                <span className="w-8 h-8 rounded-full bg-[#ECFDF5] border border-[#A7F3D0] flex items-center justify-center shrink-0">
-                  <CheckCircle className="w-4 h-4 text-[#047857]" weight="fill" aria-hidden="true" />
-                </span>
-                <span className="text-xs font-bold text-[#102A43] leading-tight">
-                  {totalQuestions} Soal dan Pembahasan
-                </span>
-              </div>
+          {/* Seamless wavy divider anchored to hero bottom */}
+          <svg
+            viewBox="0 0 1440 54"
+            className="absolute inset-x-0 bottom-0 z-10 block w-full h-8 sm:h-12 md:h-14 text-[#F4FAFF]"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+          >
+            <path
+              fill="currentColor"
+              d="M0,28 C240,58 480,0 720,26 C960,52 1200,6 1440,28 L1440,54 L0,54 Z"
+            />
+          </svg>
+        </div>
 
-              <div className="flex items-center gap-2.5 justify-center sm:justify-start">
-                <span className="w-8 h-8 rounded-full bg-[#EEF4FF] border border-[#BFDBFE] flex items-center justify-center shrink-0">
-                  <BookOpenText className="w-4 h-4 text-[#145399]" weight="duotone" aria-hidden="true" />
-                </span>
-                <span className="text-xs font-bold text-[#102A43] leading-tight">
-                  Latihan Fokus per Bab
-                </span>
-              </div>
+        {/* Floating Capability Strip overlapping hero-to-canvas wave */}
+        <div className="relative z-20 -mt-12 sm:-mt-14 px-4 sm:px-6 pb-2">
+          <div className="mx-auto max-w-5xl rounded-2xl sm:rounded-full bg-white border border-[#D5E6F3] shadow-[0_14px_30px_-14px_rgba(16,42,67,0.18)] px-4 sm:px-6 py-3.5 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+            <div className="flex items-center gap-2.5 justify-center sm:justify-start">
+              <span className="w-8 h-8 rounded-full bg-[#ECFDF5] border border-[#A7F3D0] flex items-center justify-center shrink-0">
+                <CheckCircle className="w-4 h-4 text-[#047857]" weight="fill" aria-hidden="true" />
+              </span>
+              <span className="text-xs font-bold text-[#102A43] leading-tight">
+                {totalQuestions} Soal dan Pembahasan
+              </span>
+            </div>
 
-              <div className="flex items-center gap-2.5 justify-center sm:justify-start">
-                <span className="w-8 h-8 rounded-full bg-[#FFFBEB] border border-[#FCD34D] flex items-center justify-center shrink-0">
-                  <FunctionIcon className="w-4 h-4 text-[#B45309]" weight="duotone" aria-hidden="true" />
-                </span>
-                <span className="text-xs font-bold text-[#102A43] leading-tight">
-                  106 Rumus Gratis
-                </span>
-              </div>
+            <div className="flex items-center gap-2.5 justify-center sm:justify-start">
+              <span className="w-8 h-8 rounded-full bg-[#EEF4FF] border border-[#BFDBFE] flex items-center justify-center shrink-0">
+                <BookOpenText className="w-4 h-4 text-[#145399]" weight="duotone" aria-hidden="true" />
+              </span>
+              <span className="text-xs font-bold text-[#102A43] leading-tight">
+                Latihan Fokus per Bab
+              </span>
+            </div>
 
-              <div className="flex items-center gap-2.5 justify-center sm:justify-start">
-                <span className="w-8 h-8 rounded-full bg-[#FDF0F7] border border-[#FBCFE8] flex items-center justify-center shrink-0">
-                  <ArrowsClockwise className="w-4 h-4 text-[#BE185D]" weight="bold" aria-hidden="true" />
-                </span>
-                <span className="text-xs font-bold text-[#102A43] leading-tight">
-                  Ganti Angka 5 Varian
-                </span>
-              </div>
+            <div className="flex items-center gap-2.5 justify-center sm:justify-start">
+              <span className="w-8 h-8 rounded-full bg-[#FFFBEB] border border-[#FCD34D] flex items-center justify-center shrink-0">
+                <FunctionIcon className="w-4 h-4 text-[#B45309]" weight="duotone" aria-hidden="true" />
+              </span>
+              <span className="text-xs font-bold text-[#102A43] leading-tight">
+                106 Rumus Gratis
+              </span>
+            </div>
+
+            <div className="flex items-center gap-2.5 justify-center sm:justify-start">
+              <span className="w-8 h-8 rounded-full bg-[#FDF0F7] border border-[#FBCFE8] flex items-center justify-center shrink-0">
+                <ArrowsClockwise className="w-4 h-4 text-[#BE185D]" weight="bold" aria-hidden="true" />
+              </span>
+              <span className="text-xs font-bold text-[#102A43] leading-tight">
+                Ganti Angka 5 Varian
+              </span>
             </div>
           </div>
         </div>
-
-        {/* Wavy divider transitioning to #F4FAFF */}
-        <svg
-          viewBox="0 0 1440 54"
-          className="block w-full h-8 sm:h-12 text-[#F4FAFF]"
-          preserveAspectRatio="none"
-          aria-hidden="true"
-        >
-          <path
-            fill="currentColor"
-            d="M0,28 C240,58 480,0 720,26 C960,52 1200,6 1440,28 L1440,54 L0,54 Z"
-          />
-        </svg>
       </section>
 
       {/* Band 2: Interactive 3D Grid of All 8 Courses */}
-      <section id="daftar-mata-kuliah" className="bg-[#F4FAFF] py-12 sm:py-16 scroll-mt-16">
+      <section id="daftar-mata-kuliah" className="bg-[#F4FAFF] pt-10 sm:pt-14 pb-12 sm:pb-16 scroll-mt-16">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 space-y-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div className="space-y-1.5">
