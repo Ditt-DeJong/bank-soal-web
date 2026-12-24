@@ -21,6 +21,7 @@ export const createEmptyProgress = (): AllProgressState => ({
   dti: EMPTY_COURSE_PROGRESS(),
   ekonomi: EMPTY_COURSE_PROGRESS(),
   english: EMPTY_COURSE_PROGRESS(),
+  manajemen: EMPTY_COURSE_PROGRESS(),
   matpem: EMPTY_COURSE_PROGRESS(),
   pancasila: EMPTY_COURSE_PROGRESS(),
   sim: EMPTY_COURSE_PROGRESS(),

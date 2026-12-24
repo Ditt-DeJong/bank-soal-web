@@ -4,6 +4,7 @@ import { akuntansiCourse } from './akuntansi';
 import { dtiCourse } from './dti';
 import { ekonomiCourse } from './ekonomi';
 import { englishCourse } from './english';
+import { manajemenCourse } from './manajemen';
 import { matpemCourse } from './matpem';
 import { pancasilaCourse } from './pancasila';
 import { simCourse } from './sim';
@@ -14,6 +15,7 @@ export const COURSES: CourseDefinition[] = [
   dtiCourse,
   ekonomiCourse,
   englishCourse,
+  manajemenCourse,
   matpemCourse,
   pancasilaCourse,
   simCourse,

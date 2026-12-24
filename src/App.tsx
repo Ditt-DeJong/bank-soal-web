@@ -45,7 +45,7 @@ export function App() {
     const applyHash = () => {
       const h = window.location.hash;
       const match = h.match(
-        /^#\/course\/(agama|akuntansi|dti|ekonomi|english|matpem|pancasila|sim)(?:\/(examples|formulas|topics))?$/,
+        /^#\/course\/(agama|akuntansi|dti|ekonomi|english|manajemen|matpem|pancasila|sim)(?:\/(examples|formulas|topics))?$/,
       );
       if (match) {
         const cid = match[1] as CourseId;

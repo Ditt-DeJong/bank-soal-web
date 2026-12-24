@@ -110,11 +110,24 @@ export const COURSE_THEMES: Record<CourseId, CourseThemeMeta> = {
     tintText: '#1E3A8A',
     artPath: '/art/english.jpg',
   },
+  manajemen: {
+    courseId: 'manajemen',
+    cardTitle: 'Dasar Manajemen',
+    cardSubtitle: 'Kepemimpinan, Motivasi & SDM',
+    tagline: 'Kepemimpinan dalam Organisasi, Motivasi Kerja, serta Fungsi dan Aktivitas Manajemen Personalia',
+    accentHex: '#0F766E',
+    pastelBg: '#ECFDFB',
+    pastelBorder: '#99F6E4',
+    tintBg: '#CCFBF1',
+    tintText: '#115E59',
+    artPath: '/art/manajemen.jpg',
+  },
 };
 
 export const DECK_ORDER: CourseId[] = [
   'ekonomi',
   'akuntansi',
+  'manajemen',
   'dti',
   'matpem',
   'sim',
@@ -129,6 +142,7 @@ export const ALL_COURSE_IDS: CourseId[] = [
   'dti',
   'ekonomi',
   'english',
+  'manajemen',
   'matpem',
   'pancasila',
   'sim',

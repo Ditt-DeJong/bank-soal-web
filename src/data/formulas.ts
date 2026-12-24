@@ -1193,6 +1193,98 @@ export const COURSE_FORMULAS: Record<CourseId, CourseFormulaSheet> = {
       },
     ],
   },
+  manajemen: {
+    courseId: 'manajemen',
+    sheetTitle: 'Kerangka & Konsep Dasar Manajemen',
+    sheetSubtitle:
+      'Ringkasan kepemimpinan organisasi, teori dan langkah motivasi kerja, serta fungsi dan perencanaan manajemen personalia sesuai materi kuliah.',
+    groups: [
+      {
+        topic: 'Kepemimpinan dalam Organisasi',
+        summary: 'Perbedaan kepemimpinan dan manajemen, 6 fungsi serta karakteristik pemimpin efektif, 5 gaya kepemimpinan, dan komunikasi efektif.',
+        sourceFiles: ['Kepemimpinan_dalam_Organisasi_Dasar_Manajemen 7.pptx'],
+        entries: [
+          {
+            id: 'man-b1-1',
+            title: 'Konsep Kepemimpinan vs Manajemen',
+            formula: '**Kepemimpinan:** `Pengaruh` + `Tujuan Bersama` + `Kerja Sama`  |  **Manajemen:** `Rencana` + `Sumber Daya` + `Prosedur` + `Kendali`',
+            note: 'Kepemimpinan berfokus pada **arah, visi, motivasi, komitmen, dan perubahan**, sedangkan manajemen berfokus pada **keteraturan dan pencapaian rencana**. Keduanya saling melengkapi dalam organisasi.',
+            sourceFile: 'Kepemimpinan_dalam_Organisasi_Dasar_Manajemen 7.pptx',
+          },
+          {
+            id: 'man-b1-2',
+            title: '6 Fungsi Peran & 6 Karakteristik Pemimpin Efektif',
+            formula: '**Karakteristik:** `Integritas` | `Komunikatif` | `Bertanggung Jawab` | `Percaya Diri` | `Empati` | `Adaptif`',
+            note: 'Enam peran pemimpin: memberikan arahan, mengorganisasi tugas sesuai kemampuan, memotivasi, mengambil keputusan berbasis informasi, menyelesaikan konflik, dan menjadi teladan disiplin serta integritas.',
+            sourceFile: 'Kepemimpinan_dalam_Organisasi_Dasar_Manajemen 7.pptx',
+          },
+          {
+            id: 'man-b1-3',
+            title: '5 Gaya Kepemimpinan & Pendekatan Situasional',
+            formula: '`Otoriter` | `Demokratis` | `Laissez-faire` | `Transformasional` | `Transaksional`',
+            note: 'Tidak ada satu gaya selalu terbaik: kondisi **mendesak/keselamatan** memakai gaya direktif, **tim berpengalaman** memakai pendelegasian, dan **pencarian ide baru** memakai pendekatan demokratis. Komunikasi efektif selalu dua arah dengan umpan balik spesifik.',
+            sourceFile: 'Kepemimpinan_dalam_Organisasi_Dasar_Manajemen 7.pptx',
+          },
+        ],
+      },
+      {
+        topic: 'Motivasi dalam Manajemen',
+        summary: 'Etimologi dan sumber motivasi, jenis positif vs negatif, tiga teori landasan, bentuk penerapan, serta langkah meningkatkan motivasi.',
+        sourceFiles: ['Motivasi_dalam_Manajemen_8.pptx'],
+        entries: [
+          {
+            id: 'man-b2-1',
+            title: 'Sumber & Jenis Motivasi Kerja',
+            formula: '**Etimologi:** *movere* (dorongan -> tindakan)  |  **Sumber:** `Intrinsik` vs `Ekstrinsik`  |  **Jenis:** `Positif` vs `Negatif`',
+            note: '**Intrinsik** lahir dari kesadaran diri akan manfaat pekerjaan; **ekstrinsik** berasal dari kondisi luar. **Positif** memberi harapan menyenangkan (gaji, tunjangan, fasilitas, karier, kesehatan, keselamatan); **negatif** mendorong lewat rasa takut (ancaman, tekanan, intimidasi).',
+            sourceFile: 'Motivasi_dalam_Manajemen_8.pptx',
+          },
+          {
+            id: 'man-b2-2',
+            title: 'Tiga Landasan Teori Motivasi',
+            formula: '`Teori Dua Faktor` (ketidakpuasan vs motivator) | `Teori Harapan` (*expectancy*) | `Teori Keadilan` (*equity*)',
+            note: 'Faktor pemuas/motivator meliputi **prestasi, pengakuan, tanggung jawab, kemajuan, dan pekerjaan itu sendiri**. Teori Harapan menekankan kekuatan harapan terhadap kinerja baik; Teori Keadilan menekankan dorongan dari perlakuan adil.',
+            sourceFile: 'Motivasi_dalam_Manajemen_8.pptx',
+          },
+          {
+            id: 'man-b2-3',
+            title: '4 Bentuk Penerapan & 4 Langkah Peningkatan Motivasi',
+            formula: '**Bentuk:** `Kompensasi Uang` | `Pengarahan & Pengendalian` | `Pola Kerja Aktif` | `Kebajikan`',
+            note: 'Empat langkah meningkatkan motivasi: (1) **training** untuk membekali kerja, (2) **reward** bagi yang berprestasi, (3) **pendekatan** untuk kinerja optimal, dan (4) **kegiatan bersama** guna membangun rasa kekeluargaan. Empat fungsi motivasi: efektivitas manajer, semangat kerja, kepuasan & efisiensi produksi, serta pelaksanaan kegiatan perusahaan.',
+            sourceFile: 'Motivasi_dalam_Manajemen_8.pptx',
+          },
+        ],
+      },
+      {
+        topic: 'Manajemen Personalia: Definisi, Fungsi & Aktivitas',
+        summary: 'Tujuan ganda personalia, 4 fungsi manajemen vs 5 fungsi operasional, syarat dan tahapan perencanaan SDM, serta 8 aktivitas personalia.',
+        sourceFiles: ['pdf-manajemen-personalia-definisi-dan-fungsi.pptx'],
+        entries: [
+          {
+            id: 'man-b3-1',
+            title: 'Definisi & Dua Tujuan Manajemen Personalia',
+            formula: '**Sasaran:** `Individu` + `Organisasi` + `Masyarakat`  |  **Tujuan:** `Production Minded` (efisiensi) & `People Minded` (kerja sama)',
+            note: 'SDM adalah sumber daya terpenting organisasi (tenaga, bakat, pikiran, kreativitas, usaha). Manajemen personalia mencakup pengadaan, pengembangan, kompensasi, pengintegrasian, pemeliharaan, dan pemutusan hubungan kerja (*separation*).',
+            sourceFile: 'pdf-manajemen-personalia-definisi-dan-fungsi.pptx',
+          },
+          {
+            id: 'man-b3-2',
+            title: '4 Fungsi Manajemen vs 5 Fungsi Operasional',
+            formula: '**Manajemen:** `Planning` -> `Organizing` -> `Directing` -> `Controlling`',
+            note: 'Lima **fungsi operasional**: (1) pengadaan (*procurement*), (2) pengembangan (*training development*), (3) kompensasi (*compensation*), (4) pengintegrasian (*integration*), dan (5) pemeliharaan (*maintenance*).',
+            sourceFile: 'pdf-manajemen-personalia-definisi-dan-fungsi.pptx',
+          },
+          {
+            id: 'man-b3-3',
+            title: '6 Tahapan Perencanaan SDM & 8 Aktivitas Personalia',
+            formula: '`Kualitas/Kuantitas` -> `Data SDM` -> `Analisis` -> `Alternatif` -> `Pilih Terbaik` -> `Sosialisasi`',
+            note: 'Enam syarat perencanaan SDM: masalah jelas, data SDM lengkap, detail *job analysis*/kondisi/persediaan, proyeksi SDM kini & nanti, proyeksi teknologi, serta paham aturan ketenagakerjaan. Delapan aktivitas: perencanaan SDM, analisis & desain pekerjaan, rekrutmen, seleksi, orientasi & pelatihan/pengembangan, penilaian kinerja, kompensasi, dan pemeliharaan tenaga kerja.',
+            sourceFile: 'pdf-manajemen-personalia-definisi-dan-fungsi.pptx',
+          },
+        ],
+      },
+    ],
+  },
 };
 
 export function getCourseFormulaSheet(courseId: CourseId): CourseFormulaSheet {

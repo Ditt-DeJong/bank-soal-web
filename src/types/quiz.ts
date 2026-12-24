@@ -4,6 +4,7 @@ export type CourseId =
   | 'dti'
   | 'ekonomi'
   | 'english'
+  | 'manajemen'
   | 'matpem'
   | 'pancasila'
   | 'sim';

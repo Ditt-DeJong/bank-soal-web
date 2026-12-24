@@ -22,8 +22,8 @@ try {
   const errors = [];
   const seenIds = new Set();
 
-  if (COURSES.length !== 8) {
-    errors.push(`Expected 8 courses, got ${COURSES.length}`);
+  if (COURSES.length !== 9) {
+    errors.push(`Expected 9 courses, got ${COURSES.length}`);
   }
 
   console.log('\n=== RINGKASAN VALIDASI BANK SOAL ===');
